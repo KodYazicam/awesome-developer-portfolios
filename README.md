@@ -249,6 +249,7 @@
 | [astro-paper.pages.dev](https://astro-paper.pages.dev/) | Sat Naing | Minimal | Template | [🔓](https://github.com/satnaing/astro-paper) |
 | [lexingtonthemes.com](https://lexingtonthemes.com/) | Michael Andreuzza | Creative | Templates | ❌ |
 | [miguelpiedrafita.com](https://miguelpiedrafita.com/) | Miguel Piedrafita | Minimal | Blog | [🔓](https://github.com/m1guelpf/website) |
+| [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Minimal | Live demos | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
