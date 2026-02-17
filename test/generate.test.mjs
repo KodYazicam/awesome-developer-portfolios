@@ -1,0 +1,139 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  buildTable,
+  coerceValue,
+  escapeCell,
+  generate,
+  parseYamlList,
+  renderBlock,
+  sortByName,
+  uniqueByUrl,
+  updateReadme,
+} from "../scripts/generate.mjs";
+
+const SAMPLE = `# comment
+- url: "https://a.dev/"
+  name: "a.dev"
+  developer: "Ada"
+  stack: "React"
+  openSource: false
+- url: https://b.dev/
+  name: b.dev
+  developer: 'Bob'
+  github: "https://github.com/bob/b"
+  openSource: true
+`;
+
+test("parses list items and scalar types", () => {
+  const items = parseYamlList(SAMPLE);
+  assert.equal(items.length, 2);
+  assert.deepEqual(items[0], {
+    url: "https://a.dev/",
+    name: "a.dev",
+    developer: "Ada",
+    stack: "React",
+    openSource: false,
+  });
+  assert.equal(items[1].openSource, true);
+  assert.equal(items[1].developer, "Bob");
+});
+
+test("keeps colons inside quoted values", () => {
+  const items = parseYamlList('- url: "https://x.dev/"\n  name: "x: y"\n');
+  assert.equal(items[0].name, "x: y");
+});
+
+test("accepts empty files", () => {
+  assert.deepEqual(parseYamlList(""), []);
+  assert.deepEqual(parseYamlList("\n# only a comment\n"), []);
+});
+
+test("rejects duplicate keys", () => {
+  assert.throws(
+    () => parseYamlList("- url: a\n  url: b\n"),
+    /duplicate key "url" in item starting at line 1/,
+  );
+});
+
+test("rejects a property outside a list item", () => {
+  assert.throws(() => parseYamlList("  url: a\n"), /property outside a list item/);
+});
+
+test("rejects malformed lines instead of skipping them", () => {
+  assert.throws(() => parseYamlList("- url: a\nthis is not yaml\n"), /expected "- key: value"/);
+});
+
+test("rejects tabs used for indentation", () => {
+  assert.throws(() => parseYamlList("- url: a\n\tname: b\n"), /tabs are not allowed/);
+});
+
+test("rejects unterminated quotes", () => {
+  assert.throws(() => coerceValue('"abc', 3), /unterminated double-quoted value/);
+  assert.throws(() => coerceValue("'abc", 4), /unterminated single-quoted value/);
+});
+
+test("escapeCell escapes pipes, backslashes and newlines", () => {
+  assert.equal(escapeCell("a|b"), "a\\|b");
+  assert.equal(escapeCell("a\\b"), "a\\\\b");
+  assert.equal(escapeCell("a\nb"), "a b");
+  assert.equal(escapeCell(undefined), "");
+});
+
+test("uniqueByUrl keeps the first occurrence", () => {
+  const items = uniqueByUrl([
+    { url: "https://a.dev/", name: "first" },
+    { url: "https://a.dev/", name: "second" },
+    { url: "https://b.dev/", name: "third" },
+  ]);
+  assert.deepEqual(items.map((item) => item.name), ["first", "third"]);
+});
+
+test("sortByName breaks ties with the URL", () => {
+  const items = sortByName([
+    { name: "same", url: "https://b.dev/" },
+    { name: "same", url: "https://a.dev/" },
+  ]);
+  assert.deepEqual(items.map((item) => item.url), ["https://a.dev/", "https://b.dev/"]);
+});
+
+test("buildTable renders one row per item and escapes cells", () => {
+  const table = buildTable([
+    { name: "a|b", url: "https://a.dev/", developer: "Ada", stack: "React", style: "Minimal", openSource: true, github: "https://github.com/ada/a" },
+    { name: "c", url: "https://c.dev/", developer: "Cy", openSource: false },
+  ]);
+  const lines = table.split("\n");
+  assert.equal(lines.length, 4);
+  assert.match(lines[0], /^\| Site \| Developer \| Stack \| Style \| Open source \|$/);
+  assert.match(lines[2], /a\\\|b/);
+  assert.match(lines[2], /\[🔓\]\(https:\/\/github\.com\/ada\/a\)/);
+  assert.match(lines[3], /❌/);
+});
+
+test("generated block has the marker structure", () => {
+  const block = renderBlock([{ name: "a", url: "https://a.dev/", developer: "Ada", openSource: false }]);
+  assert.ok(block.startsWith("<!-- UNIQUE:START -->\n## Unique sites (1)"));
+  assert.ok(block.endsWith("<!-- UNIQUE:END -->"));
+});
+
+test("updateReadme replaces only the marker block", () => {
+  const readme = "before\n<!-- UNIQUE:START -->\nold\n<!-- UNIQUE:END -->\nafter\n";
+  const next = updateReadme(readme, "<!-- UNIQUE:START -->\nnew\n<!-- UNIQUE:END -->");
+  assert.equal(next, "before\n<!-- UNIQUE:START -->\nnew\n<!-- UNIQUE:END -->\nafter\n");
+});
+
+test("updateReadme appends the block when markers are absent", () => {
+  const next = updateReadme("hello", "<!-- UNIQUE:START -->\nnew\n<!-- UNIQUE:END -->");
+  assert.equal(next, "hello\n\n<!-- UNIQUE:START -->\nnew\n<!-- UNIQUE:END -->\n");
+});
+
+test("updateReadme rejects a lone marker", () => {
+  assert.throws(() => updateReadme("<!-- UNIQUE:START -->\nx", "block"), /only one of the UNIQUE markers/);
+});
+
+test("generate is idempotent", () => {
+  const first = generate("intro\n", SAMPLE);
+  const second = generate(first.readme, SAMPLE);
+  assert.equal(second.readme, first.readme);
+  assert.equal(first.items.length, 2);
+});

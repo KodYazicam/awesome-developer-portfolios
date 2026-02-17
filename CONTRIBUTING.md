@@ -50,9 +50,12 @@ This project follows the [Contributor Covenant](./CODE_OF_CONDUCT.md). By partic
 2. **Clone your fork** - `git clone https://github.com/YOUR_USERNAME/awesome-developer-portfolios.git`
 3. **Create a branch** - `git checkout -b add-your-name`
 4. **Add your portfolio** - Add it to the correct category in README.md
-5. **Commit changes** - `git commit -m "Add: YourName - Stack"`
-6. **Push to your fork** - `git push origin add-your-name`
-7. **Submit a Pull Request** - Go to the original repo and create a PR
+5. **Add the same URL to the index** - Add one entry to `data/portfolios.yml`
+6. **Regenerate the index** - Run `npm run generate` (updates the unique table at the bottom of README.md)
+7. **Validate** - Run `npm run validate` and `npm test`
+8. **Commit changes** - `git commit -m "Add: YourName - Stack"`
+9. **Push to your fork** - `git push origin add-your-name`
+10. **Submit a Pull Request** - Go to the original repo and create a PR
 
 ### 👤 Adding Someone Else's Portfolio
 
@@ -134,6 +137,37 @@ For phishing or malware, do not open a public issue. Follow [SECURITY.md](./SECU
 | 📝 | Has Blog | Includes blog section |
 | 🌐 | Multi-language | Multiple language support |
 
+#### Data Entry (`data/portfolios.yml`)
+
+Every URL that appears in a portfolio or template table also needs one entry in
+`data/portfolios.yml`:
+
+```yaml
+- url: "https://site.com/"
+  name: "site.com"
+  developer: "Developer Name"
+  stack: "React, TypeScript"
+  style: "Minimal"
+  features: "Blog, dark mode"
+  github: "https://github.com/user/repo"
+  openSource: true
+```
+
+| Field | Required | Notes |
+|-------|:--------:|-------|
+| `url` | ✅ | Unique http(s) URL, exactly as linked in README.md |
+| `name` | ✅ | Display name |
+| `developer` | ✅ | Person or team behind it |
+| `stack` | ❌ | Technologies, comma separated |
+| `style` | ❌ | Visual style |
+| `features` | ❌ | Notable features |
+| `stars` | ❌ | Star label shown in README.md |
+| `price` | ❌ | Price label for premium templates |
+| `github` | ❌ | Public repository; required when `openSource` is `true` |
+| `openSource` | ✅ | `true` only when a public repository is linked |
+
+Run `npm run generate` after editing, then `npm run validate` and `npm test`.
+
 ### 🎯 Quality Standards
 
 1. **Working Link** - URL must be accessible
@@ -153,6 +187,9 @@ For phishing or malware, do not open a public issue. Follow [SECURITY.md](./SECU
 - [ ] Design is professional quality
 - [ ] Not already in the list
 - [ ] Added to correct category
+- [ ] Same URL added to `data/portfolios.yml`
+- [ ] `npm run generate` run and the README table committed
+- [ ] `npm run validate` and `npm test` pass
 - [ ] Follows format exactly
 - [ ] Alphabetically ordered
 
@@ -184,13 +221,14 @@ Brief description of why it's awesome
 - [ ] Good design quality
 - [ ] Not a duplicate
 - [ ] Correct category
+- [ ] Added to `data/portfolios.yml` and regenerated the README table
+- [ ] `npm run validate` and `npm test` pass
 - [ ] Format is correct
 ```
 
 ### Review Process
 
-1. Add the site to `data/portfolios.yml` (one row per unique URL). Run `node scripts/generate.mjs` so the unique table at the bottom of README.md stays in sync.
-2. **Link check** — GitHub Action runs the generator (fails if README is stale) then [lychee](https://github.com/lycheeverse/lychee) on README.md (advisory; it does not auto-merge)
+1. **Automated checks** - GitHub Actions runs `npm test`, `npm run validate`, verifies the generated table is current, and runs [lychee](https://github.com/lycheeverse/lychee) on the links (advisory on pull requests, blocking on the weekly schedule).
 2. **Maintainer Review** - Quality check
 3. **Feedback** - You may be asked for changes
 4. **Merge** - Approved PRs are merged
