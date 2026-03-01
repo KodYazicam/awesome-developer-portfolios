@@ -46,12 +46,17 @@
   stack: "Three.js"
   features: "Particle hero, 3D project sliders, GSAP"
   openSource: false
+- url: "https://alsiam.com/"
+  name: "alsiam.com"
+  developer: "Al Siam"
+  stack: "Next.js"
+  features: "Sections, Dark"
+  openSource: false
 - url: "https://andy-bell.co.uk/"
   name: "andy-bell.co.uk"
   developer: "Andy Bell"
   stack: "HTML"
-  github: "https://github.com/andy-piccalilli/andy-bell-2021-piccalilli-course"
-  openSource: true
+  openSource: false
 - url: "https://angular.dev/"
   name: "angular.dev"
   developer: "Angular Team"
@@ -120,8 +125,7 @@
   stack: "Nuxt.js"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/Atinux/atinux.com"
-  openSource: true
+  openSource: false
 - url: "https://github.com/bchiang7/v4"
   name: "bchiang7/v4"
   developer: "Brittany Chiang"
@@ -141,13 +145,6 @@
   stack: "Service"
   features: "Links"
   openSource: false
-- url: "https://blog.zhangwen.site/"
-  name: "blog.zhangwen.site"
-  developer: "Zhang Wen"
-  stack: "Next.js"
-  features: "EN, ZH"
-  github: "https://github.com/zhangwen-site/blog"
-  openSource: true
 - url: "https://www.braydoncoyer.dev/"
   name: "braydoncoyer.dev"
   developer: "Braydon Coyer"
@@ -171,29 +168,20 @@
   style: "3D"
   features: "Full 3D Game, GSAP, 3D Car Game"
   openSource: false
-- url: "https://github.com/cassieevans/cassie.codes"
-  name: "cassie.codes"
-  developer: "Cassie Evans"
-  stack: "Svelte"
-  stars: "200+"
-  github: "https://github.com/cassieevans/cassie.codes"
-  openSource: true
 - url: "https://www.cassie.codes/"
   name: "cassie.codes"
   developer: "Cassie Evans"
   stack: "Svelte"
   style: "Creative"
   features: "Animations, SVG, GSAP"
-  github: "https://github.com/cassieevans/cassie.codes"
-  openSource: true
+  openSource: false
 - url: "https://codebushi.com/"
   name: "codebushi.com"
   developer: "Shyam"
   stack: "Gatsby"
   style: "Minimal"
   features: "Templates"
-  github: "https://github.com/colbyfayock/codebushi"
-  openSource: true
+  openSource: false
 - url: "https://tympanus.net/codrops/"
   name: "codrops.com"
   developer: "Codrops"
@@ -233,22 +221,13 @@
   stack: "Next.js"
   style: "Creative"
   features: "Animations, Gradients, Framer Motion"
-  github: "https://github.com/delbaoliveira/website"
-  openSource: true
+  openSource: false
 - url: "https://github.com/RyanFitzgerald/devportfolio"
   name: "Dev Portfolio"
   developer: "Ryan Fitzgerald"
   stack: "HTML/CSS"
   features: "Simple"
   github: "https://github.com/RyanFitzgerald/devportfolio"
-  openSource: true
-- url: "https://github.com/alsiam/developer-portfolio"
-  name: "developer-portfolio"
-  developer: "Al Siam"
-  stack: "Next.js"
-  features: "Sections, Dark"
-  stars: "2k+"
-  github: "https://github.com/alsiam/developer-portfolio"
   openSource: true
 - url: "https://dustinbrett.com/"
   name: "dustinbrett.com"
@@ -292,16 +271,14 @@
   stack: "Next.js"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/felixvemmer/felixvemmer.com"
-  openSource: true
+  openSource: false
 - url: "https://www.florin-pop.com/"
   name: "florin-pop.com"
   developer: "Florin Pop"
   stack: "Gatsby"
   style: "Creative"
   features: "Blog"
-  github: "https://github.com/florinpop17/florinpop.com"
-  openSource: true
+  openSource: false
 - url: "https://fullstack-freelancer.dev/"
   name: "fullstack-freelancer.dev"
   developer: "Nick Rue"
@@ -375,8 +352,7 @@
   developer: "Jhey Tompkins"
   stack: "Astro"
   features: "CSS Magic, CSS, GSAP"
-  github: "https://github.com/jh3y/jhey.dev"
-  openSource: true
+  openSource: false
 - url: "https://www.joshwcomeau.com/"
   name: "joshwcomeau.com"
   developer: "Josh W Comeau"
@@ -398,8 +374,7 @@
   stack: "Gatsby"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/justinformentin/p"
-  openSource: true
+  openSource: false
 - url: "https://jxnblk.com/"
   name: "jxnblk.com"
   developer: "Brent Jackson"
@@ -407,20 +382,6 @@
   style: "Minimal"
   features: "MDX"
   github: "https://github.com/jxnblk/blog"
-  openSource: true
-- url: "https://www.kareljs.dev/"
-  name: "kareljs.dev"
-  developer: "Karel De Smet"
-  stack: "Three.js"
-  features: "Interactive"
-  openSource: false
-- url: "https://kavinvalli.com/"
-  name: "kavinvalli.com"
-  developer: "Kavin Valli"
-  stack: "Next.js"
-  style: "Minimal"
-  features: "Blog"
-  github: "https://github.com/kxvn-lx/website"
   openSource: true
 - url: "https://kentcdodds.com/"
   name: "kentcdodds.com"
@@ -436,27 +397,19 @@
   stack: "Svelte"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/khromov/khromov-website"
-  openSource: true
+  openSource: false
 - url: "https://krutiepatel.com/"
   name: "krutiepatel.com"
   developer: "Krutie Patel"
   stack: "Vue.js, Nuxt.js"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/Krutie/krutiepatel.com"
-  openSource: true
+  openSource: false
 - url: "https://kuon.space/"
   name: "kuon.space"
   developer: "Kuon"
   stack: "Three.js"
   features: "3D, Space"
-  openSource: false
-- url: "https://lachlanmurphy.com/"
-  name: "lachlanmurphy.com"
-  developer: "Lachlan Murphy"
-  stack: "React"
-  features: "Playful"
   openSource: false
 - url: "https://github.com/leerob/leerob.io"
   name: "leerob.io"
@@ -495,13 +448,6 @@
   features: "Particle portrait"
   github: "https://github.com/vishnevskyoleg/portfolio-site"
   openSource: true
-- url: "https://m4tt72.com/"
-  name: "m4tt72.com"
-  developer: "Matt72"
-  stack: "React"
-  features: "Live CLI"
-  github: "https://github.com/m4tt72/terminal"
-  openSource: true
 - url: "https://www.magicpattern.design/tools"
   name: "magicpattern.design"
   developer: "Jim Raptis"
@@ -521,8 +467,7 @@
   stack: "Vue.js, Nuxt.js"
   style: "Creative"
   features: "Multi-lang, EN, ES"
-  github: "https://github.com/marinaaisa/marinaaisa-website-2021"
-  openSource: true
+  openSource: false
 - url: "https://maximeheckel.com/"
   name: "maximeheckel.com"
   developer: "Maxime Heckel"
@@ -544,15 +489,7 @@
   stack: "Astro"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/m1guelpf/website"
-  openSource: true
-- url: "https://github.com/chetanverma16/chetanverma-portfolio"
-  name: "Minimal Portfolio"
-  developer: "Chetan Verma"
-  stack: "Next.js"
-  features: "Clean"
-  github: "https://github.com/chetanverma16/chetanverma-portfolio"
-  openSource: true
+  openSource: false
 - url: "https://mxstbr.com/"
   name: "mxstbr.com"
   developer: "Max Stoiber"
@@ -561,20 +498,13 @@
   features: "Blog"
   github: "https://github.com/mxstbr/mxstbr.com"
   openSource: true
-- url: "https://nasan.dev/"
-  name: "nasan.dev"
-  developer: "Nasan"
-  stack: "React"
-  features: "Terminal"
-  openSource: false
 - url: "https://nikolovlazar.com/"
   name: "nikolovlazar.com"
   developer: "Lazar Nikolov"
   stack: "Next.js"
   style: "Creative"
   features: "Blog"
-  github: "https://github.com/nikolovlazar/nikolovlazar.com"
-  openSource: true
+  openSource: false
 - url: "https://olaolu.dev/"
   name: "olaolu.dev"
   developer: "Olaolu Olawuyi"
@@ -659,28 +589,13 @@
   stack: "Vue.js"
   style: "Creative"
   features: "Blog"
-  github: "https://github.com/ramswaroop/ramswaroop.me"
-  openSource: true
+  openSource: false
 - url: "https://rauno.me/"
   name: "rauno.me"
   developer: "Rauno Freiberg"
   stack: "Next.js"
   style: "Minimal"
   openSource: false
-- url: "https://read.cv/"
-  name: "read.cv"
-  developer: "Read CV"
-  stack: "Service"
-  features: "Professional"
-  openSource: false
-- url: "https://renatopozzi.me/"
-  name: "renatopozzi.me"
-  developer: "Renato Pozzi"
-  stack: "Vue.js"
-  style: "Creative"
-  features: "Dark"
-  github: "https://github.com/renatopozzi/renatopozzi.me"
-  openSource: true
 - url: "https://www.robinwieruch.de/"
   name: "robinwieruch.de"
   developer: "Robin Wieruch"
@@ -699,8 +614,7 @@
   name: "rsms.me"
   developer: "Rasmus Andersson"
   stack: "HTML"
-  github: "https://github.com/rsms/rsms.me"
-  openSource: true
+  openSource: false
 - url: "https://samuelkraft.com/"
   name: "samuelkraft.com"
   developer: "Samuel Kraft"
@@ -737,13 +651,6 @@
   features: "Easter Eggs"
   github: "https://github.com/satnaing/satnaing.dev"
   openSource: true
-- url: "https://satnaing.dev/terminal/"
-  name: "satnaing.dev/terminal"
-  developer: "Sat Naing"
-  stack: "React"
-  features: "Interactive"
-  github: "https://github.com/satnaing/terminal-portfolio"
-  openSource: true
 - url: "https://scottspence.com/"
   name: "scottspence.com"
   developer: "Scott Spence"
@@ -752,21 +659,12 @@
   features: "Blog"
   github: "https://github.com/spences10/scottspence.com"
   openSource: true
-- url: "https://simbleau.dev/"
-  name: "simbleau.dev"
-  developer: "Spencer Imbleau"
-  stack: "Vue.js"
-  style: "Minimal"
-  features: "Blog"
-  github: "https://github.com/simbleau/simbleau.dev"
-  openSource: true
 - url: "https://simone.computer/"
   name: "simone.computer"
   developer: "Simone"
   stack: "HTML"
   features: "Windows 98"
-  github: "https://github.com/simonecorsi/simonecorsi.github.io"
-  openSource: true
+  openSource: false
 - url: "https://github.com/cobiwave/simplefolio"
   name: "Simplefolio"
   developer: "Jacobo Martinez"
@@ -781,13 +679,6 @@
   style: "Minimal"
   features: "Interactive"
   openSource: false
-- url: "https://github.com/rammcodes/Starter-Portfolio"
-  name: "Starter Portfolio"
-  developer: "Ram"
-  stack: "HTML"
-  features: "Basic"
-  github: "https://github.com/rammcodes/Starter-Portfolio"
-  openSource: true
 - url: "https://starter-templates.com/"
   name: "Starter Templates"
   developer: "Starter Templates"
@@ -800,15 +691,13 @@
   stack: "Angular"
   style: "Minimal"
   features: "Blog"
-  github: "https://github.com/AliAllaf/portfolio"
-  openSource: true
+  openSource: false
 - url: "https://sulayman-bowles.dev/"
   name: "sulayman-bowles.dev"
   developer: "Sulayman Bowles"
   stack: "React, TypeScript, Vite, Three.js"
   features: "Interactive helmet, essays"
-  github: "https://github.com/SulaymanB2024/Portfolio_Site"
-  openSource: true
+  openSource: false
 - url: "https://sznm.dev/"
   name: "sznm.dev"
   developer: "Agustinus Nathaniel"
