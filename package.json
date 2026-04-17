@@ -9,8 +9,25 @@
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
     "validate": "node scripts/validate.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/**' --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=85"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KodYazicam/awesome-developer-portfolios.git"
+  },
+  "homepage": "https://github.com/KodYazicam/awesome-developer-portfolios#readme",
+  "bugs": {
+    "url": "https://github.com/KodYazicam/awesome-developer-portfolios/issues"
+  },
+  "keywords": [
+    "awesome-list",
+    "portfolio",
+    "developer-portfolio",
+    "personal-website",
+    "inspiration"
+  ]
 }
