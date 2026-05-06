@@ -199,7 +199,6 @@
 | [jahir.dev](https://jahir.dev/) | Jahir Fiquitiva | Creative | Blog, Projects | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [theodorusclarence.com](https://theodorusclarence.com/) | Theodorus Clarence | Minimal | Blog, Library | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
 | [zenorocha.com](https://zenorocha.com/) | Zeno Rocha | Minimal | Blog | [🔓](https://github.com/zenorocha/zenorocha.com) |
-| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Minimal | Blog, Projects | ❌ |
 | [nikolovlazar.com](https://nikolovlazar.com/) | Lazar Nikolov | Creative | Blog | ❌ |
 | [nelsonlai.dev](https://nelsonlai.dev/) | Nelson Lai | Minimal | Blog | [🔓](https://github.com/nelsonlaidev/nelsonlai.dev) |
 | [anuragsinghbam.com](https://www.anuragsinghbam.com/) | Anurag Singh | Creative | Animations | [🔓](https://github.com/anuragsinghbam/portfolio) |
@@ -254,6 +253,7 @@
 | [Lexington Themes](https://lexingtonthemes.com/) | Michael Andreuzza | Creative | Templates | ❌ |
 | [miguel.build](https://miguel.build/) | Miguel Piedrafita | Minimal | Blog | ❌ |
 | [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Minimal | Live demos | ❌ |
+| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Minimal | Blog, Projects | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   compareRowDetails,
+  compareTechSections,
   compareWithReadme,
   markdownTables,
   normalizeUrl,
@@ -184,6 +185,56 @@ test("compareRowDetails checks a GitHub first column against data github", () =>
 `;
   const item = { url: "https://github.com/ada/a", name: "repo", developer: "Ada", github: "https://github.com/ada/b", openSource: true };
   assert.match(compareRowDetails([item], readme).join("\n"), /first column links https:\/\/github\.com\/ada\/a but data has github "https:\/\/github\.com\/ada\/b"/);
+});
+
+test("compareTechSections accepts a row under its own stack", () => {
+  const readme = `## 🛠️ By Tech Stack
+
+### ⚛️ React
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+`;
+  assert.deepEqual(compareTechSections([VALID], readme), []);
+});
+
+test("compareTechSections reports a row under the wrong stack", () => {
+  const readme = `## 🛠️ By Tech Stack
+
+### ▲ Next.js
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+`;
+  const errors = compareTechSections([{ ...VALID, stack: "Astro" }], readme).join("\n");
+  assert.match(errors, /README lists https:\/\/a.dev\/ under "Next.js" but data stack is "Astro"/);
+});
+
+test("compareTechSections ignores tables outside the tech-stack section", () => {
+  const readme = `## ⭐ Featured Portfolios
+
+### ▲ Next.js
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+`;
+  assert.deepEqual(compareTechSections([{ ...VALID, stack: "Astro" }], readme), []);
+});
+
+test("compareTechSections matches slash-separated sections and skips unknown rows", () => {
+  const readme = `## 🛠️ By Tech Stack
+
+### 🔶 Svelte / SvelteKit
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+| [missing.dev](https://missing.dev/) | Nobody |
+`;
+  assert.deepEqual(compareTechSections([{ ...VALID, stack: "Svelte" }], readme), []);
 });
 
 test("validate reports a missing UNIQUE marker block", () => {
