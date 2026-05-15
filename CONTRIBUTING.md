@@ -51,7 +51,7 @@ This project follows the [Contributor Covenant](./CODE_OF_CONDUCT.md). By partic
 3. **Create a branch** - `git checkout -b add-your-name`
 4. **Add your portfolio** - Add it to the correct category in README.md
 5. **Add the same URL to the index** - Add one entry to `data/portfolios.yml`
-6. **Regenerate the index** - Run `npm run generate` (updates the unique table at the bottom of README.md)
+6. **Regenerate the index** - Run `npm run generate` (updates the generated stats and the unique table in README.md)
 7. **Validate** - Run `npm run validate` and `npm test`
 8. **Commit changes** - `git commit -m "Add: YourName - Stack"`
 9. **Push to your fork** - `git push origin add-your-name`

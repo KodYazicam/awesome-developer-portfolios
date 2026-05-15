@@ -40,30 +40,32 @@
 
 <!-- STATS SECTION -->
 <div align="center">
+<!-- STATS:START -->
 <table>
 <tr>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Entries-hand--picked-blueviolet?style=for-the-badge&logo=folder" alt="Hand-picked"/>
-<br/><strong>curated</strong>
-<br/><sub>Same site may appear in several categories</sub>
+<img src="https://img.shields.io/badge/Entries-101-blueviolet?style=for-the-badge&logo=folder" alt="101 entries"/>
+<br/><strong>101</strong>
+<br/><sub>Curated entries</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Open_Source-marked-success?style=for-the-badge&logo=github" alt="Open Source"/>
-<br/><strong>🔓</strong>
-<br/><sub>Where the GitHub link is verified</sub>
+<img src="https://img.shields.io/badge/Open_Source-51-success?style=for-the-badge&logo=github" alt="51 open source"/>
+<br/><strong>51</strong>
+<br/><sub>With a public repository</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Tech_Stacks-10+-blue?style=for-the-badge&logo=code" alt="Tech Stacks"/>
-<br/><strong>10+</strong>
-<br/><sub>Different Tech Stacks</sub>
+<img src="https://img.shields.io/badge/Tech_Stacks-19-blue?style=for-the-badge&logo=code" alt="19 tech stacks"/>
+<br/><strong>19</strong>
+<br/><sub>Different technologies</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Design_Styles-8+-orange?style=for-the-badge&logo=palette" alt="Design Styles"/>
-<br/><strong>8+</strong>
-<br/><sub>Design Categories</sub>
+<img src="https://img.shields.io/badge/Design_Styles-8-orange?style=for-the-badge&logo=palette" alt="8 design styles"/>
+<br/><strong>8</strong>
+<br/><sub>Design categories</sub>
 </td>
 </tr>
 </table>
+<!-- STATS:END -->
 </div>
 
 ---
@@ -598,7 +600,7 @@ We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for 
 1. Fork the repository
 2. Add your portfolio in the correct category
 3. Add the same URL to `data/portfolios.yml`
-4. Run `npm run generate` to refresh the unique table at the bottom of this file
+4. Run `npm run generate` to refresh the generated stats and unique table
 5. Follow the format: `| [site.com](https://site.com/) | Your Name | Stack | Features | [🔓](https://github.com/...) |`
 6. Run `npm run validate` and `npm test`
 7. Submit a Pull Request
