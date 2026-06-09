@@ -9,12 +9,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lychee:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --config lychee.toml --verbose --no-progress --max-concurrency 4 README.md CONTRIBUTING.md data/portfolios.yml
+          args: --config lychee.toml --verbose --no-progress --max-concurrency 4 README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md data/portfolios.yml
           fail: ${{ github.event_name != 'pull_request' }}
