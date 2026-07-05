@@ -8,6 +8,7 @@ import {
   normalizeUrl,
   plainCell,
   readmeSiteUrls,
+  tocProblems,
   validate,
   validateItems,
 } from "../scripts/validate.mjs";
@@ -311,4 +312,63 @@ test("compareWithReadme reports both directions", () => {
 test("validate reports a stale generated block", () => {
   const errors = validate(README, YAML);
   assert.match(errors.join("\n"), /generated block is stale; run "npm run generate"/);
+});
+
+const TOC_DOC = `# Doc
+
+## Table of Contents
+
+- [Alpha](#alpha)
+- [Beta](#beta)
+  - [Beta One](#beta-one)
+
+## Alpha
+
+## Beta
+
+### Beta One
+`;
+
+test("tocProblems accepts a complete, ordered table of contents", () => {
+  assert.deepEqual(tocProblems(TOC_DOC), []);
+});
+
+test("tocProblems reports an anchor that matches no heading", () => {
+  const errors = tocProblems(TOC_DOC.replace("[Beta](#beta)", "[Beta](#missing)"));
+  assert.match(errors.join("\n"), /link #missing does not match any heading/);
+});
+
+test("tocProblems reports a duplicated entry", () => {
+  const errors = tocProblems(TOC_DOC.replace("- [Beta](#beta)", "- [Alpha](#alpha)\n- [Beta](#beta)"));
+  assert.match(errors.join("\n"), /#alpha is listed twice in the table of contents/);
+});
+
+test("tocProblems reports entries that are out of document order", () => {
+  const doc = TOC_DOC.replace("- [Alpha](#alpha)\n- [Beta](#beta)", "- [Beta](#beta)\n- [Alpha](#alpha)");
+  assert.match(tocProblems(doc).join("\n"), /lists #alpha after #beta but it appears earlier in the document/);
+});
+
+test("tocProblems reports an h2 section missing from the table", () => {
+  const errors = tocProblems(TOC_DOC.replace("- [Beta](#beta)\n", ""));
+  assert.match(errors.join("\n"), /heading "Beta" is missing from the table of contents/);
+});
+
+test("tocProblems ignores headings inside generated marker blocks", () => {
+  const doc = TOC_DOC.replace("## Alpha", "<!-- UNIQUE:START -->\n## Unique sites (1)\n<!-- UNIQUE:END -->\n\n## Alpha");
+  assert.deepEqual(tocProblems(doc), []);
+});
+
+test("tocProblems reports repeated heading anchors", () => {
+  const errors = tocProblems(`${TOC_DOC}\n## Beta\n`);
+  assert.match(errors.join("\n"), /heading "Beta" repeats the anchor #beta \(first at line 11\)/);
+});
+
+test("tocProblems requires a table only when asked", () => {
+  assert.deepEqual(tocProblems("# Doc\n"), []);
+  assert.match(tocProblems("# Doc\n", { requireToc: true }).join("\n"), /missing a "Table of Contents" heading/);
+});
+
+test("tocProblems ignores anchors inside fenced code", () => {
+  const doc = `${TOC_DOC}\n\`\`\`\n[Broken](#nope)\n\`\`\`\n`;
+  assert.deepEqual(tocProblems(doc), []);
 });

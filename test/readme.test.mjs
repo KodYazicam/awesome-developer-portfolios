@@ -3,25 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { anchorTargets, githubSlug, headingSlugs, tocProblems } from "../scripts/validate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const README = readFileSync(join(root, "README.md"), "utf8");
 
-/**
- * Heading slug the way GitHub renders anchors: lowercase, punctuation and
- * symbols dropped, spaces replaced with hyphens. Marks are kept, which is why
- * an emoji with a variation selector (for example "⚛️") leaves one behind.
- */
-export function githubSlug(text) {
-  return String(text)
-    .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\p{M}\p{Pc}\- ]/gu, "")
-    .replace(/ /g, "-");
-}
-
 /** Lines of a Markdown document that are not inside a fenced code block. */
-export function proseLines(markdown) {
+function proseLines(markdown) {
   const lines = [];
   let inFence = false;
   for (const line of String(markdown).split(/\r?\n/)) {
@@ -32,23 +20,6 @@ export function proseLines(markdown) {
     if (!inFence) lines.push(line);
   }
   return lines;
-}
-
-/** Anchors of all headings in document order. */
-export function headingSlugs(markdown) {
-  return proseLines(markdown)
-    .map((line) => line.match(/^#{1,6}\s+(.*)$/))
-    .filter(Boolean)
-    .map((match) => githubSlug(match[1]));
-}
-
-/** In-page link targets such as [React](#-react). */
-export function anchorTargets(markdown) {
-  const targets = [];
-  for (const line of proseLines(markdown)) {
-    for (const match of line.matchAll(/\]\(#([^)]+)\)/g)) targets.push(match[1]);
-  }
-  return targets;
 }
 
 /** Rows of every Markdown table, grouped so one table can be checked at a time. */
@@ -81,6 +52,13 @@ test("githubSlug matches GitHub anchors, including emoji with variation selector
 test("README heading anchors are unique", () => {
   const slugs = headingSlugs(README);
   assert.equal(new Set(slugs).size, slugs.length, "two headings produce the same anchor");
+});
+
+test("every Markdown doc has a consistent table of contents", () => {
+  for (const doc of ["README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) {
+    const problems = tocProblems(readFileSync(join(root, doc), "utf8"), { requireToc: doc === "README.md" });
+    assert.deepEqual(problems, [], `${doc}: ${problems.join("; ")}`);
+  }
 });
 
 test("every README anchor link resolves to a heading", () => {
