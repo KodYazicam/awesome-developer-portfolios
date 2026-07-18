@@ -126,6 +126,25 @@ test("buildTable renders one row per item and escapes cells", () => {
   assert.match(lines[3], /❌/);
 });
 
+test("buildTable marks a repository that shares its name with a live site", () => {
+  const table = buildTable([
+    { name: "ada.dev", url: "https://ada.dev/", developer: "Ada", openSource: true, github: "https://github.com/ada/site" },
+    { name: "ada.dev", url: "https://github.com/ada/site", developer: "Ada", openSource: true, github: "https://github.com/ada/site" },
+  ]);
+  assert.match(table, /\[ada\.dev\]\(https:\/\/ada\.dev\/\)/);
+  assert.match(table, /\[ada\.dev \(source\)\]\(https:\/\/github\.com\/ada\/site\)/);
+});
+
+test("buildTable compares names case-insensitively and keeps repository-only names", () => {
+  const table = buildTable([
+    { name: "Ada.dev", url: "https://ada.dev/", developer: "Ada", openSource: false },
+    { name: "ada.DEV", url: "https://github.com/ada/site", developer: "Ada", openSource: true, github: "https://github.com/ada/site" },
+    { name: "Template", url: "https://github.com/ada/template", developer: "Ada", openSource: true, github: "https://github.com/ada/template" },
+  ]);
+  assert.match(table, /\[ada\.DEV \(source\)\]/);
+  assert.match(table, /\[Template\]\(https:\/\/github\.com\/ada\/template\)/);
+});
+
 test("generated block has the marker structure", () => {
   const block = renderBlock([{ name: "a", url: "https://a.dev/", developer: "Ada", openSource: false }]);
   assert.ok(block.startsWith("<!-- UNIQUE:START -->\n## Unique sites (1)"));
