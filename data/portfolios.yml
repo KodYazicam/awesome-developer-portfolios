@@ -3,13 +3,17 @@
 #   url        required  unique http(s) URL of the site or repository
 #   name       required  display name
 #   developer  required  person or team behind it
-#   stack      optional  technologies, comma separated
-#   style      optional  visual style
+#   stack      optional  comma separated; one spelling per technology (Vue.js)
+#   style      optional  one of: 3D, Bento, Creative, Dark, Docs, Interactive,
+#                        Light, Minimal, Retro, Terminal
 #   features   optional  notable features carried over from the README tables
-#   stars      optional  GitHub star label carried over from the starred table
-#   price      optional  price label carried over from the premium templates table
+#   stars      optional  GitHub star label: "1k+", "800+"
+#   price      optional  "Free" or "From $49"
 #   github     optional  public source repository (implies openSource)
 #   openSource required  true only when a public repository is linked
+#
+# URLs are compared ignoring http/https, www., index.html, trailing slashes
+# and .git, so near-duplicates are rejected.
 #
 # Links are re-checked weekly by .github/workflows/links.yml; hosts that
 # block automated clients are listed in lychee.toml.
@@ -57,7 +61,7 @@
   name: "alsiam.com"
   developer: "Al Siam"
   stack: "Next.js"
-  style: "Dark theme"
+  style: "Dark"
   features: "Sections, Dark"
   openSource: false
 - url: "https://angular.dev/"
@@ -87,7 +91,7 @@
 - url: "https://github.com/antfu/antfu.me"
   name: "antfu.me"
   developer: "Anthony Fu"
-  stack: "Vue"
+  stack: "Vue.js"
   stars: "1k+"
   github: "https://github.com/antfu/antfu.me"
   openSource: true
@@ -242,7 +246,7 @@
 - url: "https://evanyou.me/"
   name: "evanyou.me"
   developer: "Evan You"
-  stack: "Vue"
+  stack: "Vue.js"
   openSource: false
 - url: "https://falakgala.dev/"
   name: "falakgala.dev"
@@ -521,7 +525,7 @@
   name: "parish.cv"
   developer: "Parish Khan"
   stack: "React, TypeScript, Vite"
-  style: "Creative (VS Code-inspired)"
+  style: "Creative"
   features: "VS Code-inspired interface, Dark theme"
   openSource: false
 - url: "https://paularmstrong.dev/"
@@ -555,7 +559,7 @@
   name: "praritsidana.com"
   developer: "Prarit Sidana"
   stack: "React"
-  style: "Dark theme"
+  style: "Dark"
   features: "Blog, project case studies"
   openSource: false
 - url: "https://rauno.me/"
