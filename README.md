@@ -13,7 +13,7 @@
 </p>
 
 <p>
-  <a href="http://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs Welcome"/></a>
+  <a href="https://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs Welcome"/></a>
   <img src="https://img.shields.io/badge/Hand--picked_list-blueviolet?style=flat-square" alt="Hand-picked"/>
   <img src="https://img.shields.io/badge/Not_an_official_awesome.re_list-lightgrey?style=flat-square" alt="Not awesome.re"/>
 </p>
