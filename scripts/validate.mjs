@@ -652,27 +652,40 @@ export function validate(readme, yamlText) {
   return errors;
 }
 
-function main() {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DOCS = ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"];
+
+/**
+ * Validate README.md, data/portfolios.yml and the tables of contents of the
+ * other docs under `root`. Returns `{ ok, message }` so the CLI and the tests
+ * share one code path.
+ */
+export function runValidate({ root = DEFAULT_ROOT } = {}) {
   try {
     const errors = validate(
       readFileSync(join(root, "README.md"), "utf8"),
       readFileSync(join(root, "data/portfolios.yml"), "utf8"),
     );
-    for (const doc of ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) {
-      errors.push(
-        ...tocProblems(readFileSync(join(root, doc), "utf8")).map((error) => `${doc}: ${error}`),
-      );
+    for (const doc of DOCS) {
+      errors.push(...tocProblems(readFileSync(join(root, doc), "utf8")).map((error) => `${doc}: ${error}`));
     }
     if (errors.length) {
-      console.error(`validation failed with ${errors.length} error(s):`);
-      for (const error of errors) console.error(`  - ${error}`);
-      process.exitCode = 1;
-      return;
+      return {
+        ok: false,
+        message: `validation failed with ${errors.length} error(s):\n${errors.map((error) => `  - ${error}`).join("\n")}`,
+      };
     }
-    console.log("data/portfolios.yml and README.md are valid and in sync");
+    return { ok: true, message: "data/portfolios.yml and README.md are valid and in sync" };
   } catch (error) {
-    console.error(`validation failed: ${error.message}`);
+    return { ok: false, message: `validation failed: ${error.message}` };
+  }
+}
+
+function main() {
+  const result = runValidate();
+  if (result.ok) console.log(result.message);
+  else {
+    console.error(result.message);
     process.exitCode = 1;
   }
 }

@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { parseYamlList } from "../scripts/generate.mjs";
-import { formatScalar, formatYaml, isFormatted, serializeItems, splitHeader } from "../scripts/format.mjs";
+import { formatScalar, formatYaml, isFormatted, runFormat, serializeItems, splitHeader } from "../scripts/format.mjs";
 
 const HEADER = "# Schema docs.\n# More docs.";
 const UNSORTED = `${HEADER}
@@ -55,4 +58,23 @@ test("formatYaml is idempotent", () => {
 test("formatYaml handles empty input", () => {
   assert.equal(formatYaml(""), "");
   assert.equal(formatYaml(`${HEADER}\n`), `${HEADER}\n`);
+});
+
+test("runFormat formats a file and --check reports its state", () => {
+  const root = mkdtempSync(join(tmpdir(), "adp-format-"));
+  mkdirSync(join(root, "data"));
+  const path = join(root, "data/portfolios.yml");
+  writeFileSync(path, UNSORTED);
+  assert.equal(runFormat({ root, check: true }).ok, false);
+  const written = runFormat({ root });
+  assert.equal(written.ok, true);
+  assert.match(written.message, /formatted 2 entries/);
+  assert.equal(runFormat({ root, check: true }).ok, true);
+  assert.equal(readFileSync(path, "utf8"), formatYaml(UNSORTED));
+});
+
+test("runFormat reports a missing file instead of throwing", () => {
+  const result = runFormat({ root: mkdtempSync(join(tmpdir(), "adp-format-")) });
+  assert.equal(result.ok, false);
+  assert.match(result.message, /format failed: ENOENT/);
 });
