@@ -44,13 +44,13 @@
 <table>
 <tr>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Entries-100-blueviolet?style=for-the-badge&logo=folder" alt="100 entries"/>
-<br/><strong>100</strong>
+<img src="https://img.shields.io/badge/Entries-99-blueviolet?style=for-the-badge&logo=folder" alt="99 entries"/>
+<br/><strong>99</strong>
 <br/><sub>Curated entries</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Open_Source-51-success?style=for-the-badge&logo=github" alt="51 open source"/>
-<br/><strong>51</strong>
+<img src="https://img.shields.io/badge/Open_Source-50-success?style=for-the-badge&logo=github" alt="50 open source"/>
+<br/><strong>50</strong>
 <br/><sub>With a public repository</sub>
 </td>
 <td align="center" width="25%">
@@ -272,7 +272,6 @@
 | [florin-pop.com](https://www.florin-pop.com/) | Florin Pop | Creative | Blog | ❌ |
 | [codebushi.com](https://codebushi.com/) | Shyam | Minimal | Templates | ❌ |
 | [justinformentin.com](https://justinformentin.com/) | Justin Formentin | Minimal | Blog | ❌ |
-| [ibaslogic.com](https://ibaslogic.com/) | Ibas Majid | Minimal | Blog | [🔓](https://github.com/Ibaslogic/Ibaslogic) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -656,7 +655,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 <!-- UNIQUE:START -->
-## Unique sites (100)
+## Unique sites (99)
 
 Same URL listed once. Categories above may repeat a site.
 
@@ -700,7 +699,6 @@ Same URL listed once. Categories above may repeat a site.
 | [florin-pop.com](https://www.florin-pop.com/) | Florin Pop | Gatsby | Creative | ❌ |
 | [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Astro | Minimal | ❌ |
 | [geoffrich.net](https://geoffrich.net/) | Geoff Rich | Svelte | Minimal | [🔓](https://github.com/geoffrich/geoffrich.net) |
-| [ibaslogic.com](https://ibaslogic.com/) | Ibas Majid | Gatsby | Minimal | [🔓](https://github.com/Ibaslogic/Ibaslogic) |
 | [jahir.dev (source)](https://github.com/jahirfiquitiva/jahir.dev) | Jahir Fiquitiva | Next.js |  | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [jahir.dev](https://jahir.dev/) | Jahir Fiquitiva | Next.js | Creative | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [jaredpalmer.com](https://jaredpalmer.com/) | Jared Palmer | React | Minimal | ❌ |
