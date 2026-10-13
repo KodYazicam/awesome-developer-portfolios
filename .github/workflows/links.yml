@@ -17,11 +17,58 @@ jobs:
   lychee:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      # Fixed title shared by the open/close steps so they always find the same issue.
+      TRACKING_TITLE: "[links] Weekly link check failed"
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: lycheeverse/lychee-action@v2
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
         with:
           args: --config lychee.toml --verbose --no-progress --max-concurrency 4 README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md data/portfolios.yml
+          output: lychee.md
           fail: ${{ github.event_name != 'pull_request' }}
+      - name: Open or update the link-check issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/link-check-issue.md"
+          {
+            echo "The scheduled link check failed on $(date -u +%Y-%m-%d)."
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "<details><summary>lychee report</summary>"
+            echo
+            if [ -s lychee.md ]; then
+              # Stay well below the 65536 character issue body limit.
+              head -c 50000 lychee.md
+            else
+              echo "No report was written; see the workflow log."
+            fi
+            echo
+            echo "</details>"
+          } > "$report"
+          number=$(gh issue list --state open --limit 100 --json number,title \
+            --jq '.[] | select(.title == env.TRACKING_TITLE) | .number' | head -n 1)
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$report"
+          else
+            gh issue create --title "$TRACKING_TITLE" --body-file "$report"
+          fi
+      - name: Close the link-check issue
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for number in $(gh issue list --state open --limit 100 --json number,title \
+            --jq '.[] | select(.title == env.TRACKING_TITLE) | .number'); do
+            gh issue close "$number" --comment "The scheduled link check passes again."
+          done
