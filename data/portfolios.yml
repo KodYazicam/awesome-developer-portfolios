@@ -108,6 +108,7 @@
   developer: "Sat Naing"
   stack: "Astro"
   features: "Blog, SEO"
+  stars: "5k+"
   github: "https://github.com/satnaing/astro-paper"
   openSource: true
 - url: "https://astro-paper.pages.dev/"
@@ -220,6 +221,7 @@
   developer: "Ryan Fitzgerald"
   stack: "HTML/CSS"
   features: "Simple"
+  stars: "5k+"
   github: "https://github.com/RyanFitzgerald/devportfolio"
   openSource: true
 - url: "https://dustinbrett.com/"
@@ -539,6 +541,7 @@
   developer: "Theodorus Clarence"
   stack: "Next.js"
   features: "TypeScript"
+  stars: "3.4k+"
   github: "https://github.com/theodorusclarence/ts-nextjs-tailwind-starter"
   openSource: true
 - url: "https://praritsidana.com/"
@@ -628,6 +631,7 @@
   developer: "Jacobo Martinez"
   stack: "HTML"
   features: "Minimal"
+  stars: "14k+"
   github: "https://github.com/cobiwave/simplefolio"
   openSource: true
 - url: "https://www.sj.land/"
@@ -675,6 +679,7 @@
   developer: "Sat Naing"
   stack: "React"
   features: "Terminal"
+  stars: "800+"
   github: "https://github.com/satnaing/terminal-portfolio"
   openSource: true
 - url: "https://github.com/theodorusclarence/theodorusclarence.com"
