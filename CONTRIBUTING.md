@@ -53,7 +53,7 @@ This project follows the [Contributor Covenant](./CODE_OF_CONDUCT.md). By partic
 3. **Create a branch** - `git checkout -b add-your-name`
 4. **Add your portfolio** - Add it to the correct category in README.md
 5. **Add the same URL to the index** - Add one entry to `data/portfolios.yml`
-6. **Regenerate the index** - Run `npm run generate` (updates the generated stats and the unique table in README.md)
+6. **Regenerate the index** - Run `npm run generate` (updates the generated stats and unique table in README.md and rewrites `data/portfolios.json`)
 7. **Validate** - Run `npm run check`
 8. **Commit changes** - `git commit -m "Add: YourName - Stack"`
 9. **Push to your fork** - `git push origin add-your-name`
@@ -168,7 +168,7 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `github` | ❌ | Public repository; required when `openSource` is `true` |
 | `openSource` | ✅ | `true` only when a public repository is linked |
 
-Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate` and `npm run check` (formatting, generated table, validation and tests). The scripts need Node.js 22 or newer (see `package.json`).
+Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate` and `npm run check` (formatting, generated table, validation and tests). `npm run generate` also rewrites `data/portfolios.json`, a machine-readable copy of the same entries - commit it together with the YAML, and never edit it by hand. The scripts need Node.js 22 or newer (see `package.json`).
 
 `npm run validate` also checks the hand-written tables of contents: every in-page anchor must resolve, entries must be unique and in document order, and every main section must be listed. Add a section to the table of contents when you add a heading.
 

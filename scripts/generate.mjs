@@ -8,6 +8,10 @@ export const END_MARKER = "<!-- UNIQUE:END -->";
 export const STATS_START_MARKER = "<!-- STATS:START -->";
 export const STATS_END_MARKER = "<!-- STATS:END -->";
 
+/** Machine-readable export of the index, written next to the YAML source. */
+export const JSON_PATH = "data/portfolios.json";
+const JSON_KEYS = ["url", "name", "developer", "stack", "style", "features", "stars", "price", "github", "openSource"];
+
 const KEY_PATTERN = /^[A-Za-z][A-Za-z0-9_]*$/;
 
 /**
@@ -191,6 +195,22 @@ export function distinctStacks(items) {
   return stacks;
 }
 
+/**
+ * The index as JSON, for consumers that should not have to parse the YAML
+ * subset: canonical key order, optional fields omitted, two-space indentation
+ * and a trailing newline so the output is byte-for-byte reproducible.
+ */
+export function renderJson(items) {
+  const portfolios = items.map((item) => {
+    const entry = {};
+    for (const key of JSON_KEYS) {
+      if (item[key] !== undefined) entry[key] = item[key];
+    }
+    return entry;
+  });
+  return `${JSON.stringify({ count: portfolios.length, portfolios }, null, 2)}\n`;
+}
+
 /** The stats table at the top of README.md, derived from the data. */
 export function renderStats(items) {
   const entries = items.length;
@@ -249,6 +269,7 @@ export function generate(readme, yamlText) {
       append: false,
       label: "STATS",
     }),
+    json: renderJson(items),
   };
 }
 
@@ -261,16 +282,30 @@ const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export function runGenerate({ root = DEFAULT_ROOT, check = false } = {}) {
   try {
     const readmePath = join(root, "README.md");
+    const jsonPath = join(root, JSON_PATH);
     const current = readFileSync(readmePath, "utf8");
-    const { items, readme } = generate(current, readFileSync(join(root, "data/portfolios.yml"), "utf8"));
+    const { items, readme, json } = generate(current, readFileSync(join(root, "data/portfolios.yml"), "utf8"));
     if (check) {
-      if (readme !== current) {
-        return { ok: false, message: 'README.md is out of date; run "npm run generate" and commit the result' };
+      let currentJson = null;
+      try {
+        currentJson = readFileSync(jsonPath, "utf8");
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
       }
-      return { ok: true, message: `README.md is up to date (${items.length} unique sites)` };
+      const stale = [];
+      if (readme !== current) stale.push("README.md");
+      if (currentJson !== json) stale.push(JSON_PATH);
+      if (stale.length) {
+        return {
+          ok: false,
+          message: `${stale.join(" and ")} ${stale.length > 1 ? "are" : "is"} out of date; run "npm run generate" and commit the result`,
+        };
+      }
+      return { ok: true, message: `README.md and ${JSON_PATH} are up to date (${items.length} unique sites)` };
     }
     writeFileSync(readmePath, readme);
-    return { ok: true, message: `unique sites: ${items.length}` };
+    writeFileSync(jsonPath, json);
+    return { ok: true, message: `wrote README.md and ${JSON_PATH} (unique sites: ${items.length})` };
   } catch (error) {
     return { ok: false, message: `generate failed: ${error.message}` };
   }
