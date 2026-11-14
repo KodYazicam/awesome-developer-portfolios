@@ -38,6 +38,18 @@ const PORTFOLIO_TABLE_HEADS = new Set(["Portfolio", "Template"]);
 const STARS_PATTERN = /^\d+(?:\.\d+)?k?\+$/i;
 const PRICE_PATTERN = /^(Free|From \$\d+)$/;
 
+/**
+ * Table columns that repeat information from a data field. The feature-like
+ * columns all feed the free-form `features` field; `Author` is the developer.
+ */
+const CONTENT_COLUMNS = {
+  Features: "features",
+  CMS: "features",
+  "Animation Library": "features",
+  Languages: "features",
+  Author: "developer",
+};
+
 /** Style labels used in the data file; extend the list when a new style appears. */
 export const CANONICAL_STYLES = [
   "3D",
@@ -570,6 +582,37 @@ export function compareRowDetails(items, readme) {
           errors.push(`${at}: README links ${github[0]} but data has no github`);
         } else if (github && item.github && normalizeUrl(github[0]) !== normalizeUrl(item.github)) {
           errors.push(`${at}: README links ${github[0]} but data has github "${item.github}"`);
+        }
+      }
+      for (const [columnName, key] of Object.entries(CONTENT_COLUMNS)) {
+        const cellIndex = column(columnName);
+        if (cellIndex === -1) continue;
+        const shown = plainCell(row[cellIndex]);
+        if (!shown) continue;
+        const actual = String(item[key] ?? "").trim();
+        if (!actual) {
+          errors.push(`${at}: README shows ${columnName.toLowerCase()} "${shown}" but data has no ${key}`);
+          continue;
+        }
+        if (columnName === "Author") {
+          if (!labelsAgree(shown, actual)) {
+            errors.push(`${at}: author "${shown}" does not match data developer "${actual}"`);
+          }
+          continue;
+        }
+        const known = labelTokens(actual);
+        const missing = shown
+          .split(/[,&/]/)
+          .map((token) => token.trim())
+          .filter(Boolean)
+          .filter((token) => {
+            const normalized = normalizeLabel(token);
+            return !known.some((candidate) => candidate.includes(normalized) || normalized.includes(candidate));
+          });
+        if (missing.length) {
+          errors.push(
+            `${at}: ${columnName.toLowerCase()} "${missing.join(", ")}" missing from data ${key} "${actual}"`,
+          );
         }
       }
       if (/^https:\/\/github\.com\//.test(first[2]) && item.github) {
