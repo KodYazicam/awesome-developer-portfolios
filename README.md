@@ -199,6 +199,7 @@
 | [felixvemmer.com](https://www.felixvemmer.com/) | Felix Vemmer | Minimal | Blog | [🔓](https://github.com/felixvemmer/felixvemmer.com) |
 | [braydoncoyer.dev](https://www.braydoncoyer.dev/) | Braydon Coyer | Creative | Blog | [🔓](https://github.com/braydoncoyer/braydoncoyer.dev) |
 | [kavinvalli.com](https://kavinvalli.com/) | Kavin Valli | Minimal | Blog | [🔓](https://github.com/kxvn-lx/website) |
+| [falakgala.dev](https://falakgala.dev/) | Falak Gala | Minimal | Blog, Projects, AI | [🔓](https://github.com/FALAK097/personal-site) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -470,7 +471,7 @@
 | [maximeheckel.com](https://maximeheckel.com/) | Maxime Heckel | Next.js | Framer, R3F | [🔓](https://github.com/MaximeHeckel/blog.maximeheckel.com) |
 | [olaolu.dev](https://olaolu.dev/) | Olaolu Olawuyi | HTML | GSAP | [🔓](https://github.com/whizkydee/olaolu.dev) |
 | [anuragsinghbam.com](https://www.anuragsinghbam.com/) | Anurag Singh | Next.js | Framer Motion | [🔓](https://github.com/anuragsinghbam/portfolio) |
-| [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js | Three.js | ❌ |
+| [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js | GSAP | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -660,7 +661,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 <!-- UNIQUE:START -->
-## Unique sites (116)
+## Unique sites (118)
 
 Same URL listed once. Categories above may repeat a site.
 
@@ -670,7 +671,7 @@ Same URL listed once. Categories above may repeat a site.
 | [adityarao.dev](https://adityarao.dev/) | Aditya Rao | Minimal | ❌ |
 | [adriengervaix.com](https://adriengervaix.com/) | Adrien Gervaix | Three.js | ❌ |
 | [ahmadawais.com](https://ahmadawais.com/) | Ahmad Awais | Creative | ❌ |
-| [Ali Haider](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js | ❌ |
+|[alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js | ❌ |
 | [andybell.co.uk](https://andy-bell.co.uk/) | Andy Bell | HTML | [🔓](https://github.com/andy-piccalilli/andy-bell-2021-piccalilli-course) |
 | [angular.dev](https://angular.dev/) | Angular Team | Docs | [🔓](https://github.com/angular/angular) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Minimal | [🔓](https://github.com/AnishDe12020/portfolio) |
@@ -690,6 +691,7 @@ Same URL listed once. Categories above may repeat a site.
 | [bruno-simon.com](https://bruno-simon.com/) | Bruno Simon | Three.js | ❌ |
 | [cassie.codes](https://www.cassie.codes/) | Cassie Evans | Svelte | [🔓](https://github.com/cassieevans/cassie.codes) |
 | [cassie.codes](https://github.com/cassieevans/cassie.codes) | Cassie Evans | 200+ | ❌ |
+| [chill-astro.github.io](https://chill-astro.github.io/) | Chill-Astro Software | HTML, CSS, Vanilla JS | [🔓](https://github.com/Chill-Astro/chill-astro.github.io) |
 | [codebushi.com](https://codebushi.com/) | Shyam | Minimal | [🔓](https://github.com/colbyfayock/codebushi) |
 | [codrops.com](https://tympanus.net/codrops/) | Codrops | Various | ❌ |
 | [Cruip](https://cruip.com/) | Various | From $69 | ❌ |
@@ -702,6 +704,7 @@ Same URL listed once. Categories above may repeat a site.
 | [dustinbrett.com](https://dustinbrett.com/) | Dustin Brett | React | [🔓](https://github.com/DustinBrett/daedalOS) |
 | [elian.codes](https://www.elian.codes/) | Elian Van Cutsem | Minimal | [🔓](https://github.com/ElianCodes/ElianCodes-frontend) |
 | [evanyou.me](https://evanyou.me/) | Evan You | Vue | ❌ |
+| [falakgala.dev](https://falakgala.dev/) | Falak Gala | Next.js | [🔓](https://github.com/FALAK097/personal-site) |
 | [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Creative | [🔓](https://github.com/matfantinel/matfantinel.github.io) |
 | [felixvemmer.com](https://www.felixvemmer.com/) | Felix Vemmer | Minimal | [🔓](https://github.com/felixvemmer/felixvemmer.com) |
 | [florin-pop.com](https://www.florin-pop.com/) | Florin Pop | Creative | [🔓](https://github.com/florinpop17/florinpop.com) |

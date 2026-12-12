@@ -776,8 +776,15 @@
   openSource: true
 
 - url: "https://alihaiderdev.netlify.app/"
-  name: "Ali Haider"
+  name: "alihaiderdev.netlify.app"
   developer: "Ali Haider"
   stack: "Three.js"
   style: "Dark"
   openSource: false
+- url: "https://falakgala.dev/"
+  name: "falakgala.dev"
+  developer: "Falak Gala"
+  stack: "Next.js"
+  style: "Minimal"
+  github: "https://github.com/FALAK097/personal-site"
+  openSource: true
