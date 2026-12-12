@@ -10,7 +10,7 @@ export const STATS_END_MARKER = "<!-- STATS:END -->";
 
 /** Machine-readable export of the index, written next to the YAML source. */
 export const JSON_PATH = "data/portfolios.json";
-const JSON_KEYS = ["url", "name", "developer", "stack", "style", "features", "stars", "price", "github", "openSource"];
+export const JSON_KEYS = ["url", "name", "developer", "stack", "style", "features", "stars", "price", "github", "openSource"];
 
 const KEY_PATTERN = /^[A-Za-z][A-Za-z0-9_]*$/;
 
