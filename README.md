@@ -663,7 +663,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 <!-- UNIQUE:START -->
-## Unique sites (118)
+## Unique sites (119)
 
 Same URL listed once. Categories above may repeat a site.
 
@@ -673,7 +673,7 @@ Same URL listed once. Categories above may repeat a site.
 | [adityarao.dev](https://adityarao.dev/) | Aditya Rao | Minimal | ❌ |
 | [adriengervaix.com](https://adriengervaix.com/) | Adrien Gervaix | Three.js | ❌ |
 | [ahmadawais.com](https://ahmadawais.com/) | Ahmad Awais | Creative | ❌ |
-|[alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js | ❌ |
+| [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js | ❌ |
 | [andybell.co.uk](https://andy-bell.co.uk/) | Andy Bell | HTML | [🔓](https://github.com/andy-piccalilli/andy-bell-2021-piccalilli-course) |
 | [angular.dev](https://angular.dev/) | Angular Team | Docs | [🔓](https://github.com/angular/angular) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Minimal | [🔓](https://github.com/AnishDe12020/portfolio) |
