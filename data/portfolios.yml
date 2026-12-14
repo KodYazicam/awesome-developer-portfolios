@@ -781,3 +781,9 @@
   style: "Minimal"
   github: "https://github.com/FALAK097/personal-site"
   openSource: true
+- url: https://praritsidana.com/
+  name: praritsidana.com
+  developer: Prarit Sidana
+  stack: React, TypeScript, Tailwind CSS, Vite
+  style: Dark theme
+  openSource: false
