@@ -794,3 +794,10 @@
   stack: React, TypeScript, Tailwind CSS, Vite
   style: Dark theme
   openSource: false
+- url: "https://lovelyfriendly.com/"
+  name: "lovelyfriendly.com"
+  developer: "Oleg Vishnevsky"
+  stack: "HTML, CSS, JavaScript, WebGL"
+  style: "Interactive"
+  github: "https://github.com/vishnevskyoleg/portfolio-site"
+  openSource: true
