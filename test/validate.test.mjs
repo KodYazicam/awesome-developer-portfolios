@@ -291,10 +291,72 @@ test("compareRowDetails ignores tables that are not Portfolio/Template tables", 
   assert.deepEqual(compareRowDetails([VALID], readme), []);
 });
 
-test("normalizeUrl ignores www, trailing slash, .git and fragment", () => {
+test("normalizeUrl ignores protocol, www, index.html, trailing slash, .git and fragment", () => {
   assert.equal(normalizeUrl("https://www.a.dev/x/#top"), "https://a.dev/x");
+  assert.equal(normalizeUrl("http://www.a.dev:80/x/index.html"), "https://a.dev/x");
   assert.equal(normalizeUrl("https://github.com/a/b.git"), "https://github.com/a/b");
   assert.equal(normalizeUrl("not a url"), "not a url");
+});
+
+test("normalizeUrl keeps a non-default port", () => {
+  assert.equal(normalizeUrl("https://a.dev:8443/x/"), "https://a.dev:8443/x");
+});
+
+test("validateItems rejects two live entries with the same name", () => {
+  const errors = validateItems([
+    { ...VALID, github: undefined, openSource: false },
+    { ...VALID, url: "https://b.dev/", name: "A.DEV", github: undefined, openSource: false },
+  ]);
+  assert.match(errors.join("\n"), /name "A\.DEV" is already used by item #1 \("a\.dev"\) for a different site/);
+});
+
+test("validateItems allows a live site and its repository to share a name", () => {
+  const errors = validateItems([
+    { ...VALID, url: "https://a.dev/" },
+    { ...VALID, url: "https://github.com/ada/a", name: "a.dev" },
+  ]);
+  assert.deepEqual(errors, []);
+});
+
+test("validateItems checks the stars and price label formats", () => {
+  assert.deepEqual(validateItems([{ ...VALID, stars: "1k+", price: "From $49" }]), []);
+  assert.match(validateItems([{ ...VALID, stars: "many" }]).join("\n"), /"stars" must look like "1k\+" or "800\+"/);
+  assert.match(validateItems([{ ...VALID, price: "cheap" }]).join("\n"), /"price" must be "Free" or "From \$49"/);
+});
+
+test("validateItems rejects credentials in a URL", () => {
+  const errors = validateItems([{ ...VALID, url: "https://user:pass@a.dev/" }]);
+  assert.match(errors.join("\n"), /url must not contain credentials/);
+});
+
+test("validateItems rejects a URL that passes the pattern but cannot be parsed", () => {
+  assert.match(validateItems([{ ...VALID, url: "https://?" }]).join("\n"), /url is not a valid URL/);
+});
+
+test("validateItems rejects empty and repeated stack tokens", () => {
+  assert.match(validateItems([{ ...VALID, stack: "React, " }]).join("\n"), /"stack" must not contain empty items/);
+  assert.match(validateItems([{ ...VALID, stack: "React, react" }]).join("\n"), /"stack" repeats "react"/);
+});
+
+test("validateItems rejects one technology spelled two ways", () => {
+  const errors = validateItems([
+    { ...VALID, stack: "Vue.js" },
+    { ...VALID, url: "https://b.dev/", name: "b.dev", stack: "Vue" },
+  ]);
+  assert.match(errors.join("\n"), /stack spellings "Vue\.js" \(item #1\), "Vue" \(item #2\) all mean "vue"; use one spelling/);
+});
+
+test("validateItems rejects a style outside the canonical list", () => {
+  assert.match(validateItems([{ ...VALID, style: "Fancy" }]).join("\n"), /"style" must be one of 3D, Bento, Creative/);
+});
+
+test("validateItems rejects untrimmed text values", () => {
+  assert.match(validateItems([{ ...VALID, developer: " Ada " }]).join("\n"), /"developer" must not have leading or trailing whitespace/);
+});
+
+test("validateItems rejects a github URL with a query or fragment", () => {
+  const errors = validateItems([{ ...VALID, github: "https://github.com/ada/a?tab=readme" }]);
+  assert.match(errors.join("\n"), /"github" must not have a query or fragment/);
 });
 
 test("readmeSiteUrls reads only Portfolio/Template tables", () => {
