@@ -148,7 +148,7 @@
 | [zenorocha.com](https://zenorocha.com/) 💎 | Zeno Rocha | Next.js | Minimal | [🔓](https://github.com/zenorocha/zenorocha.com) |
 | [manuelmoreale.com](https://manuelmoreale.com/) 💎 | Manuel Moreale | HTML | Minimal | ❌ |
 | [danabra.mov](https://danabra.mov/) 💎✨ | Dan Abramov | Next.js | Creative | ❌ |
-| [overreacted.io](https://overreacted.io/) 💎📝 | Dan Abramov | Gatsby | Blog | [🔓](https://github.com/gaearon/overreacted.io) |
+| [overreacted.io](https://overreacted.io/) 💎📝 | Dan Abramov | Gatsby | Minimal | [🔓](https://github.com/gaearon/overreacted.io) |
 | [ped.ro](https://ped.ro/) 💎 | Pedro Duarte | Next.js | Minimal | ❌ |
 | [magicpattern.design](https://www.magicpattern.design/tools) 💎 | Jim Raptis | Next.js | Creative | ❌ |
 | [parish.cv](https://parish.cv/) ✨🌙 | Parish Khan | React, TypeScript, Vite | Creative (VS Code-inspired) | ❌ |
@@ -242,7 +242,7 @@
 | [onur.dev](https://onur.dev/) | Onur Şuyalçınkaya | Minimal | Blog | [🔓](https://github.com/suyalcinkaya/onur.dev) |
 | [paularmstrong.dev](https://paularmstrong.dev/) | Paul Armstrong | Minimal | Blog | [🔓](https://github.com/paularmstrong/paularmstrong.dev) |
 | [astro-paper.pages.dev](https://astro-paper.pages.dev/) | Sat Naing | Minimal | Template | [🔓](https://github.com/satnaing/astro-paper) |
-| [lexingtonthemes.com](https://lexingtonthemes.com/) | Michael Andreuzza | Creative | Templates | ❌ |
+| [Lexington Themes](https://lexingtonthemes.com/) | Michael Andreuzza | Creative | Templates | ❌ |
 | [miguel.build](https://miguel.build/) | Miguel Piedrafita | Minimal | Blog | ❌ |
 | [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Minimal | Live demos | ❌ |
 
@@ -703,7 +703,7 @@ Same URL listed once. Categories above may repeat a site.
 | [kentcdodds.com](https://kentcdodds.com/) | Kent C. Dodds | React, Remix | Creative | [🔓](https://github.com/kentcdodds/kentcdodds.com) |
 | [krutiepatel.com](https://krutiepatel.com/) | Krutie Patel | Vue.js, Nuxt.js | Minimal | ❌ |
 | [leerob.com](https://leerob.com/) | Lee Robinson | Next.js | Minimal | [🔓](https://github.com/leerob/next-mdx-blog) |
-| [lexingtonthemes.com](https://lexingtonthemes.com/) | Michael Andreuzza | Astro | Creative | ❌ |
+| [Lexington Themes](https://lexingtonthemes.com/) | Michael Andreuzza | Astro | Creative | ❌ |
 | [linuxbeast.com](https://linuxbeast.com/) | Linux Beast | HTML, CSS, JavaScript | Terminal | ❌ |
 | [lovelyfriendly.com](https://lovelyfriendly.com/) | Oleg Vishnevsky | HTML, CSS, JavaScript, WebGL |  | [🔓](https://github.com/vishnevskyoleg/portfolio-site) |
 | [magicpattern.design](https://www.magicpattern.design/tools) | Jim Raptis | Next.js | Creative | ❌ |

@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  compareRowDetails,
   compareWithReadme,
+  markdownTables,
   normalizeUrl,
+  plainCell,
   readmeSiteUrls,
   validate,
   validateItems,
@@ -67,8 +70,23 @@ test("duplicate URLs are rejected", () => {
   assert.match(errors.join("\n"), /duplicate url "https:\/\/a.dev\/" \(also item #1\)/);
 });
 
+test("URLs that only differ after normalization are rejected", () => {
+  const errors = validateItems([
+    { ...VALID, url: "https://a.dev/" },
+    { ...VALID, url: "https://www.a.dev", name: "again" },
+  ]);
+  assert.match(errors.join("\n"), /normalizes to "https:\/\/a.dev", same as item #1/);
+});
+
 test("bad URLs are rejected", () => {
-  for (const url of ["a.dev", "ftp://a.dev/", "https://a.dev/with space", "https://a.dev/(x)"]) {
+  for (const url of [
+    "a.dev",
+    "ftp://a.dev/",
+    "https://a.dev/with space",
+    "https://a.dev/(x)",
+    "https://a.dev/x|y",
+    "https://a.dev/x\\y",
+  ]) {
     const errors = validateItems([{ ...VALID, url }]);
     assert.match(errors.join("\n"), /url must be an http\(s\) URL/);
   }
@@ -89,6 +107,49 @@ test("github implies openSource and openSource implies github", () => {
 test("github must be a repository URL", () => {
   const errors = validateItems([{ ...VALID, github: "https://gitlab.com/ada/a" }]);
   assert.match(errors.join("\n"), /"github" must be a https:\/\/github\.com\/owner\/repo URL/);
+});
+
+test("markdownTables keeps escaped pipes inside a cell", () => {
+  const table = "| Portfolio | Developer |\n| --- | --- |\n| [a](https://a.dev/) | A\\|B |\n";
+  const tables = markdownTables(table);
+  assert.equal(tables.length, 1);
+  assert.deepEqual(tables[0].header, ["Portfolio", "Developer"]);
+  assert.deepEqual(tables[0].rows, [["[a](https://a.dev/)", "A\\|B"]]);
+});
+
+test("plainCell keeps link labels and drops icons", () => {
+  assert.equal(plainCell("[a.dev](https://a.dev/) 💎📝"), "a.dev");
+  assert.equal(plainCell("  Anthony   Fu  "), "Anthony Fu");
+});
+
+test("compareRowDetails accepts a consistent row", () => {
+  assert.deepEqual(compareRowDetails([VALID], README), []);
+});
+
+test("compareRowDetails reports developer, stack, style and open source drift", () => {
+  const readme = `| Portfolio | Developer | Stack | Style | Open Source |
+| --- | --- | --- | --- | :---: |
+| [a.dev](https://a.dev/) | Bob | Vue | Creative | ❌ |
+`;
+  const errors = compareRowDetails([VALID], readme).join("\n");
+  assert.match(errors, /developer "Bob" does not match data developer "Ada"/);
+  assert.match(errors, /stack "Vue" does not match data stack "React"/);
+  assert.match(errors, /style "Creative" does not match data style "Minimal"/);
+  assert.match(errors, /README marks open source as false but data has openSource: true/);
+});
+
+test("compareRowDetails reports a mismatched GitHub link", () => {
+  const readme = README.replace("https://github.com/ada/a", "https://github.com/ada/other");
+  const errors = compareRowDetails([VALID], readme).join("\n");
+  assert.match(errors, /README links https:\/\/github\.com\/ada\/other but data has github "https:\/\/github\.com\/ada\/a"/);
+});
+
+test("compareRowDetails ignores tables that are not Portfolio/Template tables", () => {
+  const readme = `| Tool | Description |
+| --- | --- |
+| [a.dev](https://a.dev/) | Not a portfolio table |
+`;
+  assert.deepEqual(compareRowDetails([VALID], readme), []);
 });
 
 test("normalizeUrl ignores www, trailing slash, .git and fragment", () => {

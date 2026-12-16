@@ -131,6 +131,11 @@ test("updateReadme rejects a lone marker", () => {
   assert.throws(() => updateReadme("<!-- UNIQUE:START -->\nx", "block"), /only one of the UNIQUE markers/);
 });
 
+test("updateReadme rejects repeated marker blocks", () => {
+  const readme = "<!-- UNIQUE:START -->\na\n<!-- UNIQUE:END -->\n<!-- UNIQUE:START -->\nb\n<!-- UNIQUE:END -->\n";
+  assert.throws(() => updateReadme(readme, "block"), /more than one UNIQUE marker block/);
+});
+
 test("generate is idempotent", () => {
   const first = generate("intro\n", SAMPLE);
   const second = generate(first.readme, SAMPLE);
