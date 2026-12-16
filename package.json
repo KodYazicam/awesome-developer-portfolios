@@ -5,7 +5,7 @@
   "description": "Curated list of developer portfolios. The README unique-sites table is generated from data/portfolios.yml.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",
