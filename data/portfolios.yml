@@ -57,6 +57,7 @@
   name: "alsiam.com"
   developer: "Al Siam"
   stack: "Next.js"
+  style: "Dark theme"
   features: "Sections, Dark"
   openSource: false
 - url: "https://angular.dev/"

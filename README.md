@@ -208,7 +208,7 @@
 | [felixvemmer.com](https://www.felixvemmer.com/) | Felix Vemmer | Minimal | Blog | ❌ |
 | [braydoncoyer.dev](https://www.braydoncoyer.dev/) | Braydon Coyer | Creative | Blog | [🔓](https://github.com/braydoncoyer/braydoncoyer.dev) |
 | [falakgala.dev](https://falakgala.dev/) | Falak Gala | Minimal | Blog, Projects, AI | [🔓](https://github.com/FALAK097/personal-site) |
-| [alsiam.com](https://alsiam.com/) | Al Siam | Next.js | Sections, Dark | ❌ |
+| [alsiam.com](https://alsiam.com/) | Al Siam | Dark theme | Sections, Dark | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -668,7 +668,7 @@ Same URL listed once. Categories above may repeat a site.
 | [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Astro | Minimal | ❌ |
 | [ahmadawais.com](https://ahmadawais.com/) | Ahmad Awais | Vue.js | Creative | ❌ |
 | [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js |  | ❌ |
-| [alsiam.com](https://alsiam.com/) | Al Siam | Next.js |  | ❌ |
+| [alsiam.com](https://alsiam.com/) | Al Siam | Next.js | Dark theme | ❌ |
 | [angular.dev](https://angular.dev/) | Angular Team | Angular | Docs | [🔓](https://github.com/angular/angular) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Next.js | Minimal | [🔓](https://github.com/AnishDe12020/portfolio) |
 | [antfu.me](https://antfu.me/) | Anthony Fu | Vite, Vue.js | Minimal | [🔓](https://github.com/antfu/antfu.me) |

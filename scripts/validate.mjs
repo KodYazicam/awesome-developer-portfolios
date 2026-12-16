@@ -276,6 +276,14 @@ export function compareRowDetails(items, readme) {
       check("style", column("Style"), item.style, "style");
       check("stack", column("Stack"), item.stack, "stack");
 
+      const styleColumn = column("Style");
+      if (styleColumn !== -1) {
+        const cell = plainCell(row[styleColumn]);
+        if (cell && item.stack && labelsAgree(cell, item.stack) && !(item.style && labelsAgree(cell, item.style))) {
+          errors.push(`${at}: style "${cell}" is a stack, not a style`);
+        }
+      }
+
       const starsColumn = column("Stars");
       if (starsColumn !== -1) {
         const expected = plainCell(row[starsColumn]);
@@ -283,6 +291,16 @@ export function compareRowDetails(items, readme) {
           errors.push(`${at}: README shows stars "${expected}" but data has no stars`);
         } else if (expected && item.stars && !labelsAgree(expected, item.stars)) {
           errors.push(`${at}: stars "${expected}" does not match data stars "${item.stars}"`);
+        }
+      }
+
+      const priceColumn = column("Price");
+      if (priceColumn !== -1) {
+        const expected = plainCell(row[priceColumn]);
+        if (expected && !item.price) {
+          errors.push(`${at}: README shows price "${expected}" but data has no price`);
+        } else if (expected && item.price && !labelsAgree(expected, item.price)) {
+          errors.push(`${at}: price "${expected}" does not match data price "${item.price}"`);
         }
       }
 
