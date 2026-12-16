@@ -152,6 +152,31 @@ export function markdownTables(markdown) {
   return tables;
 }
 
+/** Section headings (h2/h3) in effect on each line, ignoring fenced code. */
+export function sectionHeadings(markdown) {
+  const sections = [];
+  let h2 = "";
+  let h3 = "";
+  let inFence = false;
+  for (const line of String(markdown).split(/\r?\n/)) {
+    const text = line.trim();
+    if (text.startsWith("```")) {
+      inFence = !inFence;
+    } else if (!inFence) {
+      const second = text.match(/^##\s+(.*)$/);
+      const third = text.match(/^###\s+(.*)$/);
+      if (second) {
+        h2 = second[1];
+        h3 = "";
+      } else if (third) {
+        h3 = third[1];
+      }
+    }
+    sections.push({ h2, h3 });
+  }
+  return sections;
+}
+
 /** URLs linked from the first column of Portfolio/Template tables, before the generated block. */
 export function readmeSiteUrls(readme) {
   const before = String(readme).split(START_MARKER)[0];
@@ -277,6 +302,44 @@ export function compareRowDetails(items, readme) {
   return errors;
 }
 
+/** Tokens of a label: lowercase, ".js" dropped, split on commas, ampersands and slashes. */
+function labelTokens(value) {
+  return normalizeLabel(value)
+    .split(/[,&/]/)
+    .map((token) => token.trim().replace(/^[^\p{L}\p{N}]+/u, ""))
+    .filter(Boolean);
+}
+
+/**
+ * Each row of a tech-stack table must name a technology the data entry uses.
+ * The section heading is the expectation ("▲ Next.js" -> next), so a row that
+ * sits under the wrong stack is reported even when the table has no Stack column.
+ */
+export function compareTechSections(items, readme) {
+  const errors = [];
+  const byUrl = new Map(items.filter((item) => item.url).map((item) => [normalizeUrl(item.url), item]));
+  const sections = sectionHeadings(readme);
+  for (const table of markdownTables(readme)) {
+    if (!PORTFOLIO_TABLE_HEADS.has(table.header[0])) continue;
+    const { h2, h3 } = sections[table.line - 1] ?? {};
+    if (plainCell(h2) !== "By Tech Stack" || !h3) continue;
+    const expected = labelTokens(h3);
+    if (!expected.length) continue;
+    const label = plainCell(h3).replace(/^[^\p{L}\p{N}]+/u, "");
+    for (const row of table.rows) {
+      const first = (row[0] ?? "").match(/\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/);
+      if (!first) continue;
+      const item = byUrl.get(normalizeUrl(first[1]));
+      if (!item || !item.stack) continue;
+      const actual = new Set(labelTokens(item.stack));
+      if (!expected.some((token) => actual.has(token))) {
+        errors.push(`README lists ${item.url} under "${label}" but data stack is "${item.stack}"`);
+      }
+    }
+  }
+  return errors;
+}
+
 export function validate(readme, yamlText) {
   const items = parseYamlList(yamlText);
   const text = String(readme);
@@ -284,6 +347,7 @@ export function validate(readme, yamlText) {
     ...validateItems(items),
     ...compareWithReadme(items, text),
     ...compareRowDetails(items, text),
+    ...compareTechSections(items, text),
   ];
   const starts = text.split(START_MARKER).length - 1;
   const ends = text.split(END_MARKER).length - 1;
