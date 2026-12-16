@@ -1,0 +1,26 @@
+# Configuration for the Link check workflow (.github/workflows/links.yml).
+# Run locally with: lychee README.md CONTRIBUTING.md data/portfolios.yml
+
+# Retry transient failures and slow hosts instead of failing the weekly run.
+max_retries = 2
+retry_wait_time = 5
+timeout = 30
+
+# 429 is a rate limit, not a broken link.
+accept = ["200..=299", "429"]
+
+# Values are regular expressions, not literal URLs.
+exclude = [
+  # Placeholder URL inside the CONTRIBUTING.md example.
+  "^https://github\\.com/user/repo$",
+
+  # Alive, but bot protection answers 403 to automated clients.
+  # Verified by hand on 2026-12-16, see issue #17.
+  "^https://bio\\.link/",
+  "^https://lapa\\.ninja/",
+  "^https://scottspence\\.com/",
+  "^https://sulayman-bowles\\.dev/",
+  "^https://tympanus\\.net/codrops/",
+  "^https://(www\\.)?awwwards\\.com",
+  "^https://(www\\.)?behance\\.net",
+]
