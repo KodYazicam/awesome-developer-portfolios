@@ -74,6 +74,7 @@
 <summary><strong>Click to expand full table of contents</strong></summary>
 
 - [⭐ Featured Portfolios](#-featured-portfolios)
+  - [Must-See Portfolios](#-must-see-portfolios)
 - [🛠️ By Tech Stack](#️-by-tech-stack)
   - [React](#️-react)
   - [Next.js](#-nextjs)
@@ -99,10 +100,18 @@
   - [Interactive Elements](#-interactive-elements)
   - [Multi-language](#-multi-language)
 - [🆓 Open Source Portfolios](#-open-source-portfolios)
+  - [Most Starred Portfolios on GitHub](#-most-starred-portfolios-on-github)
 - [📚 Portfolio Templates](#-portfolio-templates)
+  - [Free Templates](#-free-templates)
+  - [Premium Templates](#-premium-templates)
 - [🛠️ Tools & Resources](#️-tools--resources)
+  - [Design Inspiration](#-design-inspiration)
+  - [Development Tools](#-development-tools)
+  - [Analytics & SEO](#-analytics--seo)
+  - [Animation Libraries](#-animation-libraries)
 - [🤝 Contributing](#-contributing)
 - [📜 License](#-license)
+- [👤 Maintainer](#-maintainer)
 
 </details>
 

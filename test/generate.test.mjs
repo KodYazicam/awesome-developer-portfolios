@@ -73,6 +73,10 @@ test("rejects unterminated quotes", () => {
   assert.throws(() => coerceValue("'abc", 4), /unterminated single-quoted value/);
 });
 
+test("rejects invalid double-quoted values", () => {
+  assert.throws(() => coerceValue('"\\q"', 7), /line 7: invalid double-quoted value/);
+});
+
 test("escapeCell escapes pipes, backslashes and newlines", () => {
   assert.equal(escapeCell("a|b"), "a\\|b");
   assert.equal(escapeCell("a\\b"), "a\\\\b");
