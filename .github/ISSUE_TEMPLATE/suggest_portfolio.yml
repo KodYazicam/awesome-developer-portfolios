@@ -30,11 +30,27 @@ body:
     attributes:
       label: Best category
       options:
+        - Featured portfolio
         - React
         - Next.js
         - Vue.js
-        - Minimal
-        - Creative / interactive
+        - Svelte / SvelteKit
+        - Astro
+        - Gatsby
+        - Vanilla JS / HTML & CSS
+        - Angular
+        - Nuxt.js
+        - Minimal & Clean
+        - Creative & Artistic
+        - 3D & WebGL
+        - Dark Theme
+        - Light Theme
+        - Terminal Style
+        - Bento Grid
+        - Retro & Vintage
+        - Open Source
+        - Template (free or premium)
+        - Tools & Resources
         - Other / not sure
     validations:
       required: true
