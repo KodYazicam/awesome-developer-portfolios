@@ -234,6 +234,13 @@
   features: "Desktop OS, Full OS"
   github: "https://github.com/DustinBrett/daedalOS"
   openSource: true
+- url: "https://egor.digital/"
+  name: "egor.digital"
+  developer: "Egor Galiy"
+  stack: "HTML, CSS, JavaScript, Three.js, WebGL, GSAP"
+  style: "Dark"
+  features: "WebGL portrait, Blog"
+  openSource: false
 - url: "https://www.elian.codes/"
   name: "elian.codes"
   developer: "Elian Van Cutsem"
