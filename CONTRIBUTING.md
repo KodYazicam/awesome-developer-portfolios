@@ -27,6 +27,8 @@
   - [Format Standards](#-format-standards)
 - [Pull Request Process](#-pull-request-process)
 - [Recognition](#-recognition)
+- [Questions?](#-questions)
+- [Maintainer](#-maintainer)
 
 ---
 
@@ -167,6 +169,8 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `openSource` | ✅ | `true` only when a public repository is linked |
 
 Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate`, `npm run validate` and `npm test`. The scripts need Node.js 22 or newer (see `package.json`).
+
+`npm run validate` also checks the hand-written tables of contents: every in-page anchor must resolve, entries must be unique and in document order, and every main section must be listed. Add a section to the table of contents when you add a heading.
 
 ### 🎯 Quality Standards
 
