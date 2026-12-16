@@ -44,8 +44,8 @@
 <table>
 <tr>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Entries-99-blueviolet?style=for-the-badge&logo=folder" alt="99 entries"/>
-<br/><strong>99</strong>
+<img src="https://img.shields.io/badge/Entries-100-blueviolet?style=for-the-badge&logo=folder" alt="100 entries"/>
+<br/><strong>100</strong>
 <br/><sub>Curated entries</sub>
 </td>
 <td align="center" width="25%">
@@ -54,8 +54,8 @@
 <br/><sub>With a public repository</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Tech_Stacks-18-blue?style=for-the-badge&logo=code" alt="18 tech stacks"/>
-<br/><strong>18</strong>
+<img src="https://img.shields.io/badge/Tech_Stacks-19-blue?style=for-the-badge&logo=code" alt="19 tech stacks"/>
+<br/><strong>19</strong>
 <br/><sub>Different technologies</sub>
 </td>
 <td align="center" width="25%">
@@ -287,6 +287,7 @@
 | [melaniedaveid.com](https://www.melaniedaveid.com/) | Melanie David | Creative | Animations | ❌ |
 | [olaolu.dev](https://olaolu.dev/) | Olaolu Olawuyi | Creative | Animations | [🔓](https://github.com/whizkydee/olaolu.dev) |
 | [adityarao.dev](https://www.adityarao.dev/) | Aditya Rao | Minimal | Clean | ❌ |
+| [egor.digital](https://egor.digital/) | Egor Galiy | Dark | WebGL portrait, Blog | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -671,7 +672,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 <!-- UNIQUE:START -->
-## Unique sites (99)
+## Unique sites (100)
 
 Same URL listed once. Categories above may repeat a site.
 
@@ -707,6 +708,7 @@ Same URL listed once. Categories above may repeat a site.
 | [delba.dev](https://delba.dev/) | Delba de Oliveira | Next.js | Creative | ❌ |
 | [Dev Portfolio](https://github.com/RyanFitzgerald/devportfolio) | Ryan Fitzgerald | HTML/CSS |  | [🔓](https://github.com/RyanFitzgerald/devportfolio) |
 | [dustinbrett.com](https://dustinbrett.com/) | Dustin Brett | React |  | [🔓](https://github.com/DustinBrett/daedalOS) |
+| [egor.digital](https://egor.digital/) | Egor Galiy | HTML, CSS, JavaScript, Three.js, WebGL, GSAP | Dark | ❌ |
 | [elian.codes](https://www.elian.codes/) | Elian Van Cutsem | Astro | Minimal | [🔓](https://github.com/ElianCodes/ElianCodes-frontend) |
 | [evanyou.me](https://evanyou.me/) | Evan You | Vue.js |  | ❌ |
 | [falakgala.dev](https://falakgala.dev/) | Falak Gala | Next.js | Minimal | [🔓](https://github.com/FALAK097/personal-site) |
