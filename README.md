@@ -190,7 +190,7 @@
 | [jahir.dev](https://jahir.dev/) | Jahir Fiquitiva | Creative | Blog, Projects | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [theodorusclarence.com](https://theodorusclarence.com/) | Theodorus Clarence | Minimal | Blog, Library | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
 | [zenorocha.com](https://zenorocha.com/) | Zeno Rocha | Minimal | Blog | [🔓](https://github.com/zenorocha/zenorocha.com) |
-| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Minimal | Blog, Projects | [🔓](https://github.com/agustinusnathaniel/agustinusnathaniel.com) |
+| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Minimal | Blog, Projects | ❌ |
 | [nikolovlazar.com](https://nikolovlazar.com/) | Lazar Nikolov | Creative | Blog | ❌ |
 | [nelsonlai.dev](https://nelsonlai.dev/) | Nelson Lai | Minimal | Blog | [🔓](https://github.com/nelsonlaidev/nelsonlai.dev) |
 | [anuragsinghbam.com](https://www.anuragsinghbam.com/) | Anurag Singh | Creative | Animations | [🔓](https://github.com/anuragsinghbam/portfolio) |
@@ -319,7 +319,7 @@
 | [ped.ro](https://ped.ro/) | Pedro Duarte | Next.js | ❌ |
 | [rsms.me](https://rsms.me/) | Rasmus Andersson | HTML | ❌ |
 | [evanyou.me](https://evanyou.me/) | Evan You | Vue | ❌ |
-| [bell.bz](https://bell.bz/) | Andy Bell | HTML | ❌ |
+| [bell.bz](https://bell.bz/) | Andy Bell | Astro | ❌ |
 | [trentwalton.com](https://trentwalton.com/) | Trent Walton | HTML | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
@@ -383,7 +383,7 @@
 | [joshwcomeau.com](https://www.joshwcomeau.com/) 💎 | Josh W Comeau | Gatsby | ❌ |
 | [overreacted.io](https://overreacted.io/) | Dan Abramov | Gatsby | [🔓](https://github.com/gaearon/overreacted.io) |
 | [manuelmoreale.com](https://manuelmoreale.com/) | Manuel Moreale | HTML | ❌ |
-| [bell.bz](https://bell.bz/) | Andy Bell | HTML | ❌ |
+| [bell.bz](https://bell.bz/) | Andy Bell | Astro | ❌ |
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [wesbos.com](https://wesbos.com/) | Wes Bos | React | [🔓](https://github.com/wesbos/wesbos) |
 
@@ -654,7 +654,7 @@ Same URL listed once. Categories above may repeat a site.
 | [98.js.org](https://98.js.org/) | 98.css | HTML |  | [🔓](https://github.com/jdan/98.css) |
 | [adityarao.dev](https://adityarao.dev/) | Aditya Rao | HTML, CSS, JavaScript | Minimal | ❌ |
 | [adriengervaix.com](https://adriengervaix.com/) | Adrien Gervaix | Three.js |  | ❌ |
-| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Next.js | Minimal | [🔓](https://github.com/agustinusnathaniel/agustinusnathaniel.com) |
+| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Astro | Minimal | ❌ |
 | [ahmadawais.com](https://ahmadawais.com/) | Ahmad Awais | Vue.js | Creative | ❌ |
 | [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js |  | ❌ |
 | [alsiam.com](https://alsiam.com/) | Al Siam | Next.js |  | ❌ |
@@ -668,7 +668,7 @@ Same URL listed once. Categories above may repeat a site.
 | [astro.build](https://astro.build/) | Astro Team | Astro | Creative | [🔓](https://github.com/withastro/astro.build) |
 | [atinux.com](https://atinux.com/) | Sébastien Chopin | Nuxt.js | Minimal | ❌ |
 | [bchiang7/v4](https://github.com/bchiang7/v4) | Brittany Chiang | Gatsby |  | [🔓](https://github.com/bchiang7/v4) |
-| [bell.bz](https://bell.bz/) | Andy Bell | HTML |  | ❌ |
+| [bell.bz](https://bell.bz/) | Andy Bell | Astro |  | ❌ |
 | [bio.link](https://bio.link/) | Bio Link | Service |  | ❌ |
 | [braydoncoyer.dev](https://www.braydoncoyer.dev/) | Braydon Coyer | Next.js | Creative | [🔓](https://github.com/braydoncoyer/braydoncoyer.dev) |
 | [brittanychiang.com](https://brittanychiang.com/) | Brittany Chiang | React, Gatsby | Minimal | [🔓](https://github.com/bchiang7/v4) |

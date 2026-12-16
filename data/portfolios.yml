@@ -55,7 +55,7 @@
 - url: "https://bell.bz/"
   name: "bell.bz"
   developer: "Andy Bell"
-  stack: "HTML"
+  stack: "Astro"
   openSource: false
 - url: "https://angular.dev/"
   name: "angular.dev"
@@ -661,11 +661,10 @@
 - url: "https://agustinusnathaniel.com/"
   name: "agustinusnathaniel.com"
   developer: "Agustinus Nathaniel"
-  stack: "Next.js"
+  stack: "Astro"
   style: "Minimal"
   features: "Blog, Projects"
-  github: "https://github.com/agustinusnathaniel/agustinusnathaniel.com"
-  openSource: true
+  openSource: false
 - url: "https://www.taniarascia.com/"
   name: "taniarascia.com"
   developer: "Tania Rascia"
