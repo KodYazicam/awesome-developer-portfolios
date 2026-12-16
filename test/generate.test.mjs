@@ -1,16 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  STATS_END_MARKER,
+  STATS_START_MARKER,
   buildTable,
   coerceValue,
   escapeCell,
   generate,
   parseYamlList,
   renderBlock,
+  renderStats,
   sortByName,
   uniqueByUrl,
   updateReadme,
 } from "../scripts/generate.mjs";
+
+const WITH_MARKERS = `intro
+
+<!-- UNIQUE:START -->
+<!-- UNIQUE:END -->
+
+<!-- STATS:START -->
+<!-- STATS:END -->
+`;
 
 const SAMPLE = `# comment
 - url: "https://a.dev/"
@@ -141,8 +153,27 @@ test("updateReadme rejects repeated marker blocks", () => {
 });
 
 test("generate is idempotent", () => {
-  const first = generate("intro\n", SAMPLE);
+  const first = generate(WITH_MARKERS, SAMPLE);
   const second = generate(first.readme, SAMPLE);
   assert.equal(second.readme, first.readme);
   assert.equal(first.items.length, 2);
+});
+
+test("generate requires the STATS marker block", () => {
+  assert.throws(() => generate("intro\n", SAMPLE), /README.md is missing the STATS marker block/);
+});
+
+test("renderStats counts entries, open source entries, stacks and styles", () => {
+  const items = [
+    { stack: "Vue.js", openSource: true, style: "Minimal" },
+    { stack: "HTML/CSS", openSource: true, style: "Creative" },
+    { stack: "React, Vue", openSource: false },
+  ];
+  const block = renderStats(items);
+  assert.ok(block.startsWith(STATS_START_MARKER));
+  assert.ok(block.endsWith(STATS_END_MARKER));
+  assert.match(block, /Entries-3-blueviolet/);
+  assert.match(block, /Open_Source-2-success/);
+  assert.match(block, /Tech_Stacks-4-blue/);
+  assert.match(block, /Design_Styles-2-orange/);
 });
