@@ -145,12 +145,6 @@
   developer: "Andy Bell"
   stack: "Astro"
   openSource: false
-- url: "https://bio.link/"
-  name: "bio.link"
-  developer: "Bio Link"
-  stack: "Service"
-  features: "Links"
-  openSource: false
 - url: "https://www.braydoncoyer.dev/"
   name: "braydoncoyer.dev"
   developer: "Braydon Coyer"
