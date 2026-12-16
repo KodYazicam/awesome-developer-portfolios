@@ -1,0 +1,16 @@
+{
+  "name": "awesome-developer-portfolios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Curated list of developer portfolios. The README unique-sites table is generated from data/portfolios.yml.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
