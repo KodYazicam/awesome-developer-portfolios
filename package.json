@@ -10,6 +10,8 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "generate:check": "node scripts/generate.mjs --check",
+    "format": "node scripts/format.mjs",
+    "format:check": "node scripts/format.mjs --check",
     "validate": "node scripts/validate.mjs",
     "test": "node --test",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/**' --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=85"

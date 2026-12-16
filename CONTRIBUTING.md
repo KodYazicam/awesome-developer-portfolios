@@ -166,7 +166,7 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `github` | ❌ | Public repository; required when `openSource` is `true` |
 | `openSource` | ✅ | `true` only when a public repository is linked |
 
-Run `npm run generate` after editing, then `npm run validate` and `npm test`.
+Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate`, `npm run validate` and `npm test`.
 
 ### 🎯 Quality Standards
 
@@ -189,6 +189,7 @@ Run `npm run generate` after editing, then `npm run validate` and `npm test`.
 - [ ] Not already in the list
 - [ ] Added to correct category
 - [ ] Same URL added to `data/portfolios.yml`
+- [ ] `npm run format` run (entries sorted, quoting normalized)
 - [ ] `npm run generate` run and the README table committed
 - [ ] `npm run validate` and `npm test` pass
 - [ ] Follows format exactly
