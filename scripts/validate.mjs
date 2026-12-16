@@ -241,6 +241,16 @@ export function compareRowDetails(items, readme) {
       check("style", column("Style"), item.style, "style");
       check("stack", column("Stack"), item.stack, "stack");
 
+      const starsColumn = column("Stars");
+      if (starsColumn !== -1) {
+        const expected = plainCell(row[starsColumn]);
+        if (expected && !item.stars) {
+          errors.push(`${at}: README shows stars "${expected}" but data has no stars`);
+        } else if (expected && item.stars && !labelsAgree(expected, item.stars)) {
+          errors.push(`${at}: stars "${expected}" does not match data stars "${item.stars}"`);
+        }
+      }
+
       const openColumn = column("Open Source");
       if (openColumn !== -1) {
         const cell = row[openColumn] ?? "";
