@@ -1,0 +1,911 @@
+{
+  "count": 99,
+  "portfolios": [
+    {
+      "url": "https://98.js.org/",
+      "name": "98.js.org",
+      "developer": "98.css",
+      "stack": "HTML",
+      "features": "Windows 98",
+      "github": "https://github.com/jdan/98.css",
+      "openSource": true
+    },
+    {
+      "url": "https://www.adityarao.dev/",
+      "name": "adityarao.dev",
+      "developer": "Aditya Rao",
+      "stack": "HTML, CSS, JavaScript",
+      "style": "Minimal",
+      "features": "Clean",
+      "openSource": false
+    },
+    {
+      "url": "https://adriengervaix.com/",
+      "name": "adriengervaix.com",
+      "developer": "Adrien Gervaix",
+      "stack": "Three.js",
+      "features": "Creative",
+      "openSource": false
+    },
+    {
+      "url": "https://agustinusnathaniel.com/",
+      "name": "agustinusnathaniel.com",
+      "developer": "Agustinus Nathaniel",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Blog, Projects",
+      "openSource": false
+    },
+    {
+      "url": "https://ahmadawais.com/",
+      "name": "ahmadawais.com",
+      "developer": "Ahmad Awais",
+      "stack": "Vue.js",
+      "style": "Creative",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://alihaiderdev.netlify.app/",
+      "name": "alihaiderdev.netlify.app",
+      "developer": "Ali Haider",
+      "stack": "Three.js",
+      "features": "Particle hero, 3D project sliders, GSAP",
+      "openSource": false
+    },
+    {
+      "url": "https://alsiam.com/",
+      "name": "alsiam.com",
+      "developer": "Al Siam",
+      "stack": "Next.js",
+      "style": "Dark",
+      "features": "Sections, Dark",
+      "openSource": false
+    },
+    {
+      "url": "https://angular.dev/",
+      "name": "angular.dev",
+      "developer": "Angular Team",
+      "stack": "Angular",
+      "style": "Docs",
+      "features": "Official",
+      "github": "https://github.com/angular/angular",
+      "openSource": true
+    },
+    {
+      "url": "https://anishde.dev/",
+      "name": "anishde.dev",
+      "developer": "Anish De",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/AnishDe12020/portfolio",
+      "openSource": true
+    },
+    {
+      "url": "https://antfu.me/",
+      "name": "antfu.me",
+      "developer": "Anthony Fu",
+      "stack": "Vite, Vue.js",
+      "style": "Minimal",
+      "features": "Blog, Projects",
+      "github": "https://github.com/antfu/antfu.me",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/antfu/antfu.me",
+      "name": "antfu.me",
+      "developer": "Anthony Fu",
+      "stack": "Vue.js",
+      "stars": "1k+",
+      "github": "https://github.com/antfu/antfu.me",
+      "openSource": true
+    },
+    {
+      "url": "https://anuragsinghbam.com/",
+      "name": "anuragsinghbam.com",
+      "developer": "Anurag Singh",
+      "stack": "Next.js",
+      "style": "Creative",
+      "features": "Animations, Framer Motion",
+      "github": "https://github.com/anuragsinghbam/portfolio",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/satnaing/astro-paper",
+      "name": "Astro Paper",
+      "developer": "Sat Naing",
+      "stack": "Astro",
+      "features": "Blog, SEO",
+      "stars": "5k+",
+      "github": "https://github.com/satnaing/astro-paper",
+      "openSource": true
+    },
+    {
+      "url": "https://astro-paper.pages.dev/",
+      "name": "astro-paper.pages.dev",
+      "developer": "Sat Naing",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Template",
+      "github": "https://github.com/satnaing/astro-paper",
+      "openSource": true
+    },
+    {
+      "url": "https://astro.build/",
+      "name": "astro.build",
+      "developer": "Astro Team",
+      "stack": "Astro",
+      "style": "Creative",
+      "features": "Docs",
+      "github": "https://github.com/withastro/astro.build",
+      "openSource": true
+    },
+    {
+      "url": "https://atinux.com/",
+      "name": "atinux.com",
+      "developer": "Sébastien Chopin",
+      "stack": "Nuxt.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://github.com/bchiang7/v4",
+      "name": "bchiang7/v4",
+      "developer": "Brittany Chiang",
+      "stack": "Gatsby",
+      "stars": "8k+",
+      "github": "https://github.com/bchiang7/v4",
+      "openSource": true
+    },
+    {
+      "url": "https://bell.bz/",
+      "name": "bell.bz",
+      "developer": "Andy Bell",
+      "stack": "Astro",
+      "openSource": false
+    },
+    {
+      "url": "https://www.braydoncoyer.dev/",
+      "name": "braydoncoyer.dev",
+      "developer": "Braydon Coyer",
+      "stack": "Next.js",
+      "style": "Creative",
+      "features": "Blog",
+      "github": "https://github.com/braydoncoyer/braydoncoyer.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://brittanychiang.com/",
+      "name": "brittanychiang.com",
+      "developer": "Brittany Chiang",
+      "stack": "React, Gatsby",
+      "style": "Minimal",
+      "features": "Smooth scroll, Spotlight",
+      "github": "https://github.com/bchiang7/v4",
+      "openSource": true
+    },
+    {
+      "url": "https://bruno-simon.com/",
+      "name": "bruno-simon.com",
+      "developer": "Bruno Simon",
+      "stack": "Three.js",
+      "style": "3D",
+      "features": "Full 3D Game, GSAP, 3D Car Game",
+      "openSource": false
+    },
+    {
+      "url": "https://cassie.codes/",
+      "name": "cassie.codes",
+      "developer": "Cassie Evans",
+      "stack": "Svelte",
+      "style": "Creative",
+      "features": "Animations, SVG, GSAP",
+      "openSource": false
+    },
+    {
+      "url": "https://codebushi.com/",
+      "name": "codebushi.com",
+      "developer": "Shyam",
+      "stack": "Gatsby",
+      "style": "Minimal",
+      "features": "Templates",
+      "openSource": false
+    },
+    {
+      "url": "https://tympanus.net/codrops/",
+      "name": "codrops.com",
+      "developer": "Codrops",
+      "stack": "Various",
+      "features": "Tutorials",
+      "openSource": false
+    },
+    {
+      "url": "https://cruip.com/",
+      "name": "Cruip",
+      "developer": "Cruip",
+      "stack": "Various",
+      "price": "From $69",
+      "openSource": false
+    },
+    {
+      "url": "https://danabra.mov/",
+      "name": "danabra.mov",
+      "developer": "Dan Abramov",
+      "stack": "Next.js",
+      "style": "Creative",
+      "openSource": false
+    },
+    {
+      "url": "https://debbie.codes/",
+      "name": "debbie.codes",
+      "developer": "Debbie O'Brien",
+      "stack": "Nuxt.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/debs-obrien/debbie.codes",
+      "openSource": true
+    },
+    {
+      "url": "https://delba.dev/",
+      "name": "delba.dev",
+      "developer": "Delba de Oliveira",
+      "stack": "Next.js",
+      "style": "Creative",
+      "features": "Animations, Gradients, Framer Motion",
+      "openSource": false
+    },
+    {
+      "url": "https://github.com/RyanFitzgerald/devportfolio",
+      "name": "Dev Portfolio",
+      "developer": "Ryan Fitzgerald",
+      "stack": "HTML/CSS",
+      "features": "Simple",
+      "stars": "5k+",
+      "github": "https://github.com/RyanFitzgerald/devportfolio",
+      "openSource": true
+    },
+    {
+      "url": "https://dustinbrett.com/",
+      "name": "dustinbrett.com",
+      "developer": "Dustin Brett",
+      "stack": "React",
+      "features": "Desktop OS, Full OS",
+      "github": "https://github.com/DustinBrett/daedalOS",
+      "openSource": true
+    },
+    {
+      "url": "https://www.elian.codes/",
+      "name": "elian.codes",
+      "developer": "Elian Van Cutsem",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/ElianCodes/ElianCodes-frontend",
+      "openSource": true
+    },
+    {
+      "url": "https://evanyou.me/",
+      "name": "evanyou.me",
+      "developer": "Evan You",
+      "stack": "Vue.js",
+      "openSource": false
+    },
+    {
+      "url": "https://falakgala.dev/",
+      "name": "falakgala.dev",
+      "developer": "Falak Gala",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog, Projects, AI",
+      "github": "https://github.com/FALAK097/personal-site",
+      "openSource": true
+    },
+    {
+      "url": "https://fantinel.dev/",
+      "name": "fantinel.dev",
+      "developer": "Matt Fantinel",
+      "stack": "Svelte",
+      "style": "Creative",
+      "features": "Blog",
+      "github": "https://github.com/matfantinel/fantinel.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://felixvemmer.com/",
+      "name": "felixvemmer.com",
+      "developer": "Felix Vemmer",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://www.florin-pop.com/",
+      "name": "florin-pop.com",
+      "developer": "Florin Pop",
+      "stack": "Gatsby",
+      "style": "Creative",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://fullstack-freelancer.dev/",
+      "name": "fullstack-freelancer.dev",
+      "developer": "Nick Rue",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Live demos",
+      "openSource": false
+    },
+    {
+      "url": "https://geoffrich.net/",
+      "name": "geoffrich.net",
+      "developer": "Geoff Rich",
+      "stack": "Svelte",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/geoffrich/geoffrich.net",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/jahirfiquitiva/jahir.dev",
+      "name": "jahir.dev",
+      "developer": "Jahir Fiquitiva",
+      "stack": "Next.js",
+      "stars": "300+",
+      "github": "https://github.com/jahirfiquitiva/jahir.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://jahir.dev/",
+      "name": "jahir.dev",
+      "developer": "Jahir Fiquitiva",
+      "stack": "Next.js",
+      "style": "Creative",
+      "features": "Blog, Projects, EN, ES",
+      "github": "https://github.com/jahirfiquitiva/jahir.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://jaredpalmer.com/",
+      "name": "jaredpalmer.com",
+      "developer": "Jared Palmer",
+      "stack": "React",
+      "style": "Minimal",
+      "features": "Clean",
+      "openSource": false
+    },
+    {
+      "url": "https://jason.energy/",
+      "name": "jason.energy",
+      "developer": "Jason Lengstorf",
+      "stack": "Gatsby",
+      "style": "Creative",
+      "features": "Blog",
+      "github": "https://github.com/jlengstorf/jason.energy",
+      "openSource": true
+    },
+    {
+      "url": "https://www.jhey.dev/",
+      "name": "jhey.dev",
+      "developer": "Jhey Tompkins",
+      "stack": "Astro",
+      "features": "CSS Magic, CSS, GSAP",
+      "openSource": false
+    },
+    {
+      "url": "https://www.joshwcomeau.com/",
+      "name": "joshwcomeau.com",
+      "developer": "Josh W Comeau",
+      "stack": "Gatsby",
+      "style": "Creative",
+      "features": "Blog, Courses, Animations, MDX",
+      "openSource": false
+    },
+    {
+      "url": "https://joyofcode.xyz/",
+      "name": "joyofcode.xyz",
+      "developer": "Matia",
+      "stack": "Svelte",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/matiadev/joy-of-code",
+      "openSource": true
+    },
+    {
+      "url": "https://justinformentin.com/",
+      "name": "justinformentin.com",
+      "developer": "Justin Formentin",
+      "stack": "Gatsby",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://jxnblk.com/",
+      "name": "jxnblk.com",
+      "developer": "Brent Jackson",
+      "stack": "React",
+      "style": "Minimal",
+      "features": "MDX",
+      "github": "https://github.com/jxnblk/blog",
+      "openSource": true
+    },
+    {
+      "url": "https://kentcdodds.com/",
+      "name": "kentcdodds.com",
+      "developer": "Kent C. Dodds",
+      "stack": "React, Remix",
+      "style": "Creative",
+      "features": "Blog, Search, MDX",
+      "github": "https://github.com/kentcdodds/kentcdodds.com",
+      "openSource": true
+    },
+    {
+      "url": "https://krutiepatel.com/",
+      "name": "krutiepatel.com",
+      "developer": "Krutie Patel",
+      "stack": "Vue.js, Nuxt.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://leerob.com/",
+      "name": "leerob.com",
+      "developer": "Lee Robinson",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog, Dashboard, MDX",
+      "github": "https://github.com/leerob/next-mdx-blog",
+      "openSource": true
+    },
+    {
+      "url": "https://lexingtonthemes.com/",
+      "name": "Lexington Themes",
+      "developer": "Michael Andreuzza",
+      "stack": "Astro",
+      "style": "Creative",
+      "features": "Templates",
+      "price": "From $49",
+      "openSource": false
+    },
+    {
+      "url": "https://linuxbeast.com/",
+      "name": "linuxbeast.com",
+      "developer": "Linux Beast",
+      "stack": "HTML, CSS, JavaScript",
+      "style": "Terminal",
+      "features": "Interactive, CLI",
+      "openSource": false
+    },
+    {
+      "url": "https://lovelyfriendly.com/",
+      "name": "lovelyfriendly.com",
+      "developer": "Oleg Vishnevsky",
+      "stack": "HTML, CSS, JavaScript, WebGL",
+      "features": "Particle portrait",
+      "github": "https://github.com/vishnevskyoleg/portfolio-site",
+      "openSource": true
+    },
+    {
+      "url": "https://www.magicpattern.design/tools",
+      "name": "magicpattern.design",
+      "developer": "Jim Raptis",
+      "stack": "Next.js",
+      "style": "Creative",
+      "openSource": false
+    },
+    {
+      "url": "https://manuelmoreale.com/",
+      "name": "manuelmoreale.com",
+      "developer": "Manuel Moreale",
+      "stack": "HTML, CSS, JavaScript",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://marinaaisa.com/",
+      "name": "marinaaisa.com",
+      "developer": "Marina Aisa",
+      "stack": "Vue.js, Nuxt.js",
+      "style": "Creative",
+      "features": "Multi-lang, EN, ES",
+      "openSource": false
+    },
+    {
+      "url": "https://maximeheckel.com/",
+      "name": "maximeheckel.com",
+      "developer": "Maxime Heckel",
+      "stack": "Next.js, R3F",
+      "style": "Interactive",
+      "features": "3D, Blog, 3D Elements, Framer, R3F, 3D Demos",
+      "github": "https://github.com/MaximeHeckel/blog.maximeheckel.com",
+      "openSource": true
+    },
+    {
+      "url": "https://www.melaniedaveid.com/",
+      "name": "melaniedaveid.com",
+      "developer": "Melanie David",
+      "stack": "HTML, CSS, JavaScript",
+      "style": "Creative",
+      "features": "Animations",
+      "openSource": false
+    },
+    {
+      "url": "https://miguel.build/",
+      "name": "miguel.build",
+      "developer": "Miguel Piedrafita",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://mxstbr.com/",
+      "name": "mxstbr.com",
+      "developer": "Max Stoiber",
+      "stack": "React",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/mxstbr/mxstbr.com",
+      "openSource": true
+    },
+    {
+      "url": "https://nelsonlai.dev/",
+      "name": "nelsonlai.dev",
+      "developer": "Nelson Lai",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/nelsonlaidev/nelsonlai.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/leerob/next-mdx-blog",
+      "name": "next-mdx-blog",
+      "developer": "Lee Robinson",
+      "stack": "Next.js",
+      "stars": "7k+",
+      "github": "https://github.com/leerob/next-mdx-blog",
+      "openSource": true
+    },
+    {
+      "url": "https://nikolovlazar.com/",
+      "name": "nikolovlazar.com",
+      "developer": "Lazar Nikolov",
+      "stack": "Next.js",
+      "style": "Creative",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://olaolu.dev/",
+      "name": "olaolu.dev",
+      "developer": "Olaolu Olawuyi",
+      "stack": "HTML, CSS, JavaScript",
+      "style": "Creative",
+      "features": "Animations, Typography, GSAP",
+      "github": "https://github.com/whizkydee/olaolu.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://onur.dev/",
+      "name": "onur.dev",
+      "developer": "Onur Şuyalçınkaya",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/suyalcinkaya/onur.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/gaearon/overreacted.io",
+      "name": "overreacted.io",
+      "developer": "Dan Abramov",
+      "stack": "Gatsby",
+      "stars": "7k+",
+      "github": "https://github.com/gaearon/overreacted.io",
+      "openSource": true
+    },
+    {
+      "url": "https://overreacted.io/",
+      "name": "overreacted.io",
+      "developer": "Dan Abramov",
+      "stack": "Gatsby",
+      "style": "Minimal",
+      "features": "Blog, MDX",
+      "github": "https://github.com/gaearon/overreacted.io",
+      "openSource": true
+    },
+    {
+      "url": "https://paco.me/",
+      "name": "paco.me",
+      "developer": "Paco Coursey",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "openSource": false
+    },
+    {
+      "url": "https://parish.cv/",
+      "name": "parish.cv",
+      "developer": "Parish Khan",
+      "stack": "React, TypeScript, Vite",
+      "style": "Creative",
+      "features": "VS Code-inspired interface, Dark theme",
+      "openSource": false
+    },
+    {
+      "url": "https://paularmstrong.dev/",
+      "name": "paularmstrong.dev",
+      "developer": "Paul Armstrong",
+      "stack": "Astro",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/paularmstrong/paularmstrong.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://ped.ro/",
+      "name": "ped.ro",
+      "developer": "Pedro Duarte",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "openSource": false
+    },
+    {
+      "url": "https://poolsuite.net/",
+      "name": "poolsuite.net",
+      "developer": "Poolsuite",
+      "stack": "HTML",
+      "features": "Mac OS Classic",
+      "openSource": false
+    },
+    {
+      "url": "https://github.com/theodorusclarence/ts-nextjs-tailwind-starter",
+      "name": "Portfolio Starter",
+      "developer": "Theodorus Clarence",
+      "stack": "Next.js",
+      "features": "TypeScript",
+      "stars": "3.4k+",
+      "github": "https://github.com/theodorusclarence/ts-nextjs-tailwind-starter",
+      "openSource": true
+    },
+    {
+      "url": "https://praritsidana.com/",
+      "name": "praritsidana.com",
+      "developer": "Prarit Sidana",
+      "stack": "React",
+      "style": "Dark",
+      "features": "Blog, project case studies",
+      "openSource": false
+    },
+    {
+      "url": "https://rauno.me/",
+      "name": "rauno.me",
+      "developer": "Rauno Freiberg",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "openSource": false
+    },
+    {
+      "url": "https://www.robinwieruch.de/",
+      "name": "robinwieruch.de",
+      "developer": "Robin Wieruch",
+      "stack": "React, Gatsby",
+      "style": "Minimal",
+      "features": "Blog, MD",
+      "github": "https://github.com/rwieruch/blog_robinwieruch_content",
+      "openSource": true
+    },
+    {
+      "url": "https://robsterlini.co.uk/",
+      "name": "robsterlini.co.uk",
+      "developer": "Rob Sterlini",
+      "stack": "Three.js",
+      "features": "Particles",
+      "openSource": false
+    },
+    {
+      "url": "https://rsms.me/",
+      "name": "rsms.me",
+      "developer": "Rasmus Andersson",
+      "stack": "HTML",
+      "openSource": false
+    },
+    {
+      "url": "https://samuelkraft.com/",
+      "name": "samuelkraft.com",
+      "developer": "Samuel Kraft",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/samuelkraft/samuelkraft-next",
+      "openSource": true
+    },
+    {
+      "url": "https://sarah.dev/",
+      "name": "sarah.dev",
+      "developer": "Sarah Drasner",
+      "stack": "Vue.js",
+      "style": "Creative",
+      "features": "Animations",
+      "openSource": false
+    },
+    {
+      "url": "https://www.sarahdayan.dev/",
+      "name": "sarahdayan.dev",
+      "developer": "Sarah Dayan",
+      "stack": "React",
+      "style": "Minimal",
+      "features": "Clean",
+      "openSource": false
+    },
+    {
+      "url": "https://github.com/satnaing/satnaing.dev",
+      "name": "satnaing.dev",
+      "developer": "Sat Naing",
+      "stack": "Astro",
+      "stars": "100+",
+      "github": "https://github.com/satnaing/satnaing.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://satnaing.dev/",
+      "name": "satnaing.dev",
+      "developer": "Sat Naing",
+      "stack": "Astro",
+      "features": "Easter Eggs",
+      "github": "https://github.com/satnaing/satnaing.dev",
+      "openSource": true
+    },
+    {
+      "url": "https://scottspence.com/",
+      "name": "scottspence.com",
+      "developer": "Scott Spence",
+      "stack": "Svelte",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/spences10/scottspence.com",
+      "openSource": true
+    },
+    {
+      "url": "https://simone.computer/",
+      "name": "simone.computer",
+      "developer": "Simone",
+      "stack": "HTML",
+      "features": "Windows 98",
+      "openSource": false
+    },
+    {
+      "url": "https://github.com/cobiwave/simplefolio",
+      "name": "Simplefolio",
+      "developer": "Jacobo Martinez",
+      "stack": "HTML",
+      "features": "Minimal",
+      "stars": "14k+",
+      "github": "https://github.com/cobiwave/simplefolio",
+      "openSource": true
+    },
+    {
+      "url": "https://www.sj.land/",
+      "name": "sj.land",
+      "developer": "Steven Tey",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Interactive",
+      "openSource": false
+    },
+    {
+      "url": "https://stanislav.garden/",
+      "name": "stanislav.garden",
+      "developer": "Stanislav Khromov",
+      "stack": "Svelte",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
+      "url": "https://starter-templates.com/",
+      "name": "Starter Templates",
+      "developer": "Starter Templates",
+      "stack": "Next.js",
+      "price": "From $29",
+      "openSource": false
+    },
+    {
+      "url": "https://sulayman-bowles.dev/",
+      "name": "sulayman-bowles.dev",
+      "developer": "Sulayman Bowles",
+      "stack": "React, TypeScript, Vite, Three.js",
+      "features": "Interactive helmet, essays",
+      "openSource": false
+    },
+    {
+      "url": "https://www.taniarascia.com/",
+      "name": "taniarascia.com",
+      "developer": "Tania Rascia",
+      "stack": "React",
+      "style": "Minimal",
+      "features": "Blog, MD",
+      "github": "https://github.com/taniarascia/taniarascia.com",
+      "openSource": true
+    },
+    {
+      "url": "https://term.ooo/",
+      "name": "term.ooo",
+      "developer": "Marc Bouchenoire",
+      "stack": "React",
+      "features": "Full Terminal, CLI Commands",
+      "openSource": false
+    },
+    {
+      "url": "https://github.com/satnaing/terminal-portfolio",
+      "name": "Terminal Portfolio",
+      "developer": "Sat Naing",
+      "stack": "React",
+      "features": "Terminal",
+      "stars": "800+",
+      "github": "https://github.com/satnaing/terminal-portfolio",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/theodorusclarence/theodorusclarence.com",
+      "name": "theodorusclarence.com",
+      "developer": "Theodorus Clarence",
+      "stack": "Next.js",
+      "stars": "800+",
+      "github": "https://github.com/theodorusclarence/theodorusclarence.com",
+      "openSource": true
+    },
+    {
+      "url": "https://theodorusclarence.com/",
+      "name": "theodorusclarence.com",
+      "developer": "Theodorus Clarence",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog, Library, MDX",
+      "github": "https://github.com/theodorusclarence/theodorusclarence.com",
+      "openSource": true
+    },
+    {
+      "url": "https://trentwalton.com/",
+      "name": "trentwalton.com",
+      "developer": "Trent Walton",
+      "stack": "HTML",
+      "openSource": false
+    },
+    {
+      "url": "https://wesbos.com/",
+      "name": "wesbos.com",
+      "developer": "Wes Bos",
+      "stack": "React",
+      "style": "Creative",
+      "features": "Courses, MD",
+      "github": "https://github.com/wesbos/wesbos",
+      "openSource": true
+    },
+    {
+      "url": "https://github.com/zenorocha/zenorocha.com",
+      "name": "zenorocha.com",
+      "developer": "Zeno Rocha",
+      "stack": "Next.js",
+      "stars": "400+",
+      "github": "https://github.com/zenorocha/zenorocha.com",
+      "openSource": true
+    },
+    {
+      "url": "https://zenorocha.com/",
+      "name": "zenorocha.com",
+      "developer": "Zeno Rocha",
+      "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/zenorocha/zenorocha.com",
+      "openSource": true
+    }
+  ]
+}

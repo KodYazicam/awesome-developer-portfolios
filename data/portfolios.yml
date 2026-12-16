@@ -17,6 +17,9 @@
 #
 # Links are re-checked weekly by .github/workflows/links.yml; hosts that
 # block automated clients are listed in lychee.toml.
+#
+# data/portfolios.json is generated from this file by "npm run generate":
+# edit the YAML, never the JSON.
 - url: "https://98.js.org/"
   name: "98.js.org"
   developer: "98.css"
