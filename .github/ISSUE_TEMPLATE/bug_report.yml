@@ -1,7 +1,7 @@
 name: Bug report
 description: Something in the list, the generator, the tests or the workflows is wrong.
 title: "[bug] "
-labels: ["bug", "needs triage"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
