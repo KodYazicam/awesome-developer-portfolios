@@ -112,6 +112,7 @@
   - [Development Tools](#-development-tools)
   - [Analytics & SEO](#-analytics--seo)
   - [Animation Libraries](#-animation-libraries)
+- [🔗 Related Awesome Lists](#-related-awesome-lists)
 - [🤝 Contributing](#-contributing)
 - [📜 License](#-license)
 - [👤 Maintainer](#-maintainer)
@@ -522,13 +523,13 @@
 
 ### 🎁 Free Templates
 
-| Template | Stack | Features | Author |
-|----------|-------|----------|--------|
-| [Astro Paper](https://github.com/satnaing/astro-paper) | Astro | Blog, SEO | Sat Naing |
-| [Portfolio Starter](https://github.com/theodorusclarence/ts-nextjs-tailwind-starter) | Next.js | TypeScript | Theodorus Clarence |
-| [Dev Portfolio](https://github.com/RyanFitzgerald/devportfolio) | HTML/CSS | Simple | Ryan Fitzgerald |
-| [Simplefolio](https://github.com/cobiwave/simplefolio) | HTML | Minimal | Jacobo Martinez |
-| [Terminal Portfolio](https://github.com/satnaing/terminal-portfolio) | React | Terminal | Sat Naing |
+| Template | Stack | Features | Stars | Author |
+|----------|-------|----------|:-----:|--------|
+| [Astro Paper](https://github.com/satnaing/astro-paper) | Astro | Blog, SEO | 5k+ | Sat Naing |
+| [Portfolio Starter](https://github.com/theodorusclarence/ts-nextjs-tailwind-starter) | Next.js | TypeScript | 3.4k+ | Theodorus Clarence |
+| [Dev Portfolio](https://github.com/RyanFitzgerald/devportfolio) | HTML/CSS | Simple | 5k+ | Ryan Fitzgerald |
+| [Simplefolio](https://github.com/cobiwave/simplefolio) | HTML | Minimal | 14k+ | Jacobo Martinez |
+| [Terminal Portfolio](https://github.com/satnaing/terminal-portfolio) | React | Terminal | 800+ | Sat Naing |
 
 ### 💎 Premium Templates
 
@@ -585,6 +586,21 @@
 | Lottie | After Effects animations | [Visit](https://airbnb.io/lottie/) |
 | Three.js | 3D graphics | [Visit](https://threejs.org/) |
 | React Three Fiber | React + Three.js | [Visit](https://docs.pmnd.rs/react-three-fiber) |
+
+**[⬆ Back to Top](#-table-of-contents)**
+
+---
+
+## 🔗 Related Awesome Lists
+
+More curated collections, for when you want ideas beyond this list.
+
+| List | Description |
+|------|-------------|
+| [Developer Portfolios](https://github.com/emmabostian/developer-portfolios) | A large list of developer portfolios for inspiration |
+| [Portfolio Ideas](https://github.com/Evavic44/portfolio-ideas) | Curated portfolio ideas for developers and designers |
+| [Awesome Portfolios](https://github.com/benzara-tahar/awesome-portfolios) | Curated creative portfolio websites |
+| [Portfolio Inspiration](https://github.com/SofiDevO/portfolio-inspiration) | Screenshot-driven portfolio inspiration |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
