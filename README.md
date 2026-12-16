@@ -75,6 +75,7 @@
 <details>
 <summary><strong>Click to expand full table of contents</strong></summary>
 
+- [🏷️ Legend](#️-legend)
 - [⭐ Featured Portfolios](#-featured-portfolios)
   - [Must-See Portfolios](#-must-see-portfolios)
 - [🛠️ By Tech Stack](#️-by-tech-stack)
@@ -93,9 +94,9 @@
   - [3D & WebGL](#-3d--webgl)
   - [Dark Theme](#-dark-theme)
   - [Light Theme](#️-light-theme)
-  - [Retro & Vintage](#️-retro--vintage)
   - [Terminal Style](#-terminal-style)
   - [Bento Grid](#-bento-grid)
+  - [Retro & Vintage](#️-retro--vintage)
 - [✨ By Features](#-by-features)
   - [With Blog](#-with-blog)
   - [With Animations](#-with-animations)

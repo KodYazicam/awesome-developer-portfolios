@@ -110,6 +110,164 @@ export function normalizeUrl(url) {
   }
 }
 
+/**
+ * GitHub heading slug: lowercase, punctuation and symbols dropped, spaces
+ * replaced with hyphens. Combining marks are kept, which is why an emoji with
+ * a variation selector (for example "⚛️") leaves one behind.
+ */
+export function githubSlug(text) {
+  return String(text)
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M}\p{Pc}\- ]/gu, "")
+    .replace(/ /g, "-");
+}
+
+/** Lines of a Markdown document that are not inside a fenced code block. */
+function proseLines(markdown) {
+  const lines = [];
+  let inFence = false;
+  for (const line of String(markdown).split(/\r?\n/)) {
+    if (line.trimStart().startsWith("```")) {
+      inFence = !inFence;
+      continue;
+    }
+    if (!inFence) lines.push(line);
+  }
+  return lines;
+}
+
+/** Heading text with links, inline code, HTML and a closing # sequence removed. */
+function headingText(raw) {
+  return String(raw)
+    .replace(/<[^>]+>/g, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\s+#+\s*$/, "")
+    .trim();
+}
+
+/** Headings outside fenced code, with their 1-based line, level, text and slug. */
+function headings(markdown) {
+  const result = [];
+  proseLines(markdown).forEach((line, index) => {
+    const match = line.match(/^(#{1,6})\s+(.*)$/);
+    if (match) {
+      const text = headingText(match[2]);
+      result.push({ line: index + 1, level: match[1].length, text, slug: githubSlug(text) });
+    }
+  });
+  return result;
+}
+
+/** Anchors of all headings in document order. */
+export function headingSlugs(markdown) {
+  return headings(markdown).map((heading) => heading.slug);
+}
+
+/** Decode an anchor like GitHub does, tolerating stray percent signs. */
+function decodeAnchor(anchor) {
+  try {
+    return decodeURIComponent(anchor);
+  } catch {
+    return anchor;
+  }
+}
+
+/** In-page links (#anchor) outside fenced code, with their 1-based line. */
+function anchorLinks(markdown) {
+  const links = [];
+  proseLines(markdown).forEach((line, index) => {
+    for (const match of line.matchAll(/\]\(#([^)]+)\)/g)) {
+      links.push({ target: decodeAnchor(match[1]), line: index + 1 });
+    }
+  });
+  return links;
+}
+
+/** In-page link targets such as [React](#-react). */
+export function anchorTargets(markdown) {
+  return anchorLinks(markdown).map((link) => link.target);
+}
+
+/** Line ranges (1-based, inclusive) of the generated marker blocks. */
+function generatedRanges(markdown) {
+  const ranges = [];
+  let start = null;
+  String(markdown)
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      if (line.includes(START_MARKER)) start = index + 1;
+      else if (line.includes(END_MARKER) && start !== null) {
+        ranges.push([start, index + 1]);
+        start = null;
+      }
+    });
+  return ranges;
+}
+
+/**
+ * Check the table of contents against the document: every anchor resolves,
+ * entries are unique and in document order, and every h2 outside the
+ * generated blocks is listed. With `requireToc` a missing ToC is an error;
+ * without it documents that simply do not have one are skipped.
+ */
+export function tocProblems(markdown, { requireToc = false } = {}) {
+  const errors = [];
+  const all = headings(markdown);
+  const bySlug = new Map();
+  for (const heading of all) {
+    if (bySlug.has(heading.slug)) {
+      errors.push(
+        `line ${heading.line}: heading "${heading.text}" repeats the anchor #${heading.slug} (first at line ${bySlug.get(heading.slug).line})`,
+      );
+    } else {
+      bySlug.set(heading.slug, heading);
+    }
+  }
+  const links = anchorLinks(markdown);
+  for (const link of links) {
+    if (!bySlug.has(link.target)) {
+      errors.push(`line ${link.line}: link #${link.target} does not match any heading`);
+    }
+  }
+  const toc = all.find((heading) => heading.slug.replace(/^-+/, "") === "table-of-contents");
+  if (!toc) {
+    if (requireToc) errors.push('missing a "Table of Contents" heading');
+    return errors;
+  }
+  const next = all.find((heading) => heading.line > toc.line && heading.level <= toc.level);
+  const entries = links.filter((link) => link.line > toc.line && (!next || link.line < next.line));
+  const seen = new Set();
+  const order = [];
+  for (const entry of entries) {
+    if (seen.has(entry.target)) {
+      errors.push(`line ${entry.line}: #${entry.target} is listed twice in the table of contents`);
+      continue;
+    }
+    seen.add(entry.target);
+    const heading = bySlug.get(entry.target);
+    if (heading) order.push({ target: entry.target, index: all.indexOf(heading) });
+  }
+  for (let index = 1; index < order.length; index += 1) {
+    if (order[index].index < order[index - 1].index) {
+      errors.push(
+        `table of contents lists #${order[index].target} after #${order[index - 1].target} but it appears earlier in the document`,
+      );
+    }
+  }
+  const generated = generatedRanges(markdown);
+  for (const heading of all) {
+    if (heading.level !== 2 || heading === toc) continue;
+    if (generated.some(([start, end]) => heading.line >= start && heading.line <= end)) continue;
+    if (!seen.has(heading.slug)) {
+      errors.push(`line ${heading.line}: heading "${heading.text}" is missing from the table of contents`);
+    }
+  }
+  return errors;
+}
+
 /** Split one Markdown table row on unescaped pipes. */
 function splitRow(row) {
   const cells = [];
@@ -376,6 +534,7 @@ export function validate(readme, yamlText) {
     ...compareWithReadme(items, text),
     ...compareRowDetails(items, text),
     ...compareTechSections(items, text),
+    ...tocProblems(text, { requireToc: true }),
   ];
   const starts = text.split(START_MARKER).length - 1;
   const ends = text.split(END_MARKER).length - 1;
@@ -406,6 +565,11 @@ function main() {
       readFileSync(join(root, "README.md"), "utf8"),
       readFileSync(join(root, "data/portfolios.yml"), "utf8"),
     );
+    for (const doc of ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) {
+      errors.push(
+        ...tocProblems(readFileSync(join(root, doc), "utf8")).map((error) => `${doc}: ${error}`),
+      );
+    }
     if (errors.length) {
       console.error(`validation failed with ${errors.length} error(s):`);
       for (const error of errors) console.error(`  - ${error}`);
