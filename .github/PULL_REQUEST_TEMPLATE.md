@@ -6,7 +6,7 @@
 - [ ] Open-source mark 🔓 only if the GitHub repo still matches the live site
 - [ ] Added the same URL to `data/portfolios.yml`
 - [ ] Ran `npm run generate` and committed the README table
-- [ ] `npm run validate` and `npm test` pass
+- [ ] `npm run check` passes
 - [ ] Format matches CONTRIBUTING.md
 
 Site: 

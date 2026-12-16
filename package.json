@@ -13,8 +13,9 @@
     "format": "node scripts/format.mjs",
     "format:check": "node scripts/format.mjs --check",
     "validate": "node scripts/validate.mjs",
+    "check": "npm run format:check && npm run generate:check && npm run validate && npm test",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/**' --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=85"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/**' --test-coverage-lines=95 --test-coverage-functions=95 --test-coverage-branches=90"
   },
   "license": "MIT",
   "repository": {

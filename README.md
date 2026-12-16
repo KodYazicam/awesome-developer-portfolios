@@ -603,7 +603,7 @@ We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for 
 3. Add the same URL to `data/portfolios.yml`
 4. Run `npm run format` and `npm run generate` to refresh the generated stats and unique table
 5. Follow the format: `| [site.com](https://site.com/) | Your Name | Stack | Features | [🔓](https://github.com/...) |`
-6. Run `npm run validate` and `npm test`
+6. Run `npm run check`
 7. Submit a Pull Request
 
 ### What We Accept

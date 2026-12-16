@@ -54,7 +54,7 @@ This project follows the [Contributor Covenant](./CODE_OF_CONDUCT.md). By partic
 4. **Add your portfolio** - Add it to the correct category in README.md
 5. **Add the same URL to the index** - Add one entry to `data/portfolios.yml`
 6. **Regenerate the index** - Run `npm run generate` (updates the generated stats and the unique table in README.md)
-7. **Validate** - Run `npm run validate` and `npm test`
+7. **Validate** - Run `npm run check`
 8. **Commit changes** - `git commit -m "Add: YourName - Stack"`
 9. **Push to your fork** - `git push origin add-your-name`
 10. **Submit a Pull Request** - Go to the original repo and create a PR
@@ -168,7 +168,7 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `github` | ❌ | Public repository; required when `openSource` is `true` |
 | `openSource` | ✅ | `true` only when a public repository is linked |
 
-Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate`, `npm run validate` and `npm test`. The scripts need Node.js 22 or newer (see `package.json`).
+Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate` and `npm run check` (formatting, generated table, validation and tests). The scripts need Node.js 22 or newer (see `package.json`).
 
 `npm run validate` also checks the hand-written tables of contents: every in-page anchor must resolve, entries must be unique and in document order, and every main section must be listed. Add a section to the table of contents when you add a heading.
 
@@ -195,7 +195,7 @@ Run `npm run format` after editing to keep entries sorted and quoted consistentl
 - [ ] Same URL added to `data/portfolios.yml`
 - [ ] `npm run format` run (entries sorted, quoting normalized)
 - [ ] `npm run generate` run and the README table committed
-- [ ] `npm run validate` and `npm test` pass
+- [ ] `npm run check` passes
 - [ ] Follows format exactly
 - [ ] Placed in the most relevant section (the generated index sorts itself)
 
@@ -228,13 +228,13 @@ Brief description of why it's awesome
 - [ ] Not a duplicate
 - [ ] Correct category
 - [ ] Added to `data/portfolios.yml` and regenerated the README table
-- [ ] `npm run validate` and `npm test` pass
+- [ ] `npm run check` passes
 - [ ] Format is correct
 ```
 
 ### Review Process
 
-1. **Automated checks** - GitHub Actions runs `npm test`, `npm run validate`, verifies the generated table is current, and runs [lychee](https://github.com/lycheeverse/lychee) on the links (advisory on pull requests, blocking on the weekly schedule).
+1. **Automated checks** - GitHub Actions runs the test suite, validates the data and the generated README sections, checks the formatting, and runs [lychee](https://github.com/lycheeverse/lychee) on the links (advisory on pull requests, blocking on the weekly schedule). The same checks run locally with `npm run check`.
 2. **Maintainer Review** - Quality check
 3. **Feedback** - You may be asked for changes
 4. **Merge** - Approved PRs are merged
