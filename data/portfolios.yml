@@ -249,6 +249,13 @@
   features: "Blog"
   github: "https://github.com/ElianCodes/ElianCodes-frontend"
   openSource: true
+- url: "https://emilkowal.ski/"
+  name: "emilkowal.ski"
+  developer: "Emil Kowalski"
+  stack: "Next.js"
+  style: "Minimal"
+  features: "Projects, Writing"
+  openSource: false
 - url: "https://evanyou.me/"
   name: "evanyou.me"
   developer: "Evan You"
@@ -597,7 +604,7 @@
 - url: "https://sarah.dev/"
   name: "sarah.dev"
   developer: "Sarah Drasner"
-  stack: "Vue.js"
+  stack: "Vue.js, Nuxt.js"
   style: "Creative"
   features: "Animations"
   openSource: false
@@ -629,6 +636,14 @@
   style: "Minimal"
   features: "Blog"
   github: "https://github.com/spences10/scottspence.com"
+  openSource: true
+- url: "https://shud.in/"
+  name: "shud.in"
+  developer: "Shu Ding"
+  stack: "Next.js"
+  style: "Minimal"
+  features: "Blog, Projects, Guestbook"
+  github: "https://github.com/shuding/shud.in"
   openSource: true
 - url: "https://simone.computer/"
   name: "simone.computer"
@@ -711,6 +726,13 @@
   name: "trentwalton.com"
   developer: "Trent Walton"
   stack: "HTML"
+  openSource: false
+- url: "https://una.im/"
+  name: "una.im"
+  developer: "Una Kravets"
+  stack: "Astro"
+  style: "Creative"
+  features: "Blog, Speaking"
   openSource: false
 - url: "https://wesbos.com/"
   name: "wesbos.com"
