@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseYamlList, renderBlock, sortByName, uniqueByUrl } from "./generate.mjs";
+import { END_MARKER, START_MARKER, parseYamlList, renderBlock, sortByName, uniqueByUrl } from "./generate.mjs";
 
 export const ALLOWED_KEYS = new Set([
   "url",
@@ -20,8 +20,11 @@ export const ALLOWED_KEYS = new Set([
 export const REQUIRED_KEYS = ["url", "name", "developer", "openSource"];
 
 const TEXT_KEYS = ["name", "developer", "stack", "style", "features", "stars", "price"];
-const URL_PATTERN = /^https?:\/\/[^\s<>()]+$/;
-const GITHUB_REPO_PATTERN = /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/;
+// A `|` or a backslash would break the generated Markdown table cell, and
+// whitespace, angle brackets and parentheses break the link destination.
+const URL_PATTERN = /^https?:\/\/[^\s<>()|\\]+$/;
+const GITHUB_REPO_PATTERN = /^https:\/\/github\.com\/[^/\s|\\]+\/[^/\s|\\]+$/;
+const PORTFOLIO_TABLE_HEADS = new Set(["Portfolio", "Template"]);
 
 /**
  * Check every entry against the documented schema and cross-entry invariants.
@@ -30,6 +33,7 @@ const GITHUB_REPO_PATTERN = /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/;
 export function validateItems(items) {
   const errors = [];
   const seen = new Map();
+  const seenNormalized = new Map();
   items.forEach((item, index) => {
     const at = `item #${index + 1}${item.name ? ` (${item.name})` : ""}`;
     for (const key of Object.keys(item)) {
@@ -40,11 +44,20 @@ export function validateItems(items) {
     }
     if (item.url !== undefined) {
       if (typeof item.url !== "string" || !URL_PATTERN.test(item.url)) {
-        errors.push(`${at}: url must be an http(s) URL without spaces or parentheses`);
+        errors.push(`${at}: url must be an http(s) URL without spaces, parentheses, pipes or backslashes`);
       } else if (seen.has(item.url)) {
         errors.push(`${at}: duplicate url "${item.url}" (also item #${seen.get(item.url)})`);
       } else {
         seen.set(item.url, index + 1);
+        const normalized = normalizeUrl(item.url);
+        if (seenNormalized.has(normalized)) {
+          const other = seenNormalized.get(normalized);
+          errors.push(
+            `${at}: url "${item.url}" normalizes to "${normalized}", same as item #${other.index} ("${other.url}")`,
+          );
+        } else {
+          seenNormalized.set(normalized, { index: index + 1, url: item.url });
+        }
       }
     }
     for (const key of TEXT_KEYS) {
@@ -87,25 +100,68 @@ export function normalizeUrl(url) {
   }
 }
 
-/** URLs linked from the first column of Portfolio/Template tables, before the generated block. */
-export function readmeSiteUrls(readme) {
-  const before = String(readme).split("<!-- UNIQUE:START -->")[0];
-  const lines = before.split(/\r?\n/);
-  const urls = new Set();
+/** Split one Markdown table row on unescaped pipes. */
+function splitRow(row) {
+  const cells = [];
+  let current = "";
+  let escaped = false;
+  const text = row.trim().replace(/^\|/, "").replace(/\|$/, "");
+  for (const character of text) {
+    if (escaped) {
+      current += character;
+      escaped = false;
+    } else if (character === "\\") {
+      current += character;
+      escaped = true;
+    } else if (character === "|") {
+      cells.push(current.trim());
+      current = "";
+    } else {
+      current += character;
+    }
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+/**
+ * Every Markdown table outside fenced code blocks, with its header and rows.
+ * Rows are split on unescaped pipes so escaped cells stay intact.
+ */
+export function markdownTables(markdown) {
+  const lines = String(markdown).split(/\r?\n/);
+  const tables = [];
+  let inFence = false;
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index].trim();
-    if (!line.startsWith("|")) continue;
+    if (line.startsWith("```")) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence || !line.startsWith("|")) continue;
     const separator = (lines[index + 1] ?? "").trim();
     if (!/^\|[\s:|-]+\|$/.test(separator)) continue;
-    const header = line.split("|").slice(1, -1).map((cell) => cell.trim());
-    if (!["Portfolio", "Template"].includes(header[0])) continue;
+    const rows = [];
     let row = index + 2;
     for (; row < lines.length && lines[row].trim().startsWith("|"); row += 1) {
-      const firstCell = lines[row].trim().split("|").slice(1, -1)[0] ?? "";
-      const match = firstCell.match(/\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/);
+      rows.push(splitRow(lines[row]));
+    }
+    tables.push({ line: index + 1, header: splitRow(line), rows });
+    index = row - 1;
+  }
+  return tables;
+}
+
+/** URLs linked from the first column of Portfolio/Template tables, before the generated block. */
+export function readmeSiteUrls(readme) {
+  const before = String(readme).split(START_MARKER)[0];
+  const urls = new Set();
+  for (const table of markdownTables(before)) {
+    if (!PORTFOLIO_TABLE_HEADS.has(table.header[0])) continue;
+    for (const row of table.rows) {
+      const match = (row[0] ?? "").match(/\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/);
       if (match) urls.add(normalizeUrl(match[1]));
     }
-    index = row - 1;
   }
   return urls;
 }
@@ -124,11 +180,108 @@ export function compareWithReadme(items, readme) {
   return errors;
 }
 
+/** Turn a table cell into plain text: links keep their label, icons are dropped. */
+export function plainCell(value) {
+  return String(value ?? "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`~]/g, "")
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Lowercase a label and drop the ".js" suffix so "Vue" matches "Vue.js". */
+function normalizeLabel(value) {
+  return plainCell(value)
+    .toLowerCase()
+    .replace(/\.js\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** True when two labels are equal, contain each other, or share a comma-separated token. */
+function labelsAgree(left, right) {
+  const a = normalizeLabel(left);
+  const b = normalizeLabel(right);
+  if (!a || !b) return true;
+  if (a === b || a.includes(b) || b.includes(a)) return true;
+  const tokens = (value) => new Set(value.split(/[,&/]/).map((token) => token.trim()).filter(Boolean));
+  const other = tokens(b);
+  return [...tokens(a)].some((token) => other.has(token));
+}
+
+/**
+ * Cross-check the details of each README category row against its data entry:
+ * the developer, the name, the optional style and stack, and the open source
+ * cell (icon and GitHub link). Catches drift that the URL-set check cannot see.
+ */
+export function compareRowDetails(items, readme) {
+  const errors = [];
+  const byUrl = new Map(items.filter((item) => item.url).map((item) => [normalizeUrl(item.url), item]));
+  const before = String(readme).split(START_MARKER)[0];
+  for (const table of markdownTables(before)) {
+    if (!PORTFOLIO_TABLE_HEADS.has(table.header[0])) continue;
+    const column = (name) => table.header.indexOf(name);
+    for (const row of table.rows) {
+      const first = (row[0] ?? "").match(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/);
+      if (!first) continue;
+      const item = byUrl.get(normalizeUrl(first[2]));
+      if (!item) continue;
+      const at = `README row for "${first[2]}"`;
+      const check = (label, cellIndex, actual, key) => {
+        if (cellIndex === -1) return;
+        const expected = plainCell(row[cellIndex]);
+        if (expected && actual && !labelsAgree(expected, actual)) {
+          errors.push(`${at}: ${label} "${expected}" does not match data ${key} "${actual}"`);
+        }
+      };
+      check("name", 0, item.name, "name");
+      check("developer", column("Developer"), item.developer, "developer");
+      check("style", column("Style"), item.style, "style");
+      check("stack", column("Stack"), item.stack, "stack");
+
+      const openColumn = column("Open Source");
+      if (openColumn !== -1) {
+        const cell = row[openColumn] ?? "";
+        const readmeOpen = cell.includes("🔓");
+        if (readmeOpen !== (item.openSource === true)) {
+          errors.push(
+            `${at}: README marks open source as ${readmeOpen} but data has openSource: ${item.openSource}`,
+          );
+        }
+        const github = cell.match(/https:\/\/github\.com\/[^)\s]+/);
+        if (github && !item.github) {
+          errors.push(`${at}: README links ${github[0]} but data has no github`);
+        } else if (github && item.github && normalizeUrl(github[0]) !== normalizeUrl(item.github)) {
+          errors.push(`${at}: README links ${github[0]} but data has github "${item.github}"`);
+        }
+      }
+      if (/^https:\/\/github\.com\//.test(first[2]) && item.github) {
+        if (normalizeUrl(first[2]) !== normalizeUrl(item.github)) {
+          errors.push(`${at}: first column links ${first[2]} but data has github "${item.github}"`);
+        }
+      }
+    }
+  }
+  return errors;
+}
+
 export function validate(readme, yamlText) {
   const items = parseYamlList(yamlText);
-  const errors = [...validateItems(items), ...compareWithReadme(items, readme)];
+  const text = String(readme);
+  const errors = [
+    ...validateItems(items),
+    ...compareWithReadme(items, text),
+    ...compareRowDetails(items, text),
+  ];
+  const starts = text.split(START_MARKER).length - 1;
+  const ends = text.split(END_MARKER).length - 1;
+  if (starts !== 1 || ends !== 1) {
+    errors.push(`README.md must contain exactly one UNIQUE marker block (found ${starts} start, ${ends} end)`);
+  }
   const expected = renderBlock(sortByName(uniqueByUrl(items)));
-  if (!String(readme).includes(expected)) {
+  if (!text.includes(expected)) {
     errors.push('README.md generated block is stale; run "npm run generate"');
   }
   return errors;
@@ -136,17 +289,22 @@ export function validate(readme, yamlText) {
 
 function main() {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const errors = validate(
-    readFileSync(join(root, "README.md"), "utf8"),
-    readFileSync(join(root, "data/portfolios.yml"), "utf8"),
-  );
-  if (errors.length) {
-    console.error(`validation failed with ${errors.length} error(s):`);
-    for (const error of errors) console.error(`  - ${error}`);
+  try {
+    const errors = validate(
+      readFileSync(join(root, "README.md"), "utf8"),
+      readFileSync(join(root, "data/portfolios.yml"), "utf8"),
+    );
+    if (errors.length) {
+      console.error(`validation failed with ${errors.length} error(s):`);
+      for (const error of errors) console.error(`  - ${error}`);
+      process.exitCode = 1;
+      return;
+    }
+    console.log("data/portfolios.yml and README.md are valid and in sync");
+  } catch (error) {
+    console.error(`validation failed: ${error.message}`);
     process.exitCode = 1;
-    return;
   }
-  console.log("data/portfolios.yml and README.md are valid and in sync");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();
