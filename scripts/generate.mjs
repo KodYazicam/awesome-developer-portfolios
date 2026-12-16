@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 
 export const START_MARKER = "<!-- UNIQUE:START -->";
 export const END_MARKER = "<!-- UNIQUE:END -->";
+export const STATS_START_MARKER = "<!-- STATS:START -->";
+export const STATS_END_MARKER = "<!-- STATS:END -->";
 
 const KEY_PATTERN = /^[A-Za-z][A-Za-z0-9_]*$/;
 
@@ -137,28 +139,106 @@ export function renderBlock(items) {
   ].join("\n");
 }
 
-/** Replace the generated block in README.md, or append it when missing. */
-export function updateReadme(readme, block) {
-  const starts = readme.split(START_MARKER).length - 1;
-  const ends = readme.split(END_MARKER).length - 1;
+/**
+ * Replace the block between two markers. When both markers are missing the
+ * block is appended, unless `append` is false, which keeps optional blocks
+ * from being dumped at the end of the document.
+ */
+export function updateBlock(readme, startMarker, endMarker, block, { append = true, label = "generated" } = {}) {
+  const text = String(readme);
+  const starts = text.split(startMarker).length - 1;
+  const ends = text.split(endMarker).length - 1;
   if (starts > 1 || ends > 1) {
-    throw new Error("README.md has more than one UNIQUE marker block");
+    throw new Error(`README.md has more than one ${label} marker block`);
   }
-  const start = readme.indexOf(START_MARKER);
-  const end = readme.indexOf(END_MARKER);
+  const start = text.indexOf(startMarker);
+  const end = text.indexOf(endMarker);
   if (start !== -1 && end !== -1 && end > start) {
-    return readme.slice(0, start) + block + readme.slice(end + END_MARKER.length);
+    return text.slice(0, start) + block + text.slice(end + endMarker.length);
   }
   if (start !== -1 || end !== -1) {
-    throw new Error("README.md has only one of the UNIQUE markers");
+    throw new Error(`README.md has only one of the ${label} markers`);
   }
-  return `${readme.trimEnd()}\n\n${block}\n`;
+  if (!append) throw new Error(`README.md is missing the ${label} marker block`);
+  return `${text.trimEnd()}\n\n${block}\n`;
+}
+
+/** Replace the unique-sites block in README.md, or append it when missing. */
+export function updateReadme(readme, block) {
+  return updateBlock(readme, START_MARKER, END_MARKER, block, { label: "UNIQUE" });
+}
+
+/** Count technologies, splitting combined values and folding "Vue.js" into "vue". */
+export function distinctStacks(items) {
+  const stacks = new Set();
+  for (const item of items) {
+    for (const raw of String(item.stack ?? "").split(/[,/&]/)) {
+      const stack = raw.trim().toLowerCase().replace(/\.js$/, "");
+      if (stack) stacks.add(stack);
+    }
+  }
+  return stacks;
+}
+
+/** The stats table at the top of README.md, derived from the data. */
+export function renderStats(items) {
+  const entries = items.length;
+  const openSource = items.filter((item) => item.openSource === true).length;
+  const stacks = distinctStacks(items).size;
+  const styles = new Set(items.map((item) => String(item.style ?? "").trim()).filter(Boolean)).size;
+  const cell = (badge, alt, value, caption) =>
+    [
+      '<td align="center" width="25%">',
+      `<img src="${badge}" alt="${alt}"/>`,
+      `<br/><strong>${value}</strong>`,
+      `<br/><sub>${caption}</sub>`,
+      "</td>",
+    ].join("\n");
+  return [
+    STATS_START_MARKER,
+    "<table>",
+    "<tr>",
+    cell(
+      `https://img.shields.io/badge/Entries-${entries}-blueviolet?style=for-the-badge&logo=folder`,
+      `${entries} entries`,
+      entries,
+      "Curated entries",
+    ),
+    cell(
+      `https://img.shields.io/badge/Open_Source-${openSource}-success?style=for-the-badge&logo=github`,
+      `${openSource} open source`,
+      openSource,
+      "With a public repository",
+    ),
+    cell(
+      `https://img.shields.io/badge/Tech_Stacks-${stacks}-blue?style=for-the-badge&logo=code`,
+      `${stacks} tech stacks`,
+      stacks,
+      "Different technologies",
+    ),
+    cell(
+      `https://img.shields.io/badge/Design_Styles-${styles}-orange?style=for-the-badge&logo=palette`,
+      `${styles} design styles`,
+      styles,
+      "Design categories",
+    ),
+    "</tr>",
+    "</table>",
+    STATS_END_MARKER,
+  ].join("\n");
 }
 
 /** Pure end-to-end transform used by both the CLI and the tests. */
 export function generate(readme, yamlText) {
   const items = sortByName(uniqueByUrl(parseYamlList(yamlText)));
-  return { items, readme: updateReadme(readme, renderBlock(items)) };
+  const withUnique = updateReadme(readme, renderBlock(items));
+  return {
+    items,
+    readme: updateBlock(withUnique, STATS_START_MARKER, STATS_END_MARKER, renderStats(items), {
+      append: false,
+      label: "STATS",
+    }),
+  };
 }
 
 function main() {

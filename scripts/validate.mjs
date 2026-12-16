@@ -2,7 +2,17 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { END_MARKER, START_MARKER, parseYamlList, renderBlock, sortByName, uniqueByUrl } from "./generate.mjs";
+import {
+  END_MARKER,
+  START_MARKER,
+  STATS_END_MARKER,
+  STATS_START_MARKER,
+  parseYamlList,
+  renderBlock,
+  renderStats,
+  sortByName,
+  uniqueByUrl,
+} from "./generate.mjs";
 
 export const ALLOWED_KEYS = new Set([
   "url",
@@ -357,6 +367,16 @@ export function validate(readme, yamlText) {
   const expected = renderBlock(sortByName(uniqueByUrl(items)));
   if (!text.includes(expected)) {
     errors.push('README.md generated block is stale; run "npm run generate"');
+  }
+  const statsStarts = text.split(STATS_START_MARKER).length - 1;
+  const statsEnds = text.split(STATS_END_MARKER).length - 1;
+  if (statsStarts !== 1 || statsEnds !== 1) {
+    errors.push(
+      `README.md must contain exactly one STATS marker block (found ${statsStarts} start, ${statsEnds} end)`,
+    );
+  }
+  if (!text.includes(renderStats(items))) {
+    errors.push('README.md stats block is stale; run "npm run generate"');
   }
   return errors;
 }

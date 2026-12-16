@@ -39,6 +39,10 @@ const README = `# List
 <!-- UNIQUE:START -->
 old
 <!-- UNIQUE:END -->
+
+<!-- STATS:START -->
+old
+<!-- STATS:END -->
 `;
 
 const YAML = `- url: "https://a.dev/"
@@ -240,6 +244,16 @@ test("compareTechSections matches slash-separated sections and skips unknown row
 test("validate reports a missing UNIQUE marker block", () => {
   const errors = validate("# no block\n", YAML);
   assert.match(errors.join("\n"), /must contain exactly one UNIQUE marker block \(found 0 start, 0 end\)/);
+});
+
+test("validate reports a missing STATS marker block", () => {
+  const errors = validate("# no block\n", YAML);
+  assert.match(errors.join("\n"), /must contain exactly one STATS marker block \(found 0 start, 0 end\)/);
+});
+
+test("validate reports a stale stats block", () => {
+  const errors = validate(README, YAML);
+  assert.match(errors.join("\n"), /README\.md stats block is stale; run "npm run generate"/);
 });
 
 test("compareRowDetails ignores tables that are not Portfolio/Template tables", () => {
