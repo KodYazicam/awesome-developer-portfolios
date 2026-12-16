@@ -182,6 +182,32 @@ test("compareRowDetails reports stars shown in the README but missing from the d
   assert.match(compareRowDetails([VALID], readme).join("\n"), /README shows stars "1k\+" but data has no stars/);
 });
 
+test("compareRowDetails checks the Price column against data price", () => {
+  const readme = `| Template | Stack | Price | Link |
+| --- | --- | --- | --- |
+| [a.dev](https://a.dev/) | React | From $49 | [Visit](https://a.dev/) |
+`;
+  const item = { ...VALID, price: "From $69" };
+  assert.match(compareRowDetails([item], readme).join("\n"), /price "From \$49" does not match data price "From \$69"/);
+});
+
+test("compareRowDetails reports a price shown in the README but missing from the data", () => {
+  const readme = `| Template | Stack | Price | Link |
+| --- | --- | --- | --- |
+| [a.dev](https://a.dev/) | React | From $49 | [Visit](https://a.dev/) |
+`;
+  assert.match(compareRowDetails([VALID], readme).join("\n"), /README shows price "From \$49" but data has no price/);
+});
+
+test("compareRowDetails reports a stack in the Style column", () => {
+  const readme = `| Portfolio | Developer | Style |
+| --- | --- | --- |
+| [a.dev](https://a.dev/) | Ada | Next.js |
+`;
+  const item = { ...VALID, stack: "Next.js", style: undefined };
+  assert.match(compareRowDetails([item], readme).join("\n"), /style "Next\.js" is a stack, not a style/);
+});
+
 test("compareRowDetails checks a GitHub first column against data github", () => {
   const readme = `| Portfolio | Developer |
 | --- | --- |
