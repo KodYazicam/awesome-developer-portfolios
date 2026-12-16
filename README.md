@@ -615,7 +615,7 @@ We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for 
 1. Fork the repository
 2. Add your portfolio in the correct category
 3. Add the same URL to `data/portfolios.yml`
-4. Run `npm run format` and `npm run generate` to refresh the generated stats and unique table
+4. Run `npm run format` and `npm run generate` to refresh the generated stats and unique table (and `data/portfolios.json`)
 5. Follow the format: `| [site.com](https://site.com/) | Your Name | Stack | Features | [🔓](https://github.com/...) |`
 6. Run `npm run check`
 7. Submit a Pull Request

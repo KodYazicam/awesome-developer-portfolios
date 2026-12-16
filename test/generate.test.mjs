@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  JSON_PATH,
   STATS_END_MARKER,
   STATS_START_MARKER,
   buildTable,
@@ -12,6 +13,7 @@ import {
   generate,
   parseYamlList,
   renderBlock,
+  renderJson,
   renderStats,
   runGenerate,
   sortByName,
@@ -175,6 +177,25 @@ test("updateReadme rejects repeated marker blocks", () => {
   assert.throws(() => updateReadme(readme, "block"), /more than one UNIQUE marker block/);
 });
 
+test("renderJson keeps the canonical key order and drops undefined fields", () => {
+  const json = renderJson([
+    { openSource: false, name: "b", url: "https://b.dev/", extra: "ignored" },
+    { name: "a", url: "https://a.dev/", developer: "Ada", stack: "React", openSource: true },
+  ]);
+  assert.ok(json.endsWith("\n"));
+  const parsed = JSON.parse(json);
+  assert.equal(parsed.count, 2);
+  assert.deepEqual(Object.keys(parsed.portfolios[0]), ["url", "name", "openSource"]);
+  assert.deepEqual(parsed.portfolios[1], {
+    url: "https://a.dev/",
+    name: "a",
+    developer: "Ada",
+    stack: "React",
+    openSource: true,
+  });
+  assert.equal(renderJson([]), '{\n  "count": 0,\n  "portfolios": []\n}\n');
+});
+
 test("generate is idempotent", () => {
   const first = generate(WITH_MARKERS, SAMPLE);
   const second = generate(first.readme, SAMPLE);
@@ -197,6 +218,22 @@ test("runGenerate writes the README and --check reports staleness", () => {
   assert.match(written.message, /unique sites: 2/);
   assert.equal(runGenerate({ root, check: true }).ok, true);
   assert.match(readFileSync(join(root, "README.md"), "utf8"), /## Unique sites \(2\)/);
+  assert.equal(JSON.parse(readFileSync(join(root, JSON_PATH), "utf8")).count, 2);
+  writeFileSync(join(root, JSON_PATH), "{}\n");
+  const stale = runGenerate({ root, check: true });
+  assert.equal(stale.ok, false);
+  assert.match(stale.message, /data\/portfolios\.json is out of date/);
+});
+
+test("runGenerate reports an unreadable JSON export instead of ignoring it", () => {
+  const root = mkdtempSync(join(tmpdir(), "adp-generate-"));
+  mkdirSync(join(root, "data"));
+  writeFileSync(join(root, "data/portfolios.yml"), SAMPLE);
+  writeFileSync(join(root, "README.md"), WITH_MARKERS);
+  mkdirSync(join(root, JSON_PATH));
+  const result = runGenerate({ root, check: true });
+  assert.equal(result.ok, false);
+  assert.match(result.message, /generate failed: EISDIR/);
 });
 
 test("runGenerate reports a missing README instead of throwing", () => {
