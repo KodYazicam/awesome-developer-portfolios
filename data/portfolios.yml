@@ -24,7 +24,7 @@
   features: "Windows 98"
   github: "https://github.com/jdan/98.css"
   openSource: true
-- url: "https://adityarao.dev/"
+- url: "https://www.adityarao.dev/"
   name: "adityarao.dev"
   developer: "Aditya Rao"
   stack: "HTML, CSS, JavaScript"
@@ -95,7 +95,7 @@
   stars: "1k+"
   github: "https://github.com/antfu/antfu.me"
   openSource: true
-- url: "https://www.anuragsinghbam.com/"
+- url: "https://anuragsinghbam.com/"
   name: "anuragsinghbam.com"
   developer: "Anurag Singh"
   stack: "Next.js"
@@ -168,7 +168,7 @@
   style: "3D"
   features: "Full 3D Game, GSAP, 3D Car Game"
   openSource: false
-- url: "https://www.cassie.codes/"
+- url: "https://cassie.codes/"
   name: "cassie.codes"
   developer: "Cassie Evans"
   stack: "Svelte"
@@ -258,7 +258,7 @@
   features: "Blog"
   github: "https://github.com/matfantinel/fantinel.dev"
   openSource: true
-- url: "https://www.felixvemmer.com/"
+- url: "https://felixvemmer.com/"
   name: "felixvemmer.com"
   developer: "Felix Vemmer"
   stack: "Next.js"
@@ -317,7 +317,7 @@
   features: "Blog"
   github: "https://github.com/jlengstorf/jason.energy"
   openSource: true
-- url: "https://jhey.dev/"
+- url: "https://www.jhey.dev/"
   name: "jhey.dev"
   developer: "Jhey Tompkins"
   stack: "Astro"
@@ -630,7 +630,7 @@
   features: "Minimal"
   github: "https://github.com/cobiwave/simplefolio"
   openSource: true
-- url: "https://sj.land/"
+- url: "https://www.sj.land/"
   name: "sj.land"
   developer: "Steven Tey"
   stack: "Next.js"
