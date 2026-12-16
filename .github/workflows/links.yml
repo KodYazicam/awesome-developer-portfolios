@@ -34,6 +34,14 @@ jobs:
           args: --config lychee.toml --verbose --no-progress --max-concurrency 4 README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md data/portfolios.yml
           output: lychee.md
           fail: ${{ github.event_name != 'pull_request' }}
+      - name: Upload the link report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lychee-report
+          path: lychee.md
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Open or update the link-check issue
         if: failure() && github.event_name == 'schedule'
         env:

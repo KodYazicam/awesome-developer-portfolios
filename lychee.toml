@@ -1,5 +1,6 @@
 # Configuration for the Link check workflow (.github/workflows/links.yml).
-# Run locally with: lychee README.md CONTRIBUTING.md data/portfolios.yml
+# Run locally with:
+#   lychee --config lychee.toml README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md data/portfolios.yml
 
 # Retry transient failures and slow hosts instead of failing the weekly run.
 max_retries = 2
