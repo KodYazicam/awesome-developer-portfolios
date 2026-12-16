@@ -287,14 +287,6 @@
   features: "Blog"
   github: "https://github.com/geoffrich/geoffrich.net"
   openSource: true
-- url: "https://ibaslogic.com/"
-  name: "ibaslogic.com"
-  developer: "Ibas Majid"
-  stack: "Gatsby"
-  style: "Minimal"
-  features: "Blog"
-  github: "https://github.com/Ibaslogic/Ibaslogic"
-  openSource: true
 - url: "https://github.com/jahirfiquitiva/jahir.dev"
   name: "jahir.dev"
   developer: "Jahir Fiquitiva"
