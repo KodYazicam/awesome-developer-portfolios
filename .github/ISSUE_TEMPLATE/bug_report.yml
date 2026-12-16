@@ -15,8 +15,10 @@ body:
       label: Area
       options:
         - README content or formatting
+        - Generated README section (unique sites / stats)
         - data/portfolios.yml
         - scripts/generate.mjs
+        - scripts/format.mjs
         - scripts/validate.mjs
         - Tests
         - GitHub Actions workflow
