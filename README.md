@@ -44,8 +44,8 @@
 <table>
 <tr>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Entries-101-blueviolet?style=for-the-badge&logo=folder" alt="101 entries"/>
-<br/><strong>101</strong>
+<img src="https://img.shields.io/badge/Entries-100-blueviolet?style=for-the-badge&logo=folder" alt="100 entries"/>
+<br/><strong>100</strong>
 <br/><sub>Curated entries</sub>
 </td>
 <td align="center" width="25%">
@@ -54,8 +54,8 @@
 <br/><sub>With a public repository</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Tech_Stacks-19-blue?style=for-the-badge&logo=code" alt="19 tech stacks"/>
-<br/><strong>19</strong>
+<img src="https://img.shields.io/badge/Tech_Stacks-18-blue?style=for-the-badge&logo=code" alt="18 tech stacks"/>
+<br/><strong>18</strong>
 <br/><sub>Different technologies</sub>
 </td>
 <td align="center" width="25%">
@@ -419,7 +419,6 @@
 | Portfolio | Developer | Stack | Features | Open Source |
 |-----------|-----------|-------|----------|:-----------:|
 | [sj.land](https://sj.land/) 💎🆕 | Steven Tey | Next.js | Interactive | ❌ |
-| [bio.link](https://bio.link/) | Bio Link | Service | Links | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -657,7 +656,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 <!-- UNIQUE:START -->
-## Unique sites (101)
+## Unique sites (100)
 
 Same URL listed once. Categories above may repeat a site.
 
@@ -681,7 +680,6 @@ Same URL listed once. Categories above may repeat a site.
 | [atinux.com](https://atinux.com/) | Sébastien Chopin | Nuxt.js | Minimal | ❌ |
 | [bchiang7/v4](https://github.com/bchiang7/v4) | Brittany Chiang | Gatsby |  | [🔓](https://github.com/bchiang7/v4) |
 | [bell.bz](https://bell.bz/) | Andy Bell | Astro |  | ❌ |
-| [bio.link](https://bio.link/) | Bio Link | Service |  | ❌ |
 | [braydoncoyer.dev](https://www.braydoncoyer.dev/) | Braydon Coyer | Next.js | Creative | [🔓](https://github.com/braydoncoyer/braydoncoyer.dev) |
 | [brittanychiang.com](https://brittanychiang.com/) | Brittany Chiang | React, Gatsby | Minimal | [🔓](https://github.com/bchiang7/v4) |
 | [bruno-simon.com](https://bruno-simon.com/) | Bruno Simon | Three.js | 3D | ❌ |

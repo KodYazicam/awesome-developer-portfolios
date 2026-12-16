@@ -16,7 +16,6 @@ exclude = [
 
   # Alive, but bot protection answers 403 to automated clients.
   # Verified by hand on 2026-12-16, see issue #17.
-  "^https://bio\\.link/",
   "^https://lapa\\.ninja/",
   "^https://scottspence\\.com/",
   "^https://sulayman-bowles\\.dev/",
