@@ -160,11 +160,11 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `url` | ✅ | Unique http(s) URL, exactly as linked in README.md |
 | `name` | ✅ | Display name |
 | `developer` | ✅ | Person or team behind it |
-| `stack` | ❌ | Technologies, comma separated |
-| `style` | ❌ | Visual style |
+| `stack` | ❌ | Technologies, comma separated; use one spelling per technology |
+| `style` | ❌ | One of `3D`, `Bento`, `Creative`, `Dark`, `Docs`, `Interactive`, `Light`, `Minimal`, `Retro`, `Terminal` |
 | `features` | ❌ | Notable features |
-| `stars` | ❌ | Star label shown in README.md |
-| `price` | ❌ | Price label for premium templates |
+| `stars` | ❌ | Star label such as `1k+` or `800+` |
+| `price` | ❌ | `Free` or `From $49` |
 | `github` | ❌ | Public repository; required when `openSource` is `true` |
 | `openSource` | ✅ | `true` only when a public repository is linked |
 
