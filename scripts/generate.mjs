@@ -139,6 +139,11 @@ export function renderBlock(items) {
 
 /** Replace the generated block in README.md, or append it when missing. */
 export function updateReadme(readme, block) {
+  const starts = readme.split(START_MARKER).length - 1;
+  const ends = readme.split(END_MARKER).length - 1;
+  if (starts > 1 || ends > 1) {
+    throw new Error("README.md has more than one UNIQUE marker block");
+  }
   const start = readme.indexOf(START_MARKER);
   const end = readme.indexOf(END_MARKER);
   if (start !== -1 && end !== -1 && end > start) {
@@ -159,10 +164,17 @@ export function generate(readme, yamlText) {
 function main() {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const readmePath = join(root, "README.md");
-  const { items, readme } = generate(
-    readFileSync(readmePath, "utf8"),
-    readFileSync(join(root, "data/portfolios.yml"), "utf8"),
-  );
+  const current = readFileSync(readmePath, "utf8");
+  const { items, readme } = generate(current, readFileSync(join(root, "data/portfolios.yml"), "utf8"));
+  if (process.argv.includes("--check")) {
+    if (readme !== current) {
+      console.error('README.md is out of date; run "npm run generate" and commit the result');
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`README.md is up to date (${items.length} unique sites)`);
+    return;
+  }
   writeFileSync(readmePath, readme);
   console.log(`unique sites: ${items.length}`);
 }
