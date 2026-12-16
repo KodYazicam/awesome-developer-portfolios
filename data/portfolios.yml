@@ -130,7 +130,7 @@
   name: "bchiang7/v4"
   developer: "Brittany Chiang"
   stack: "Gatsby"
-  stars: "7k+"
+  stars: "8k+"
   github: "https://github.com/bchiang7/v4"
   openSource: true
 - url: "https://bio.link/"
@@ -389,7 +389,7 @@
   name: "next-mdx-blog"
   developer: "Lee Robinson"
   stack: "Next.js"
-  stars: "6k+"
+  stars: "7k+"
   github: "https://github.com/leerob/next-mdx-blog"
   openSource: true
 - url: "https://leerob.com/"
@@ -608,7 +608,7 @@
   name: "satnaing.dev"
   developer: "Sat Naing"
   stack: "Astro"
-  stars: "500+"
+  stars: "100+"
   github: "https://github.com/satnaing/satnaing.dev"
   openSource: true
 - url: "https://satnaing.dev/"
@@ -690,7 +690,7 @@
   name: "theodorusclarence.com"
   developer: "Theodorus Clarence"
   stack: "Next.js"
-  stars: "500+"
+  stars: "800+"
   github: "https://github.com/theodorusclarence/theodorusclarence.com"
   openSource: true
 - url: "https://theodorusclarence.com/"
@@ -718,7 +718,7 @@
   name: "zenorocha.com"
   developer: "Zeno Rocha"
   stack: "Next.js"
-  stars: "300+"
+  stars: "400+"
   github: "https://github.com/zenorocha/zenorocha.com"
   openSource: true
 - url: "https://zenorocha.com/"
