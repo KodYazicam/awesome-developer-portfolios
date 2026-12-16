@@ -1,7 +1,7 @@
 name: Broken or unsafe link
 description: Report a portfolio entry that is dead, redirected, or unsafe.
 title: "[link] "
-labels: ["bug", "needs triage"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
