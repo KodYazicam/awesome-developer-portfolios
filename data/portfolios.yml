@@ -5,11 +5,14 @@
 #   developer  required  person or team behind it
 #   stack      optional  technologies, comma separated
 #   style      optional  visual style
-#   features   optional  notable features
-#   stars      optional  star label shown in the README
-#   price      optional  price label for premium templates
+#   features   optional  notable features carried over from the README tables
+#   stars      optional  GitHub star label carried over from the starred table
+#   price      optional  price label carried over from the premium templates table
 #   github     optional  public source repository (implies openSource)
 #   openSource required  true only when a public repository is linked
+#
+# Dead source links are tracked in
+# https://github.com/KodYazicam/awesome-developer-portfolios/issues/17
 - url: "https://98.js.org/"
   name: "98.js.org"
   developer: "98.css"
