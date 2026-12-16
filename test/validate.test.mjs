@@ -222,6 +222,53 @@ test("compareRowDetails checks a GitHub first column against data github", () =>
   assert.match(compareRowDetails([item], readme).join("\n"), /first column links https:\/\/github\.com\/ada\/a but data has github "https:\/\/github\.com\/ada\/b"/);
 });
 
+test("compareRowDetails accepts README features that the data also lists", () => {
+  const readme = `| Portfolio | Developer | Features |
+| --- | --- | --- |
+| [a.dev](https://a.dev/) | Ada | Blog, Search |
+`;
+  assert.deepEqual(compareRowDetails([{ ...VALID, features: "Blog, MDX, Search" }], readme), []);
+});
+
+test("compareRowDetails reports a feature missing from the data", () => {
+  const readme = `| Portfolio | Developer | Features |
+| --- | --- | --- |
+| [a.dev](https://a.dev/) | Ada | Blog, Search |
+`;
+  const errors = compareRowDetails([{ ...VALID, features: "Blog, MDX" }], readme).join("\n");
+  assert.match(errors, /features "Search" missing from data features "Blog, MDX"/);
+});
+
+test("compareRowDetails reports features shown in the README but missing from the data", () => {
+  const readme = `| Portfolio | Developer | Features |
+| --- | --- | --- |
+| [a.dev](https://a.dev/) | Ada | Blog |
+`;
+  assert.match(compareRowDetails([VALID], readme).join("\n"), /README shows features "Blog" but data has no features/);
+});
+
+test("compareRowDetails checks CMS, animation library and language columns against features", () => {
+  const readme = `| Portfolio | Developer | CMS | Animation Library | Languages |
+| --- | --- | --- | --- | --- |
+| [a.dev](https://a.dev/) | Ada | MDX | GSAP | EN, ES |
+`;
+  const item = { ...VALID, features: "Blog, MDX, GSAP, EN, ES" };
+  assert.deepEqual(compareRowDetails([item], readme), []);
+  const errors = compareRowDetails([{ ...VALID, features: "Blog" }], readme).join("\n");
+  assert.match(errors, /cms "MDX" missing from data features "Blog"/);
+  assert.match(errors, /animation library "GSAP" missing from data features "Blog"/);
+  assert.match(errors, /languages "EN, ES" missing from data features "Blog"/);
+});
+
+test("compareRowDetails checks a template Author column against data developer", () => {
+  const readme = `| Template | Stack | Author |
+| --- | --- | --- |
+| [a.dev](https://a.dev/) | React | Bob |
+`;
+  assert.match(compareRowDetails([VALID], readme).join("\n"), /author "Bob" does not match data developer "Ada"/);
+  assert.deepEqual(compareRowDetails([VALID], readme.replace("Bob", "Ada")), []);
+});
+
 test("compareTechSections accepts a row under its own stack", () => {
   const readme = `## 🛠️ By Tech Stack
 
