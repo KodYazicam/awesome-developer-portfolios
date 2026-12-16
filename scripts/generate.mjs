@@ -252,22 +252,37 @@ export function generate(readme, yamlText) {
   };
 }
 
-function main() {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const readmePath = join(root, "README.md");
-  const current = readFileSync(readmePath, "utf8");
-  const { items, readme } = generate(current, readFileSync(join(root, "data/portfolios.yml"), "utf8"));
-  if (process.argv.includes("--check")) {
-    if (readme !== current) {
-      console.error('README.md is out of date; run "npm run generate" and commit the result');
-      process.exitCode = 1;
-      return;
+const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/**
+ * Regenerate README.md under `root`, or only check it with `check`.
+ * Returns `{ ok, message }` so the CLI and the tests share one code path.
+ */
+export function runGenerate({ root = DEFAULT_ROOT, check = false } = {}) {
+  try {
+    const readmePath = join(root, "README.md");
+    const current = readFileSync(readmePath, "utf8");
+    const { items, readme } = generate(current, readFileSync(join(root, "data/portfolios.yml"), "utf8"));
+    if (check) {
+      if (readme !== current) {
+        return { ok: false, message: 'README.md is out of date; run "npm run generate" and commit the result' };
+      }
+      return { ok: true, message: `README.md is up to date (${items.length} unique sites)` };
     }
-    console.log(`README.md is up to date (${items.length} unique sites)`);
-    return;
+    writeFileSync(readmePath, readme);
+    return { ok: true, message: `unique sites: ${items.length}` };
+  } catch (error) {
+    return { ok: false, message: `generate failed: ${error.message}` };
   }
-  writeFileSync(readmePath, readme);
-  console.log(`unique sites: ${items.length}`);
+}
+
+function main() {
+  const result = runGenerate({ check: process.argv.includes("--check") });
+  if (result.ok) console.log(result.message);
+  else {
+    console.error(result.message);
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

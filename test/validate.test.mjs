@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   compareRowDetails,
   compareTechSections,
@@ -8,6 +11,7 @@ import {
   normalizeUrl,
   plainCell,
   readmeSiteUrls,
+  runValidate,
   tocProblems,
   validate,
   validateItems,
@@ -433,4 +437,26 @@ test("tocProblems requires a table only when asked", () => {
 test("tocProblems ignores anchors inside fenced code", () => {
   const doc = `${TOC_DOC}\n\`\`\`\n[Broken](#nope)\n\`\`\`\n`;
   assert.deepEqual(tocProblems(doc), []);
+});
+
+test("runValidate passes on the real repository", () => {
+  assert.deepEqual(runValidate(), {
+    ok: true,
+    message: "data/portfolios.yml and README.md are valid and in sync",
+  });
+});
+
+test("runValidate reports data errors and missing files", () => {
+  const root = mkdtempSync(join(tmpdir(), "adp-validate-"));
+  mkdirSync(join(root, "data"));
+  writeFileSync(join(root, "README.md"), README);
+  writeFileSync(join(root, "data/portfolios.yml"), YAML);
+  for (const doc of ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) writeFileSync(join(root, doc), "");
+  const result = runValidate({ root });
+  assert.equal(result.ok, false);
+  assert.match(result.message, /validation failed with \d+ error\(s\):/);
+  assert.match(result.message, /\n  - /);
+  const missing = runValidate({ root: mkdtempSync(join(tmpdir(), "adp-validate-")) });
+  assert.equal(missing.ok, false);
+  assert.match(missing.message, /validation failed: ENOENT/);
 });

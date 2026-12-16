@@ -64,22 +64,37 @@ export function isFormatted(text) {
   return formatYaml(text) === text;
 }
 
-function main() {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const path = join(root, "data/portfolios.yml");
-  const current = readFileSync(path, "utf8");
-  if (process.argv.includes("--check")) {
-    if (!isFormatted(current)) {
-      console.error('data/portfolios.yml is not formatted; run "npm run format" and commit the result');
-      process.exitCode = 1;
-      return;
+const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/**
+ * Format data/portfolios.yml under `root`, or only check it with `check`.
+ * Returns `{ ok, message }` so the CLI and the tests share one code path.
+ */
+export function runFormat({ root = DEFAULT_ROOT, check = false } = {}) {
+  try {
+    const path = join(root, "data/portfolios.yml");
+    const current = readFileSync(path, "utf8");
+    if (check) {
+      if (!isFormatted(current)) {
+        return { ok: false, message: 'data/portfolios.yml is not formatted; run "npm run format" and commit the result' };
+      }
+      return { ok: true, message: "data/portfolios.yml is formatted" };
     }
-    console.log("data/portfolios.yml is formatted");
-    return;
+    const formatted = formatYaml(current);
+    writeFileSync(path, formatted);
+    return { ok: true, message: `formatted ${parseYamlList(formatted).length} entries` };
+  } catch (error) {
+    return { ok: false, message: `format failed: ${error.message}` };
   }
-  const formatted = formatYaml(current);
-  writeFileSync(path, formatted);
-  console.log(`formatted ${parseYamlList(formatted).length} entries`);
+}
+
+function main() {
+  const result = runFormat({ check: process.argv.includes("--check") });
+  if (result.ok) console.log(result.message);
+  else {
+    console.error(result.message);
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

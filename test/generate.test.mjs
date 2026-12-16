@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   STATS_END_MARKER,
   STATS_START_MARKER,
@@ -10,6 +13,7 @@ import {
   parseYamlList,
   renderBlock,
   renderStats,
+  runGenerate,
   sortByName,
   uniqueByUrl,
   updateReadme,
@@ -180,6 +184,25 @@ test("generate is idempotent", () => {
 
 test("generate requires the STATS marker block", () => {
   assert.throws(() => generate("intro\n", SAMPLE), /README.md is missing the STATS marker block/);
+});
+
+test("runGenerate writes the README and --check reports staleness", () => {
+  const root = mkdtempSync(join(tmpdir(), "adp-generate-"));
+  mkdirSync(join(root, "data"));
+  writeFileSync(join(root, "data/portfolios.yml"), SAMPLE);
+  writeFileSync(join(root, "README.md"), WITH_MARKERS);
+  assert.equal(runGenerate({ root, check: true }).ok, false);
+  const written = runGenerate({ root });
+  assert.equal(written.ok, true);
+  assert.match(written.message, /unique sites: 2/);
+  assert.equal(runGenerate({ root, check: true }).ok, true);
+  assert.match(readFileSync(join(root, "README.md"), "utf8"), /## Unique sites \(2\)/);
+});
+
+test("runGenerate reports a missing README instead of throwing", () => {
+  const result = runGenerate({ root: mkdtempSync(join(tmpdir(), "adp-generate-")) });
+  assert.equal(result.ok, false);
+  assert.match(result.message, /generate failed: ENOENT/);
 });
 
 test("renderStats counts entries, open source entries, stacks and styles", () => {
