@@ -504,14 +504,14 @@
 
 | Portfolio | Developer | Stars | Stack | Link |
 |-----------|-----------|:-----:|-------|------|
-| [bchiang7/v4](https://github.com/bchiang7/v4) | Brittany Chiang | 7k+ | Gatsby | [Live](https://brittanychiang.com/) |
-| [next-mdx-blog](https://github.com/leerob/next-mdx-blog) | Lee Robinson | 6k+ | Next.js | [Live](https://leerob.com/) |
+| [bchiang7/v4](https://github.com/bchiang7/v4) | Brittany Chiang | 8k+ | Gatsby | [Live](https://brittanychiang.com/) |
+| [next-mdx-blog](https://github.com/leerob/next-mdx-blog) | Lee Robinson | 7k+ | Next.js | [Live](https://leerob.com/) |
 | [overreacted.io](https://github.com/gaearon/overreacted.io) | Dan Abramov | 7k+ | Gatsby | [Live](https://overreacted.io/) |
 | [antfu.me](https://github.com/antfu/antfu.me) | Anthony Fu | 1k+ | Vue | [Live](https://antfu.me/) |
-| [satnaing.dev](https://github.com/satnaing/satnaing.dev) | Sat Naing | 500+ | Astro | [Live](https://satnaing.dev/) |
-| [theodorusclarence.com](https://github.com/theodorusclarence/theodorusclarence.com) | Theodorus Clarence | 500+ | Next.js | [Live](https://theodorusclarence.com/) |
+| [theodorusclarence.com](https://github.com/theodorusclarence/theodorusclarence.com) | Theodorus Clarence | 800+ | Next.js | [Live](https://theodorusclarence.com/) |
+| [zenorocha.com](https://github.com/zenorocha/zenorocha.com) | Zeno Rocha | 400+ | Next.js | [Live](https://zenorocha.com/) |
 | [jahir.dev](https://github.com/jahirfiquitiva/jahir.dev) | Jahir Fiquitiva | 300+ | Next.js | [Live](https://jahir.dev/) |
-| [zenorocha.com](https://github.com/zenorocha/zenorocha.com) | Zeno Rocha | 300+ | Next.js | [Live](https://zenorocha.com/) |
+| [satnaing.dev](https://github.com/satnaing/satnaing.dev) | Sat Naing | 100+ | Astro | [Live](https://satnaing.dev/) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 

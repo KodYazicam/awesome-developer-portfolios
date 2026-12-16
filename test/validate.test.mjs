@@ -160,6 +160,23 @@ test("compareRowDetails reports a GitHub link missing from the data", () => {
   assert.match(errors, /README links https:\/\/github\.com\/ada\/a but data has no github/);
 });
 
+test("compareRowDetails checks the Stars column against data stars", () => {
+  const readme = `| Portfolio | Developer | Stars |
+| --- | --- | :---: |
+| [a.dev](https://a.dev/) | Ada | 2k+ |
+`;
+  const item = { ...VALID, stars: "1k+" };
+  assert.match(compareRowDetails([item], readme).join("\n"), /stars "2k\+" does not match data stars "1k\+"/);
+});
+
+test("compareRowDetails reports stars shown in the README but missing from the data", () => {
+  const readme = `| Portfolio | Developer | Stars |
+| --- | --- | :---: |
+| [a.dev](https://a.dev/) | Ada | 1k+ |
+`;
+  assert.match(compareRowDetails([VALID], readme).join("\n"), /README shows stars "1k\+" but data has no stars/);
+});
+
 test("compareRowDetails checks a GitHub first column against data github", () => {
   const readme = `| Portfolio | Developer |
 | --- | --- |
