@@ -11,8 +11,8 @@
 #   github     optional  public source repository (implies openSource)
 #   openSource required  true only when a public repository is linked
 #
-# Dead source links are tracked in
-# https://github.com/KodYazicam/awesome-developer-portfolios/issues/17
+# Links are re-checked weekly by .github/workflows/links.yml; hosts that
+# block automated clients are listed in lychee.toml.
 - url: "https://98.js.org/"
   name: "98.js.org"
   developer: "98.css"
@@ -133,12 +133,6 @@
   stars: "7k+"
   github: "https://github.com/bchiang7/v4"
   openSource: true
-- url: "https://bento.me/"
-  name: "bento.me"
-  developer: "Bento Team"
-  stack: "Service"
-  features: "Template"
-  openSource: false
 - url: "https://bio.link/"
   name: "bio.link"
   developer: "Bio Link"
@@ -193,13 +187,6 @@
   developer: "Cruip"
   stack: "Various"
   price: "From $69"
-  openSource: false
-- url: "https://dan.church/"
-  name: "dan.church"
-  developer: "Dan Spratling"
-  stack: "React"
-  style: "Creative"
-  features: "Agency"
   openSource: false
 - url: "https://danabra.mov/"
   name: "danabra.mov"
@@ -310,13 +297,6 @@
   features: "Blog"
   github: "https://github.com/Ibaslogic/Ibaslogic"
   openSource: true
-- url: "https://jacekjeznach.com/"
-  name: "jacekjeznach.com"
-  developer: "Jacek Jeznach"
-  stack: "HTML, CSS, JavaScript"
-  style: "Creative"
-  features: "3D"
-  openSource: false
 - url: "https://github.com/jahirfiquitiva/jahir.dev"
   name: "jahir.dev"
   developer: "Jahir Fiquitiva"
@@ -339,13 +319,13 @@
   style: "Minimal"
   features: "Clean"
   openSource: false
-- url: "https://www.jason.af/"
-  name: "jason.af"
+- url: "https://jason.energy/"
+  name: "jason.energy"
   developer: "Jason Lengstorf"
   stack: "Gatsby"
   style: "Creative"
   features: "Blog"
-  github: "https://github.com/jlengstorf/jason.af"
+  github: "https://github.com/jlengstorf/jason.energy"
   openSource: true
 - url: "https://jhey.dev/"
   name: "jhey.dev"
@@ -404,12 +384,6 @@
   stack: "Vue.js, Nuxt.js"
   style: "Minimal"
   features: "Blog"
-  openSource: false
-- url: "https://kuon.space/"
-  name: "kuon.space"
-  developer: "Kuon"
-  stack: "Three.js"
-  features: "3D, Space"
   openSource: false
 - url: "https://github.com/leerob/leerob.io"
   name: "leerob.io"
@@ -532,7 +506,7 @@
   name: "overreacted.io"
   developer: "Dan Abramov"
   stack: "Gatsby"
-  style: "Blog, Minimal"
+  style: "Minimal"
   features: "Blog, MDX"
   github: "https://github.com/gaearon/overreacted.io"
   openSource: true
@@ -546,7 +520,7 @@
   name: "parish.cv"
   developer: "Parish Khan"
   stack: "React, TypeScript, Vite"
-  style: "Creative (VS Code-inspired), Creative"
+  style: "Creative (VS Code-inspired)"
   features: "VS Code-inspired interface, Dark theme"
   openSource: false
 - url: "https://paularmstrong.dev/"
@@ -582,13 +556,6 @@
   stack: "React"
   style: "Dark theme"
   features: "Blog, project case studies"
-  openSource: false
-- url: "https://ramswaroop.me/"
-  name: "ramswaroop.me"
-  developer: "Ram Swaroop"
-  stack: "Vue.js"
-  style: "Creative"
-  features: "Blog"
   openSource: false
 - url: "https://rauno.me/"
   name: "rauno.me"
@@ -684,13 +651,6 @@
   developer: "Starter Templates"
   stack: "Next.js"
   price: "From $29"
-  openSource: false
-- url: "https://stephenfluin.com/"
-  name: "stephenfluin.com"
-  developer: "Stephen Fluin"
-  stack: "Angular"
-  style: "Minimal"
-  features: "Blog"
   openSource: false
 - url: "https://sulayman-bowles.dev/"
   name: "sulayman-bowles.dev"

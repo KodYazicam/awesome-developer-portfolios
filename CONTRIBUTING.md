@@ -20,7 +20,7 @@
 - [How to Contribute](#-how-to-contribute)
   - [Adding Your Portfolio](#-adding-your-portfolio)
   - [Adding Someone Else's Portfolio](#-adding-someone-elses-portfolio)
-  - [Updating Existing Entries](#-updating-existing-entries)
+  - [Updating Existing Entries](#️-updating-existing-entries)
   - [Reporting Issues](#-reporting-issues)
 - [Contribution Guidelines](#-contribution-guidelines)
   - [Portfolio Requirements](#-portfolio-requirements)
@@ -175,7 +175,8 @@ Run `npm run generate` after editing, then `npm run validate` and `npm test`.
 3. **Original** - Not a duplicate entry
 4. **Relevant** - Must be a developer portfolio
 5. **Correct Category** - Place in the right section
-6. **Alphabetical Order** - Within each section
+6. **Placement** - Put the row in the most relevant section; the generated
+   unique index at the bottom of README.md is sorted automatically
 
 ---
 
@@ -191,7 +192,7 @@ Run `npm run generate` after editing, then `npm run validate` and `npm test`.
 - [ ] `npm run generate` run and the README table committed
 - [ ] `npm run validate` and `npm test` pass
 - [ ] Follows format exactly
-- [ ] Alphabetically ordered
+- [ ] Placed in the most relevant section (the generated index sorts itself)
 
 ### PR Title Format
 
