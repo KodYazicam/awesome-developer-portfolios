@@ -59,8 +59,8 @@
 <br/><sub>Different technologies</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Design_Styles-8-orange?style=for-the-badge&logo=palette" alt="8 design styles"/>
-<br/><strong>8</strong>
+<img src="https://img.shields.io/badge/Design_Styles-7-orange?style=for-the-badge&logo=palette" alt="7 design styles"/>
+<br/><strong>7</strong>
 <br/><sub>Design categories</sub>
 </td>
 </tr>
@@ -669,11 +669,11 @@ Same URL listed once. Categories above may repeat a site.
 | [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Astro | Minimal | ❌ |
 | [ahmadawais.com](https://ahmadawais.com/) | Ahmad Awais | Vue.js | Creative | ❌ |
 | [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js |  | ❌ |
-| [alsiam.com](https://alsiam.com/) | Al Siam | Next.js | Dark theme | ❌ |
+| [alsiam.com](https://alsiam.com/) | Al Siam | Next.js | Dark | ❌ |
 | [angular.dev](https://angular.dev/) | Angular Team | Angular | Docs | [🔓](https://github.com/angular/angular) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Next.js | Minimal | [🔓](https://github.com/AnishDe12020/portfolio) |
 | [antfu.me](https://antfu.me/) | Anthony Fu | Vite, Vue.js | Minimal | [🔓](https://github.com/antfu/antfu.me) |
-| [antfu.me (source)](https://github.com/antfu/antfu.me) | Anthony Fu | Vue |  | [🔓](https://github.com/antfu/antfu.me) |
+| [antfu.me (source)](https://github.com/antfu/antfu.me) | Anthony Fu | Vue.js |  | [🔓](https://github.com/antfu/antfu.me) |
 | [anuragsinghbam.com](https://www.anuragsinghbam.com/) | Anurag Singh | Next.js | Creative | [🔓](https://github.com/anuragsinghbam/portfolio) |
 | [Astro Paper](https://github.com/satnaing/astro-paper) | Sat Naing | Astro |  | [🔓](https://github.com/satnaing/astro-paper) |
 | [astro-paper.pages.dev](https://astro-paper.pages.dev/) | Sat Naing | Astro | Minimal | [🔓](https://github.com/satnaing/astro-paper) |
@@ -695,7 +695,7 @@ Same URL listed once. Categories above may repeat a site.
 | [Dev Portfolio](https://github.com/RyanFitzgerald/devportfolio) | Ryan Fitzgerald | HTML/CSS |  | [🔓](https://github.com/RyanFitzgerald/devportfolio) |
 | [dustinbrett.com](https://dustinbrett.com/) | Dustin Brett | React |  | [🔓](https://github.com/DustinBrett/daedalOS) |
 | [elian.codes](https://www.elian.codes/) | Elian Van Cutsem | Astro | Minimal | [🔓](https://github.com/ElianCodes/ElianCodes-frontend) |
-| [evanyou.me](https://evanyou.me/) | Evan You | Vue |  | ❌ |
+| [evanyou.me](https://evanyou.me/) | Evan You | Vue.js |  | ❌ |
 | [falakgala.dev](https://falakgala.dev/) | Falak Gala | Next.js | Minimal | [🔓](https://github.com/FALAK097/personal-site) |
 | [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Svelte | Creative | [🔓](https://github.com/matfantinel/fantinel.dev) |
 | [felixvemmer.com](https://www.felixvemmer.com/) | Felix Vemmer | Next.js | Minimal | ❌ |
@@ -733,12 +733,12 @@ Same URL listed once. Categories above may repeat a site.
 | [overreacted.io (source)](https://github.com/gaearon/overreacted.io) | Dan Abramov | Gatsby |  | [🔓](https://github.com/gaearon/overreacted.io) |
 | [overreacted.io](https://overreacted.io/) | Dan Abramov | Gatsby | Minimal | [🔓](https://github.com/gaearon/overreacted.io) |
 | [paco.me](https://paco.me/) | Paco Coursey | Next.js | Minimal | ❌ |
-| [parish.cv](https://parish.cv/) | Parish Khan | React, TypeScript, Vite | Creative (VS Code-inspired) | ❌ |
+| [parish.cv](https://parish.cv/) | Parish Khan | React, TypeScript, Vite | Creative | ❌ |
 | [paularmstrong.dev](https://paularmstrong.dev/) | Paul Armstrong | Astro | Minimal | [🔓](https://github.com/paularmstrong/paularmstrong.dev) |
 | [ped.ro](https://ped.ro/) | Pedro Duarte | Next.js | Minimal | ❌ |
 | [poolsuite.net](https://poolsuite.net/) | Poolsuite | HTML |  | ❌ |
 | [Portfolio Starter](https://github.com/theodorusclarence/ts-nextjs-tailwind-starter) | Theodorus Clarence | Next.js |  | [🔓](https://github.com/theodorusclarence/ts-nextjs-tailwind-starter) |
-| [praritsidana.com](https://praritsidana.com/) | Prarit Sidana | React | Dark theme | ❌ |
+| [praritsidana.com](https://praritsidana.com/) | Prarit Sidana | React | Dark | ❌ |
 | [rauno.me](https://rauno.me/) | Rauno Freiberg | Next.js | Minimal | ❌ |
 | [robinwieruch.de](https://www.robinwieruch.de/) | Robin Wieruch | React, Gatsby | Minimal | [🔓](https://github.com/rwieruch/blog_robinwieruch_content) |
 | [robsterlini.co.uk](https://robsterlini.co.uk/) | Rob Sterlini | Three.js |  | ❌ |

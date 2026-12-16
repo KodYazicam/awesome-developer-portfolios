@@ -35,6 +35,35 @@ const TEXT_KEYS = ["name", "developer", "stack", "style", "features", "stars", "
 const URL_PATTERN = /^https?:\/\/[^\s<>()|\\]+$/;
 const GITHUB_REPO_PATTERN = /^https:\/\/github\.com\/[^/\s|\\]+\/[^/\s|\\]+$/;
 const PORTFOLIO_TABLE_HEADS = new Set(["Portfolio", "Template"]);
+const STARS_PATTERN = /^\d+(?:\.\d+)?k?\+$/i;
+const PRICE_PATTERN = /^(Free|From \$\d+)$/;
+
+/** Style labels used in the data file; extend the list when a new style appears. */
+export const CANONICAL_STYLES = [
+  "3D",
+  "Bento",
+  "Creative",
+  "Dark",
+  "Docs",
+  "Interactive",
+  "Light",
+  "Minimal",
+  "Retro",
+  "Terminal",
+];
+
+/** Split a stack value on the separators used in the data and the README. */
+function stackTokens(value) {
+  return String(value)
+    .split(/[,/&]/)
+    .map((token) => token.trim())
+    .filter(Boolean);
+}
+
+/** Spelling-independent key for a technology: "Vue.js" and "vue" both become "vue". */
+function stackKey(token) {
+  return token.toLowerCase().replace(/\.js$/, "").replace(/\s+/g, " ").trim();
+}
 
 /**
  * Check every entry against the documented schema and cross-entry invariants.
@@ -44,6 +73,8 @@ export function validateItems(items) {
   const errors = [];
   const seen = new Map();
   const seenNormalized = new Map();
+  const names = new Map();
+  const stackSpellings = new Map();
   items.forEach((item, index) => {
     const at = `item #${index + 1}${item.name ? ` (${item.name})` : ""}`;
     for (const key of Object.keys(item)) {
@@ -59,6 +90,13 @@ export function validateItems(items) {
         errors.push(`${at}: duplicate url "${item.url}" (also item #${seen.get(item.url)})`);
       } else {
         seen.set(item.url, index + 1);
+        let parsed = null;
+        try {
+          parsed = new URL(item.url);
+        } catch {
+          errors.push(`${at}: url is not a valid URL`);
+        }
+        if (parsed && (parsed.username || parsed.password)) errors.push(`${at}: url must not contain credentials`);
         const normalized = normalizeUrl(item.url);
         if (seenNormalized.has(normalized)) {
           const other = seenNormalized.get(normalized);
@@ -70,6 +108,12 @@ export function validateItems(items) {
         }
       }
     }
+    if (typeof item.name === "string" && item.name.trim() && typeof item.url === "string") {
+      const key = item.name.trim().toLowerCase();
+      const entries = names.get(key) ?? [];
+      entries.push({ index: index + 1, name: item.name.trim(), url: item.url });
+      names.set(key, entries);
+    }
     for (const key of TEXT_KEYS) {
       if (item[key] === undefined) continue;
       if (typeof item[key] !== "string" || !item[key].trim()) {
@@ -78,7 +122,33 @@ export function validateItems(items) {
         errors.push(`${at}: "${key}" must be a single line`);
       } else if (item[key].includes("](")) {
         errors.push(`${at}: "${key}" must not contain a Markdown link`);
+      } else if (item[key] !== item[key].trim()) {
+        errors.push(`${at}: "${key}" must not have leading or trailing whitespace`);
       }
+    }
+    if (typeof item.stack === "string" && item.stack.trim()) {
+      if (item.stack.split(",").some((token) => !token.trim())) {
+        errors.push(`${at}: "stack" must not contain empty items`);
+      }
+      const keys = new Set();
+      for (const token of stackTokens(item.stack)) {
+        const key = stackKey(token);
+        if (!key) continue;
+        if (keys.has(key)) errors.push(`${at}: "stack" repeats "${token}"`);
+        keys.add(key);
+        const spellings = stackSpellings.get(key) ?? new Map();
+        if (!spellings.has(token)) spellings.set(token, index + 1);
+        stackSpellings.set(key, spellings);
+      }
+    }
+    if (typeof item.style === "string" && item.style.trim() && !CANONICAL_STYLES.includes(item.style)) {
+      errors.push(`${at}: "style" must be one of ${CANONICAL_STYLES.join(", ")}`);
+    }
+    if (typeof item.stars === "string" && !STARS_PATTERN.test(item.stars)) {
+      errors.push(`${at}: "stars" must look like "1k+" or "800+"`);
+    }
+    if (typeof item.price === "string" && !PRICE_PATTERN.test(item.price)) {
+      errors.push(`${at}: "price" must be "Free" or "From $49"`);
     }
     if (typeof item.openSource !== "boolean") {
       errors.push(`${at}: "openSource" must be true or false`);
@@ -86,6 +156,9 @@ export function validateItems(items) {
     if (item.github !== undefined) {
       if (typeof item.github !== "string" || !GITHUB_REPO_PATTERN.test(item.github)) {
         errors.push(`${at}: "github" must be a https://github.com/owner/repo URL`);
+      } else {
+        const parsed = new URL(item.github);
+        if (parsed.search || parsed.hash) errors.push(`${at}: "github" must not have a query or fragment`);
       }
       if (item.openSource !== true) {
         errors.push(`${at}: "openSource" must be true when "github" is set`);
@@ -95,16 +168,37 @@ export function validateItems(items) {
       errors.push(`${at}: "github" is required when "openSource" is true`);
     }
   });
+  for (const entries of names.values()) {
+    const live = entries.filter((entry) => !GITHUB_REPO_PATTERN.test(entry.url));
+    for (const duplicate of live.slice(1)) {
+      errors.push(
+        `item #${duplicate.index}: name "${duplicate.name}" is already used by item #${live[0].index} ("${live[0].name}") for a different site`,
+      );
+    }
+  }
+  for (const [key, spellings] of stackSpellings) {
+    if (spellings.size > 1) {
+      const list = [...spellings].map(([spelling, index]) => `"${spelling}" (item #${index})`).join(", ");
+      errors.push(`stack spellings ${list} all mean "${key}"; use one spelling`);
+    }
+  }
   return errors;
 }
 
-/** Compare URLs ignoring www., a trailing slash, .git and fragments. */
+/**
+ * Compare URLs ignoring the protocol (http vs https), www., ports, index.html,
+ * a trailing slash, .git and fragments.
+ */
 export function normalizeUrl(url) {
   try {
     const parsed = new URL(url);
-    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
-    const path = parsed.pathname.replace(/\/+$/, "").replace(/\.git$/, "");
-    return `${parsed.protocol}//${host}${path}${parsed.search}`;
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "") + (parsed.port ? `:${parsed.port}` : "");
+    const path = parsed.pathname
+      .replace(/\/+$/, "")
+      .replace(/\/index\.html?$/i, "")
+      .replace(/\.git$/, "");
+    const protocol = parsed.protocol === "http:" ? "https:" : parsed.protocol;
+    return `${protocol}//${host}${path}${parsed.search}`;
   } catch {
     return String(url);
   }
