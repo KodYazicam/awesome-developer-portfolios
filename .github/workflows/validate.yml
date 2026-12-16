@@ -35,3 +35,5 @@ jobs:
         run: npm run validate
       - name: Fail if the generated table is stale
         run: npm run generate:check
+      - name: Fail if the data file is not formatted
+        run: npm run format:check
