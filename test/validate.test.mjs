@@ -117,9 +117,19 @@ test("markdownTables keeps escaped pipes inside a cell", () => {
   assert.deepEqual(tables[0].rows, [["[a](https://a.dev/)", "A\\|B"]]);
 });
 
+test("markdownTables ignores tables inside fenced code", () => {
+  assert.deepEqual(markdownTables("```\n| a | b |\n| --- | --- |\n```\n"), []);
+});
+
 test("plainCell keeps link labels and drops icons", () => {
   assert.equal(plainCell("[a.dev](https://a.dev/) 💎📝"), "a.dev");
+  assert.equal(plainCell("![screenshot](https://a.dev/x.png) a.dev"), "a.dev");
   assert.equal(plainCell("  Anthony   Fu  "), "Anthony Fu");
+});
+
+test("openSource must be a boolean and github must be a string", () => {
+  assert.match(validateItems([{ ...VALID, openSource: "yes" }]).join("\n"), /"openSource" must be true or false/);
+  assert.match(validateItems([{ ...VALID, github: 42 }]).join("\n"), /"github" must be a https:\/\/github\.com\/owner\/repo URL/);
 });
 
 test("compareRowDetails accepts a consistent row", () => {
@@ -142,6 +152,26 @@ test("compareRowDetails reports a mismatched GitHub link", () => {
   const readme = README.replace("https://github.com/ada/a", "https://github.com/ada/other");
   const errors = compareRowDetails([VALID], readme).join("\n");
   assert.match(errors, /README links https:\/\/github\.com\/ada\/other but data has github "https:\/\/github\.com\/ada\/a"/);
+});
+
+test("compareRowDetails reports a GitHub link missing from the data", () => {
+  const item = { ...VALID, github: undefined, openSource: false };
+  const errors = compareRowDetails([item], README).join("\n");
+  assert.match(errors, /README links https:\/\/github\.com\/ada\/a but data has no github/);
+});
+
+test("compareRowDetails checks a GitHub first column against data github", () => {
+  const readme = `| Portfolio | Developer |
+| --- | --- |
+| [repo](https://github.com/ada/a) | Ada |
+`;
+  const item = { url: "https://github.com/ada/a", name: "repo", developer: "Ada", github: "https://github.com/ada/b", openSource: true };
+  assert.match(compareRowDetails([item], readme).join("\n"), /first column links https:\/\/github\.com\/ada\/a but data has github "https:\/\/github\.com\/ada\/b"/);
+});
+
+test("validate reports a missing UNIQUE marker block", () => {
+  const errors = validate("# no block\n", YAML);
+  assert.match(errors.join("\n"), /must contain exactly one UNIQUE marker block \(found 0 start, 0 end\)/);
 });
 
 test("compareRowDetails ignores tables that are not Portfolio/Template tables", () => {
