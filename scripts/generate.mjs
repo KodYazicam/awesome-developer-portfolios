@@ -112,13 +112,24 @@ export function sortByName(items) {
   );
 }
 
+/** True when the entry URL points at a GitHub repository rather than a live site. */
+function isRepositoryUrl(url) {
+  return /^https:\/\/github\.com\/[^/]+\/[^/]+/i.test(String(url ?? ""));
+}
+
 export function buildTable(items) {
   const lines = [
     "| Site | Developer | Stack | Style | Open source |",
     "| --- | --- | --- | --- | :---: |",
   ];
+  const liveNames = new Set(
+    items.filter((item) => !isRepositoryUrl(item.url)).map((item) => String(item.name ?? "").trim().toLowerCase()),
+  );
   for (const item of items) {
-    const site = `[${escapeCell(item.name)}](${item.url})`;
+    const name = String(item.name ?? "");
+    // A live site and its repository would otherwise show the same label twice.
+    const label = isRepositoryUrl(item.url) && liveNames.has(name.trim().toLowerCase()) ? `${name} (source)` : name;
+    const site = `[${escapeCell(label)}](${item.url})`;
     const openSource = item.openSource && item.github ? `[🔓](${item.github})` : "❌";
     lines.push(
       `| ${site} | ${escapeCell(item.developer)} | ${escapeCell(item.stack)} | ${escapeCell(item.style)} | ${openSource} |`,
