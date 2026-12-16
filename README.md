@@ -132,7 +132,7 @@
 | Portfolio | Developer | Stack | Style | Open Source |
 |-----------|-----------|-------|-------|:-----------:|
 | [brittanychiang.com](https://brittanychiang.com/) 💎🔥 | Brittany Chiang | React, Gatsby | Minimal | [🔓](https://github.com/bchiang7/v4) |
-| [leerob.io](https://leerob.io/) 💎🔥 | Lee Robinson | Next.js | Minimal | [🔓](https://github.com/leerob/leerob.io) |
+| [leerob.com](https://leerob.com/) 💎🔥 | Lee Robinson | Next.js | Minimal | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [joshwcomeau.com](https://www.joshwcomeau.com/) 💎 | Josh W Comeau | Gatsby | Creative | ❌ |
 | [bruno-simon.com](https://bruno-simon.com/) 💎✨ | Bruno Simon | Three.js | 3D | ❌ |
 | [cassie.codes](https://www.cassie.codes/) 💎 | Cassie Evans | Svelte | Creative | ❌ |
@@ -183,16 +183,16 @@
 
 | Portfolio | Developer | Style | Features | Open Source |
 |-----------|-----------|-------|----------|:-----------:|
-| [leerob.io](https://leerob.io/) 💎🔥 | Lee Robinson | Minimal | Blog, Dashboard | [🔓](https://github.com/leerob/leerob.io) |
+| [leerob.com](https://leerob.com/) 💎🔥 | Lee Robinson | Minimal | Blog, Dashboard | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [maximeheckel.com](https://maximeheckel.com/) 💎 | Maxime Heckel | Interactive | 3D, Blog | [🔓](https://github.com/MaximeHeckel/blog.maximeheckel.com) |
 | [delba.dev](https://delba.dev/) 💎 | Delba de Oliveira | Creative | Animations | ❌ |
 | [samuelkraft.com](https://samuelkraft.com/) | Samuel Kraft | Minimal | Blog | [🔓](https://github.com/samuelkraft/samuelkraft-next) |
 | [jahir.dev](https://jahir.dev/) | Jahir Fiquitiva | Creative | Blog, Projects | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [theodorusclarence.com](https://theodorusclarence.com/) | Theodorus Clarence | Minimal | Blog, Library | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
 | [zenorocha.com](https://zenorocha.com/) | Zeno Rocha | Minimal | Blog | [🔓](https://github.com/zenorocha/zenorocha.com) |
-| [sznm.dev](https://sznm.dev/) | Agustinus Nathaniel | Minimal | Blog, Projects | [🔓](https://github.com/sozonome/sznm.dev) |
+| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Minimal | Blog, Projects | [🔓](https://github.com/agustinusnathaniel/agustinusnathaniel.com) |
 | [nikolovlazar.com](https://nikolovlazar.com/) | Lazar Nikolov | Creative | Blog | ❌ |
-| [honghong.me](https://honghong.me/) | Hong | Minimal | Blog | [🔓](https://github.com/tszhong0411/honghong.me) |
+| [nelsonlai.dev](https://nelsonlai.dev/) | Nelson Lai | Minimal | Blog | [🔓](https://github.com/nelsonlaidev/nelsonlai.dev) |
 | [anuragsinghbam.com](https://www.anuragsinghbam.com/) | Anurag Singh | Creative | Animations | [🔓](https://github.com/anuragsinghbam/portfolio) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Minimal | Blog | [🔓](https://github.com/AnishDe12020/portfolio) |
 | [felixvemmer.com](https://www.felixvemmer.com/) | Felix Vemmer | Minimal | Blog | ❌ |
@@ -223,11 +223,11 @@
 | Portfolio | Developer | Style | Features | Open Source |
 |-----------|-----------|-------|----------|:-----------:|
 | [cassie.codes](https://www.cassie.codes/) 💎 | Cassie Evans | Creative | Animations | ❌ |
-| [joyofcode.xyz](https://joyofcode.xyz/) | Matia | Minimal | Blog | [🔓](https://github.com/mattcroat/joy-of-code) |
+| [joyofcode.xyz](https://joyofcode.xyz/) | Matia | Minimal | Blog | [🔓](https://github.com/matiadev/joy-of-code) |
 | [geoffrich.net](https://geoffrich.net/) | Geoff Rich | Minimal | Blog | [🔓](https://github.com/geoffrich/geoffrich.net) |
 | [scottspence.com](https://scottspence.com/) | Scott Spence | Minimal | Blog | [🔓](https://github.com/spences10/scottspence.com) |
-| [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Creative | Blog | [🔓](https://github.com/matfantinel/matfantinel.github.io) |
-| [khromov.se](https://khromov.se/) | Stanislav Khromov | Minimal | Blog | ❌ |
+| [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Creative | Blog | [🔓](https://github.com/matfantinel/fantinel.dev) |
+| [stanislav.garden](https://stanislav.garden/) | Stanislav Khromov | Minimal | Blog | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -243,7 +243,7 @@
 | [paularmstrong.dev](https://paularmstrong.dev/) | Paul Armstrong | Minimal | Blog | [🔓](https://github.com/paularmstrong/paularmstrong.dev) |
 | [astro-paper.pages.dev](https://astro-paper.pages.dev/) | Sat Naing | Minimal | Template | [🔓](https://github.com/satnaing/astro-paper) |
 | [lexingtonthemes.com](https://lexingtonthemes.com/) | Michael Andreuzza | Creative | Templates | ❌ |
-| [miguelpiedrafita.com](https://miguelpiedrafita.com/) | Miguel Piedrafita | Minimal | Blog | ❌ |
+| [miguel.build](https://miguel.build/) | Miguel Piedrafita | Minimal | Blog | ❌ |
 | [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Minimal | Live demos | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
@@ -311,7 +311,7 @@
 
 | Portfolio | Developer | Stack | Open Source |
 |-----------|-----------|-------|:-----------:|
-| [leerob.io](https://leerob.io/) 💎 | Lee Robinson | Next.js | [🔓](https://github.com/leerob/leerob.io) |
+| [leerob.com](https://leerob.com/) 💎 | Lee Robinson | Next.js | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [paco.me](https://paco.me/) 💎 | Paco Coursey | Next.js | ❌ |
 | [rauno.me](https://rauno.me/) 💎 | Rauno Freiberg | Next.js | ❌ |
 | [manuelmoreale.com](https://manuelmoreale.com/) | Manuel Moreale | HTML | ❌ |
@@ -319,7 +319,7 @@
 | [ped.ro](https://ped.ro/) | Pedro Duarte | Next.js | ❌ |
 | [rsms.me](https://rsms.me/) | Rasmus Andersson | HTML | ❌ |
 | [evanyou.me](https://evanyou.me/) | Evan You | Vue | ❌ |
-| [andybell.co.uk](https://andy-bell.co.uk/) | Andy Bell | HTML | ❌ |
+| [bell.bz](https://bell.bz/) | Andy Bell | HTML | ❌ |
 | [trentwalton.com](https://trentwalton.com/) | Trent Walton | HTML | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
@@ -363,7 +363,7 @@
 | Portfolio | Developer | Stack | Open Source |
 |-----------|-----------|-------|:-----------:|
 | [brittanychiang.com](https://brittanychiang.com/) 💎 | Brittany Chiang | Gatsby | [🔓](https://github.com/bchiang7/v4) |
-| [leerob.io](https://leerob.io/) | Lee Robinson | Next.js | [🔓](https://github.com/leerob/leerob.io) |
+| [leerob.com](https://leerob.com/) | Lee Robinson | Next.js | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [maximeheckel.com](https://maximeheckel.com/) | Maxime Heckel | Next.js | [🔓](https://github.com/MaximeHeckel/blog.maximeheckel.com) |
 | [theodorusclarence.com](https://theodorusclarence.com/) | Theodorus Clarence | Next.js | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
 | [antfu.me](https://antfu.me/) | Anthony Fu | Vue | [🔓](https://github.com/antfu/antfu.me) |
@@ -383,7 +383,7 @@
 | [joshwcomeau.com](https://www.joshwcomeau.com/) 💎 | Josh W Comeau | Gatsby | ❌ |
 | [overreacted.io](https://overreacted.io/) | Dan Abramov | Gatsby | [🔓](https://github.com/gaearon/overreacted.io) |
 | [manuelmoreale.com](https://manuelmoreale.com/) | Manuel Moreale | HTML | ❌ |
-| [andy-bell.co.uk](https://andy-bell.co.uk/) | Andy Bell | HTML | ❌ |
+| [bell.bz](https://bell.bz/) | Andy Bell | HTML | ❌ |
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [wesbos.com](https://wesbos.com/) | Wes Bos | React | [🔓](https://github.com/wesbos/wesbos) |
 
@@ -436,7 +436,7 @@
 |-----------|-----------|-------|-----|:-----------:|
 | [overreacted.io](https://overreacted.io/) 💎 | Dan Abramov | Gatsby | MDX | [🔓](https://github.com/gaearon/overreacted.io) |
 | [joshwcomeau.com](https://www.joshwcomeau.com/) 💎 | Josh W Comeau | Gatsby | MDX | ❌ |
-| [leerob.io](https://leerob.io/) | Lee Robinson | Next.js | MDX | [🔓](https://github.com/leerob/leerob.io) |
+| [leerob.com](https://leerob.com/) | Lee Robinson | Next.js | MDX | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [kentcdodds.com](https://kentcdodds.com/) | Kent C. Dodds | Remix | MDX | [🔓](https://github.com/kentcdodds/kentcdodds.com) |
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | MD | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [wesbos.com](https://wesbos.com/) | Wes Bos | React | MD | [🔓](https://github.com/wesbos/wesbos) |
@@ -496,7 +496,7 @@
 | Portfolio | Developer | Stars | Stack | Link |
 |-----------|-----------|:-----:|-------|------|
 | [bchiang7/v4](https://github.com/bchiang7/v4) | Brittany Chiang | 7k+ | Gatsby | [Live](https://brittanychiang.com/) |
-| [leerob.io](https://github.com/leerob/leerob.io) | Lee Robinson | 6k+ | Next.js | [Live](https://leerob.io/) |
+| [next-mdx-blog](https://github.com/leerob/next-mdx-blog) | Lee Robinson | 6k+ | Next.js | [Live](https://leerob.com/) |
 | [overreacted.io](https://github.com/gaearon/overreacted.io) | Dan Abramov | 7k+ | Gatsby | [Live](https://overreacted.io/) |
 | [antfu.me](https://github.com/antfu/antfu.me) | Anthony Fu | 1k+ | Vue | [Live](https://antfu.me/) |
 | [satnaing.dev](https://github.com/satnaing/satnaing.dev) | Sat Naing | 500+ | Astro | [Live](https://satnaing.dev/) |
@@ -654,10 +654,10 @@ Same URL listed once. Categories above may repeat a site.
 | [98.js.org](https://98.js.org/) | 98.css | HTML |  | [🔓](https://github.com/jdan/98.css) |
 | [adityarao.dev](https://adityarao.dev/) | Aditya Rao | HTML, CSS, JavaScript | Minimal | ❌ |
 | [adriengervaix.com](https://adriengervaix.com/) | Adrien Gervaix | Three.js |  | ❌ |
+| [agustinusnathaniel.com](https://agustinusnathaniel.com/) | Agustinus Nathaniel | Next.js | Minimal | [🔓](https://github.com/agustinusnathaniel/agustinusnathaniel.com) |
 | [ahmadawais.com](https://ahmadawais.com/) | Ahmad Awais | Vue.js | Creative | ❌ |
 | [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/) | Ali Haider | Three.js |  | ❌ |
 | [alsiam.com](https://alsiam.com/) | Al Siam | Next.js |  | ❌ |
-| [andy-bell.co.uk](https://andy-bell.co.uk/) | Andy Bell | HTML |  | ❌ |
 | [angular.dev](https://angular.dev/) | Angular Team | Angular | Docs | [🔓](https://github.com/angular/angular) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Next.js | Minimal | [🔓](https://github.com/AnishDe12020/portfolio) |
 | [antfu.me](https://antfu.me/) | Anthony Fu | Vite, Vue.js | Minimal | [🔓](https://github.com/antfu/antfu.me) |
@@ -668,6 +668,7 @@ Same URL listed once. Categories above may repeat a site.
 | [astro.build](https://astro.build/) | Astro Team | Astro | Creative | [🔓](https://github.com/withastro/astro.build) |
 | [atinux.com](https://atinux.com/) | Sébastien Chopin | Nuxt.js | Minimal | ❌ |
 | [bchiang7/v4](https://github.com/bchiang7/v4) | Brittany Chiang | Gatsby |  | [🔓](https://github.com/bchiang7/v4) |
+| [bell.bz](https://bell.bz/) | Andy Bell | HTML |  | ❌ |
 | [bio.link](https://bio.link/) | Bio Link | Service |  | ❌ |
 | [braydoncoyer.dev](https://www.braydoncoyer.dev/) | Braydon Coyer | Next.js | Creative | [🔓](https://github.com/braydoncoyer/braydoncoyer.dev) |
 | [brittanychiang.com](https://brittanychiang.com/) | Brittany Chiang | React, Gatsby | Minimal | [🔓](https://github.com/bchiang7/v4) |
@@ -684,12 +685,11 @@ Same URL listed once. Categories above may repeat a site.
 | [elian.codes](https://www.elian.codes/) | Elian Van Cutsem | Astro | Minimal | [🔓](https://github.com/ElianCodes/ElianCodes-frontend) |
 | [evanyou.me](https://evanyou.me/) | Evan You | Vue |  | ❌ |
 | [falakgala.dev](https://falakgala.dev/) | Falak Gala | Next.js | Minimal | [🔓](https://github.com/FALAK097/personal-site) |
-| [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Svelte | Creative | [🔓](https://github.com/matfantinel/matfantinel.github.io) |
+| [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Svelte | Creative | [🔓](https://github.com/matfantinel/fantinel.dev) |
 | [felixvemmer.com](https://www.felixvemmer.com/) | Felix Vemmer | Next.js | Minimal | ❌ |
 | [florin-pop.com](https://www.florin-pop.com/) | Florin Pop | Gatsby | Creative | ❌ |
 | [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Astro | Minimal | ❌ |
 | [geoffrich.net](https://geoffrich.net/) | Geoff Rich | Svelte | Minimal | [🔓](https://github.com/geoffrich/geoffrich.net) |
-| [honghong.me](https://honghong.me/) | Hong | Next.js | Minimal | [🔓](https://github.com/tszhong0411/honghong.me) |
 | [ibaslogic.com](https://ibaslogic.com/) | Ibas Majid | Gatsby | Minimal | [🔓](https://github.com/Ibaslogic/Ibaslogic) |
 | [jahir.dev](https://github.com/jahirfiquitiva/jahir.dev) | Jahir Fiquitiva | Next.js |  | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [jahir.dev](https://jahir.dev/) | Jahir Fiquitiva | Next.js | Creative | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
@@ -697,14 +697,12 @@ Same URL listed once. Categories above may repeat a site.
 | [jason.energy](https://jason.energy/) | Jason Lengstorf | Gatsby | Creative | [🔓](https://github.com/jlengstorf/jason.energy) |
 | [jhey.dev](https://jhey.dev/) | Jhey Tompkins | Astro |  | ❌ |
 | [joshwcomeau.com](https://www.joshwcomeau.com/) | Josh W Comeau | Gatsby | Creative | ❌ |
-| [joyofcode.xyz](https://joyofcode.xyz/) | Matia | Svelte | Minimal | [🔓](https://github.com/mattcroat/joy-of-code) |
+| [joyofcode.xyz](https://joyofcode.xyz/) | Matia | Svelte | Minimal | [🔓](https://github.com/matiadev/joy-of-code) |
 | [justinformentin.com](https://justinformentin.com/) | Justin Formentin | Gatsby | Minimal | ❌ |
 | [jxnblk.com](https://jxnblk.com/) | Brent Jackson | React | Minimal | [🔓](https://github.com/jxnblk/blog) |
 | [kentcdodds.com](https://kentcdodds.com/) | Kent C. Dodds | React, Remix | Creative | [🔓](https://github.com/kentcdodds/kentcdodds.com) |
-| [khromov.se](https://khromov.se/) | Stanislav Khromov | Svelte | Minimal | ❌ |
 | [krutiepatel.com](https://krutiepatel.com/) | Krutie Patel | Vue.js, Nuxt.js | Minimal | ❌ |
-| [leerob.io](https://github.com/leerob/leerob.io) | Lee Robinson | Next.js |  | [🔓](https://github.com/leerob/leerob.io) |
-| [leerob.io](https://leerob.io/) | Lee Robinson | Next.js | Minimal | [🔓](https://github.com/leerob/leerob.io) |
+| [leerob.com](https://leerob.com/) | Lee Robinson | Next.js | Minimal | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [lexingtonthemes.com](https://lexingtonthemes.com/) | Michael Andreuzza | Astro | Creative | ❌ |
 | [linuxbeast.com](https://linuxbeast.com/) | Linux Beast | HTML, CSS, JavaScript | Terminal | ❌ |
 | [lovelyfriendly.com](https://lovelyfriendly.com/) | Oleg Vishnevsky | HTML, CSS, JavaScript, WebGL |  | [🔓](https://github.com/vishnevskyoleg/portfolio-site) |
@@ -713,8 +711,10 @@ Same URL listed once. Categories above may repeat a site.
 | [marinaaisa.com](https://marinaaisa.com/) | Marina Aisa | Vue.js, Nuxt.js | Creative | ❌ |
 | [maximeheckel.com](https://maximeheckel.com/) | Maxime Heckel | Next.js, R3F | Interactive | [🔓](https://github.com/MaximeHeckel/blog.maximeheckel.com) |
 | [melaniedaveid.com](https://www.melaniedaveid.com/) | Melanie David | HTML, CSS, JavaScript | Creative | ❌ |
-| [miguelpiedrafita.com](https://miguelpiedrafita.com/) | Miguel Piedrafita | Astro | Minimal | ❌ |
+| [miguel.build](https://miguel.build/) | Miguel Piedrafita | Astro | Minimal | ❌ |
 | [mxstbr.com](https://mxstbr.com/) | Max Stoiber | React | Minimal | [🔓](https://github.com/mxstbr/mxstbr.com) |
+| [nelsonlai.dev](https://nelsonlai.dev/) | Nelson Lai | Next.js | Minimal | [🔓](https://github.com/nelsonlaidev/nelsonlai.dev) |
+| [next-mdx-blog](https://github.com/leerob/next-mdx-blog) | Lee Robinson | Next.js |  | [🔓](https://github.com/leerob/next-mdx-blog) |
 | [nikolovlazar.com](https://nikolovlazar.com/) | Lazar Nikolov | Next.js | Creative | ❌ |
 | [olaolu.dev](https://olaolu.dev/) | Olaolu Olawuyi | HTML, CSS, JavaScript | Creative | [🔓](https://github.com/whizkydee/olaolu.dev) |
 | [onur.dev](https://onur.dev/) | Onur Şuyalçınkaya | Astro | Minimal | [🔓](https://github.com/suyalcinkaya/onur.dev) |
@@ -740,9 +740,9 @@ Same URL listed once. Categories above may repeat a site.
 | [simone.computer](https://simone.computer/) | Simone | HTML |  | ❌ |
 | [Simplefolio](https://github.com/cobiwave/simplefolio) | Jacobo Martinez | HTML |  | [🔓](https://github.com/cobiwave/simplefolio) |
 | [sj.land](https://sj.land/) | Steven Tey | Next.js | Minimal | ❌ |
+| [stanislav.garden](https://stanislav.garden/) | Stanislav Khromov | Svelte | Minimal | ❌ |
 | [Starter Templates](https://starter-templates.com/) | Starter Templates | Next.js |  | ❌ |
 | [sulayman-bowles.dev](https://sulayman-bowles.dev/) | Sulayman Bowles | React, TypeScript, Vite, Three.js |  | ❌ |
-| [sznm.dev](https://sznm.dev/) | Agustinus Nathaniel | Next.js | Minimal | [🔓](https://github.com/sozonome/sznm.dev) |
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | Minimal | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [term.ooo](https://term.ooo/) | Marc Bouchenoire | React |  | ❌ |
 | [Terminal Portfolio](https://github.com/satnaing/terminal-portfolio) | Sat Naing | React |  | [🔓](https://github.com/satnaing/terminal-portfolio) |
