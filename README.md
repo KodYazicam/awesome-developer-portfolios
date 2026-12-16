@@ -672,7 +672,7 @@ Same URL listed once. Categories above may repeat a site.
 | [angular.dev](https://angular.dev/) | Angular Team | Angular | Docs | [🔓](https://github.com/angular/angular) |
 | [anishde.dev](https://anishde.dev/) | Anish De | Next.js | Minimal | [🔓](https://github.com/AnishDe12020/portfolio) |
 | [antfu.me](https://antfu.me/) | Anthony Fu | Vite, Vue.js | Minimal | [🔓](https://github.com/antfu/antfu.me) |
-| [antfu.me](https://github.com/antfu/antfu.me) | Anthony Fu | Vue |  | [🔓](https://github.com/antfu/antfu.me) |
+| [antfu.me (source)](https://github.com/antfu/antfu.me) | Anthony Fu | Vue |  | [🔓](https://github.com/antfu/antfu.me) |
 | [anuragsinghbam.com](https://www.anuragsinghbam.com/) | Anurag Singh | Next.js | Creative | [🔓](https://github.com/anuragsinghbam/portfolio) |
 | [Astro Paper](https://github.com/satnaing/astro-paper) | Sat Naing | Astro |  | [🔓](https://github.com/satnaing/astro-paper) |
 | [astro-paper.pages.dev](https://astro-paper.pages.dev/) | Sat Naing | Astro | Minimal | [🔓](https://github.com/satnaing/astro-paper) |
@@ -702,7 +702,7 @@ Same URL listed once. Categories above may repeat a site.
 | [fullstack-freelancer.dev](https://fullstack-freelancer.dev/) | Nick Rue | Astro | Minimal | ❌ |
 | [geoffrich.net](https://geoffrich.net/) | Geoff Rich | Svelte | Minimal | [🔓](https://github.com/geoffrich/geoffrich.net) |
 | [ibaslogic.com](https://ibaslogic.com/) | Ibas Majid | Gatsby | Minimal | [🔓](https://github.com/Ibaslogic/Ibaslogic) |
-| [jahir.dev](https://github.com/jahirfiquitiva/jahir.dev) | Jahir Fiquitiva | Next.js |  | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
+| [jahir.dev (source)](https://github.com/jahirfiquitiva/jahir.dev) | Jahir Fiquitiva | Next.js |  | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [jahir.dev](https://jahir.dev/) | Jahir Fiquitiva | Next.js | Creative | [🔓](https://github.com/jahirfiquitiva/jahir.dev) |
 | [jaredpalmer.com](https://jaredpalmer.com/) | Jared Palmer | React | Minimal | ❌ |
 | [jason.energy](https://jason.energy/) | Jason Lengstorf | Gatsby | Creative | [🔓](https://github.com/jlengstorf/jason.energy) |
@@ -729,7 +729,7 @@ Same URL listed once. Categories above may repeat a site.
 | [nikolovlazar.com](https://nikolovlazar.com/) | Lazar Nikolov | Next.js | Creative | ❌ |
 | [olaolu.dev](https://olaolu.dev/) | Olaolu Olawuyi | HTML, CSS, JavaScript | Creative | [🔓](https://github.com/whizkydee/olaolu.dev) |
 | [onur.dev](https://onur.dev/) | Onur Şuyalçınkaya | Astro | Minimal | [🔓](https://github.com/suyalcinkaya/onur.dev) |
-| [overreacted.io](https://github.com/gaearon/overreacted.io) | Dan Abramov | Gatsby |  | [🔓](https://github.com/gaearon/overreacted.io) |
+| [overreacted.io (source)](https://github.com/gaearon/overreacted.io) | Dan Abramov | Gatsby |  | [🔓](https://github.com/gaearon/overreacted.io) |
 | [overreacted.io](https://overreacted.io/) | Dan Abramov | Gatsby | Minimal | [🔓](https://github.com/gaearon/overreacted.io) |
 | [paco.me](https://paco.me/) | Paco Coursey | Next.js | Minimal | ❌ |
 | [parish.cv](https://parish.cv/) | Parish Khan | React, TypeScript, Vite | Creative (VS Code-inspired) | ❌ |
@@ -745,7 +745,7 @@ Same URL listed once. Categories above may repeat a site.
 | [samuelkraft.com](https://samuelkraft.com/) | Samuel Kraft | Next.js | Minimal | [🔓](https://github.com/samuelkraft/samuelkraft-next) |
 | [sarah.dev](https://sarah.dev/) | Sarah Drasner | Vue.js | Creative | ❌ |
 | [sarahdayan.dev](https://www.sarahdayan.dev/) | Sarah Dayan | React | Minimal | ❌ |
-| [satnaing.dev](https://github.com/satnaing/satnaing.dev) | Sat Naing | Astro |  | [🔓](https://github.com/satnaing/satnaing.dev) |
+| [satnaing.dev (source)](https://github.com/satnaing/satnaing.dev) | Sat Naing | Astro |  | [🔓](https://github.com/satnaing/satnaing.dev) |
 | [satnaing.dev](https://satnaing.dev/) | Sat Naing | Astro |  | [🔓](https://github.com/satnaing/satnaing.dev) |
 | [scottspence.com](https://scottspence.com/) | Scott Spence | Svelte | Minimal | [🔓](https://github.com/spences10/scottspence.com) |
 | [simone.computer](https://simone.computer/) | Simone | HTML |  | ❌ |
@@ -757,10 +757,10 @@ Same URL listed once. Categories above may repeat a site.
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | Minimal | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [term.ooo](https://term.ooo/) | Marc Bouchenoire | React |  | ❌ |
 | [Terminal Portfolio](https://github.com/satnaing/terminal-portfolio) | Sat Naing | React |  | [🔓](https://github.com/satnaing/terminal-portfolio) |
-| [theodorusclarence.com](https://github.com/theodorusclarence/theodorusclarence.com) | Theodorus Clarence | Next.js |  | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
+| [theodorusclarence.com (source)](https://github.com/theodorusclarence/theodorusclarence.com) | Theodorus Clarence | Next.js |  | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
 | [theodorusclarence.com](https://theodorusclarence.com/) | Theodorus Clarence | Next.js | Minimal | [🔓](https://github.com/theodorusclarence/theodorusclarence.com) |
 | [trentwalton.com](https://trentwalton.com/) | Trent Walton | HTML |  | ❌ |
 | [wesbos.com](https://wesbos.com/) | Wes Bos | React | Creative | [🔓](https://github.com/wesbos/wesbos) |
-| [zenorocha.com](https://github.com/zenorocha/zenorocha.com) | Zeno Rocha | Next.js |  | [🔓](https://github.com/zenorocha/zenorocha.com) |
+| [zenorocha.com (source)](https://github.com/zenorocha/zenorocha.com) | Zeno Rocha | Next.js |  | [🔓](https://github.com/zenorocha/zenorocha.com) |
 | [zenorocha.com](https://zenorocha.com/) | Zeno Rocha | Next.js | Minimal | [🔓](https://github.com/zenorocha/zenorocha.com) |
 <!-- UNIQUE:END -->
