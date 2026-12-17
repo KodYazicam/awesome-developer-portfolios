@@ -10,7 +10,6 @@ export const LINK_FILES = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_
 
 const USER_AGENT = "awesome-developer-portfolios-link-check (+https://github.com/KodYazicam/awesome-developer-portfolios)";
 const URL_PATTERN = /https?:\/\/[^\s<>"'`\]]+/g;
-const HEAD_REJECTED = [403, 405, 501];
 const PERMANENT = [404, 410];
 
 function sleep(ms) {
@@ -114,8 +113,9 @@ async function request(url, method, { fetchImpl, timeoutMs }) {
 }
 
 /**
- * Check one URL. HEAD is tried first and GET when the server rejects HEAD;
- * transient failures (network errors, 429 and 5xx) are retried with backoff.
+ * Check one URL. HEAD is tried first as a cheap probe and GET after every
+ * failed HEAD, because servers mishandle HEAD in many ways; a 404/410 is only
+ * trusted once GET confirms it. Transient failures are retried with backoff.
  */
 export async function checkUrl(
   url,
@@ -131,15 +131,15 @@ export async function checkUrl(
         const status = response.status;
         if (isOk(status)) return { ...result, ok: true, status, error: undefined };
         result = { ...result, status, error: `HTTP ${status}` };
-        if (method === "HEAD" && HEAD_REJECTED.includes(status)) continue;
-        if (PERMANENT.includes(status)) return result;
-        break;
+        if (method === "GET" && PERMANENT.includes(status)) return result;
       } catch (error) {
         result = {
           ...result,
           status: null,
           error: error?.name === "TimeoutError" ? `timeout after ${timeoutMs}ms` : String(error?.message ?? error),
         };
+        // A network error is not method-specific: GET would just spend a
+        // second timeout. Let the retry loop decide what to do next.
         break;
       }
     }

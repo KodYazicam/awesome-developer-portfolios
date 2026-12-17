@@ -116,18 +116,36 @@ test("checkUrl falls back to GET when HEAD is rejected", async () => {
 
 test("checkUrl retries transient failures", async () => {
   let count = 0;
-  const fetchImpl = fakeFetch(() => response(count++ === 0 ? 500 : 200));
+  const fetchImpl = fakeFetch(() => response(count++ < 2 ? 500 : 200));
   const result = await checkUrl("https://a.dev/", { fetchImpl, retries: 2, retryWaitMs: 1 });
   assert.equal(result.ok, true);
   assert.equal(result.attempts, 2);
 });
 
-test("checkUrl does not retry a 404", async () => {
+test("checkUrl verifies a HEAD 404 with GET before giving up", async () => {
   const fetchImpl = fakeFetch(() => response(404));
   const result = await checkUrl("https://a.dev/", { fetchImpl, retryWaitMs: 0 });
   assert.equal(result.ok, false);
   assert.equal(result.status, 404);
-  assert.equal(fetchImpl.calls.length, 1);
+  assert.deepEqual(
+    fetchImpl.calls.map((call) => call.method),
+    ["HEAD", "GET"],
+  );
+  assert.equal(result.attempts, 1);
+});
+
+test("checkUrl falls back to GET when HEAD fails with another status", async () => {
+  const fetchImpl = fakeFetch((url, options) => response(options.method === "HEAD" ? 400 : 200));
+  const result = await checkUrl("https://a.dev/", { fetchImpl, retryWaitMs: 0 });
+  assert.equal(result.ok, true);
+  assert.equal(result.method, "GET");
+});
+
+test("checkUrl does not trust a HEAD 404", async () => {
+  const fetchImpl = fakeFetch((url, options) => response(options.method === "HEAD" ? 404 : 200));
+  const result = await checkUrl("https://a.dev/", { fetchImpl, retryWaitMs: 0 });
+  assert.equal(result.ok, true);
+  assert.equal(result.method, "GET");
 });
 
 test("checkUrl accepts 429 as a rate limit", async () => {
@@ -137,14 +155,17 @@ test("checkUrl accepts 429 as a rate limit", async () => {
 });
 
 test("checkUrl reports network and timeout errors", async () => {
+  const methods = [];
   const network = await checkUrl("https://a.dev/", {
-    fetchImpl: async () => {
+    fetchImpl: async (url, options) => {
+      methods.push(options.method);
       throw new Error("ENOTFOUND");
     },
     retryWaitMs: 0,
   });
   assert.equal(network.ok, false);
   assert.match(network.error, /ENOTFOUND/);
+  assert.deepEqual(methods, ["HEAD", "HEAD", "HEAD"]);
   const timeout = await checkUrl("https://a.dev/", {
     fetchImpl: async () => {
       throw Object.assign(new Error("aborted"), { name: "TimeoutError" });
@@ -191,13 +212,13 @@ test("runLinks reads the files, applies exclusions and reports", async () => {
   mkdirSync(join(fixture, "data"));
   writeFileSync(join(fixture, "data/portfolios.yml"), '- url: "https://b.dev/"\n  name: "b"\n  developer: "B"\n  openSource: false\n');
   const checked = [];
-  const fetchImpl = async (url) => {
-    checked.push(url);
+  const fetchImpl = async (url, options = {}) => {
+    checked.push(`${options.method} ${url}`);
     return response(url === "https://b.dev/" ? 404 : 200);
   };
   const result = await runLinks({ root: fixture, fetchImpl, retryWaitMs: 0 });
   assert.equal(result.ok, false);
-  assert.deepEqual(checked, ["https://a.dev/", "https://b.dev/"]);
+  assert.deepEqual(checked, ["HEAD https://a.dev/", "HEAD https://b.dev/", "GET https://b.dev/"]);
   assert.match(result.message, /checked 2 link\(s\): 1 ok, 1 failed/);
   assert.match(result.message, /https:\/\/b\.dev\/ \(HTTP 404\)/);
 
