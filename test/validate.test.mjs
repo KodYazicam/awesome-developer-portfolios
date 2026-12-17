@@ -327,6 +327,8 @@ test("plainCell unescapes Markdown escapes without losing escaped markers", () =
   assert.equal(plainCell("A \\| B"), "A | B");
   assert.equal(plainCell("C \\\\ D"), "C \\ D");
   assert.equal(plainCell("*bold* and \\*literal\\*"), "bold and *literal*");
+  assert.equal(plainCell("C:\\\\*"), "C:\\");
+  assert.equal(plainCell("\\[x\\](y)"), "[x](y)");
 });
 
 test("compareRowDetails matches an escaped pipe in a README cell", () => {

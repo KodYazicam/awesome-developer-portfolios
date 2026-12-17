@@ -594,16 +594,22 @@ export function repeatedTableUrls(readme) {
 
 /**
  * Turn a table cell into plain text: links keep their label, icons are
- * dropped, and Markdown escapes (\|, \\, \*, ...) are undone. Escaped markers
- * are kept when formatting is stripped, so \*literal\* survives as *literal*.
+ * dropped, and Markdown escapes (\|, \\, \*, ...) are undone. Escapes are
+ * protected before formatting is stripped, so \*literal\* survives as
+ * *literal* and an escaped backslash does not shield the marker after it.
  */
 export function plainCell(value) {
-  return String(value ?? "")
+  const escaped = [];
+  const text = String(value ?? "").replace(/\\([\\`*_{}[\]()#+\-.!|~<>])/g, (_, character) => {
+    escaped.push(character);
+    return `\uE000${escaped.length - 1}\uE001`;
+  });
+  return text
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/(?<!\\)[*_`~]/g, "")
-    .replace(/\\([\\`*_{}[\]()#+\-.!|~<>])/g, "$1")
+    .replace(/[*_`~]/g, "")
     .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, " ")
+    .replace(/\uE000(\d+)\uE001/g, (_, index) => escaped[Number(index)])
     .replace(/\s+/g, " ")
     .trim();
 }
