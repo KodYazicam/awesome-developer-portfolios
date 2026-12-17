@@ -163,7 +163,7 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `stack` | ❌ | Technologies, comma separated; use one spelling per technology |
 | `style` | ❌ | One of `3D`, `Bento`, `Creative`, `Dark`, `Docs`, `Interactive`, `Light`, `Minimal`, `Retro`, `Terminal` |
 | `features` | ❌ | Notable features |
-| `stars` | ❌ | Star label such as `1k+` or `800+` |
+| `stars` | ❌ | Star label such as `1k+` or `800+`; requires `github` |
 | `price` | ❌ | `Free` or `From $49` |
 | `github` | ❌ | Public repository; required when `openSource` is `true` |
 | `openSource` | ✅ | `true` only when a public repository is linked |

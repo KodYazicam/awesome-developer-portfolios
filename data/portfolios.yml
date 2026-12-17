@@ -1,13 +1,14 @@
 # Developer portfolios index for the README "Unique sites" table.
 # Schema (scripts/validate.mjs enforces it):
 #   url        required  unique http(s) URL of the site or repository
+#                        (a GitHub repository URL implies openSource)
 #   name       required  display name
 #   developer  required  person or team behind it
 #   stack      optional  comma separated; one spelling per technology (Vue.js)
 #   style      optional  one of: 3D, Bento, Creative, Dark, Docs, Interactive,
 #                        Light, Minimal, Retro, Terminal
 #   features   optional  notable features carried over from the README tables
-#   stars      optional  GitHub star label: "1k+", "800+"
+#   stars      optional  GitHub star label: "1k+", "800+" (requires github)
 #   price      optional  "Free" or "From $49"
 #   github     optional  public source repository (implies openSource)
 #   openSource required  true only when a public repository is linked

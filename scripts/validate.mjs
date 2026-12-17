@@ -92,6 +92,7 @@ export function validateItems(items) {
   const seenNormalized = new Map();
   const names = new Map();
   const stackSpellings = new Map();
+  const githubDevelopers = new Map();
   items.forEach((item, index) => {
     const at = `item #${index + 1}${item.name ? ` (${item.name})` : ""}`;
     for (const key of Object.keys(item)) {
@@ -166,6 +167,12 @@ export function validateItems(items) {
     if (typeof item.stars === "string" && !STARS_PATTERN.test(item.stars)) {
       errors.push(`${at}: "stars" must look like "1k+" or "800+"`);
     }
+    if (item.stars !== undefined && item.github === undefined) {
+      errors.push(`${at}: "stars" requires a "github" repository`);
+    }
+    if (typeof item.url === "string" && /^https:\/\/github\.com\//i.test(item.url) && item.openSource !== true) {
+      errors.push(`${at}: "openSource" must be true when "url" is a GitHub repository`);
+    }
     if (typeof item.price === "string" && !PRICE_PATTERN.test(item.price)) {
       errors.push(`${at}: "price" must be "Free" or "From $49"`);
     }
@@ -178,6 +185,10 @@ export function validateItems(items) {
       } else {
         const parsed = new URL(item.github);
         if (parsed.search || parsed.hash) errors.push(`${at}: "github" must not have a query or fragment`);
+        const key = normalizeUrl(item.github).toLowerCase();
+        const entries = githubDevelopers.get(key) ?? [];
+        entries.push({ index: index + 1, developer: String(item.developer ?? "").trim(), github: item.github });
+        githubDevelopers.set(key, entries);
       }
       if (item.openSource !== true) {
         errors.push(`${at}: "openSource" must be true when "github" is set`);
@@ -199,6 +210,16 @@ export function validateItems(items) {
     if (spellings.size > 1) {
       const list = [...spellings].map(([spelling, index]) => `"${spelling}" (item #${index})`).join(", ");
       errors.push(`stack spellings ${list} all mean "${key}"; use one spelling`);
+    }
+  }
+  for (const entries of githubDevelopers.values()) {
+    const [first] = entries;
+    for (const entry of entries.slice(1)) {
+      if (entry.developer.toLowerCase() !== first.developer.toLowerCase()) {
+        errors.push(
+          `item #${entry.index}: github "${entry.github}" is shared with item #${first.index} but the developer differs ("${first.developer}" vs "${entry.developer}")`,
+        );
+      }
     }
   }
   return errors;
