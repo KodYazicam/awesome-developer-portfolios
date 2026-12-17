@@ -1,6 +1,9 @@
 # Configuration for the Link check workflow (.github/workflows/links.yml).
 # Run locally with:
 #   lychee --config lychee.toml README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md data/portfolios.yml
+# or, without lychee installed:
+#   npm run links
+# (scripts/links.mjs reads this file's exclusions and checks the same files).
 
 # Retry transient failures and slow hosts instead of failing the weekly run.
 max_retries = 2

@@ -644,6 +644,8 @@ We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for 
 6. Run `npm run check`
 7. Submit a Pull Request
 
+`npm run links` is an optional extra: it checks every URL over the network, with the same exclusions as the weekly link workflow.
+
 ### What We Accept
 
 - ✅ Developer portfolios with good design
