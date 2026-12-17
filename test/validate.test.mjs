@@ -188,6 +188,11 @@ test("markdownTables does not mistake a setext heading for a table", () => {
   assert.deepEqual(markdownTables("Title\n===\n"), []);
 });
 
+test("markdownTables does not read a line with an inline-code pipe above a rule as a header", () => {
+  assert.deepEqual(markdownTables("Run `npm test | tee log`\n---\n"), []);
+  assert.deepEqual(markdownTables("| a |\n---\n"), []);
+});
+
 test("markdownTables stops a table at the first line without a pipe", () => {
   const table = "a | b\n--- | ---\n1 | 2\nplain text\n3 | 4\n";
   assert.deepEqual(markdownTables(table)[0].rows, [["1", "2"]]);

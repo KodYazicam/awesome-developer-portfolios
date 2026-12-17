@@ -378,10 +378,12 @@ const SEPARATOR_CELL = /^:?-+:?$/;
  * Rows are split on unescaped pipes so escaped cells stay intact.
  *
  * GFM makes the outer pipes optional, so a header with no leading pipe is a
- * table too. At least one pipe must appear, which keeps a setext heading
- * ("Title" over "---") from being read as a one-column table. A delimiter row
- * whose cell count differs from the header is still returned so that
- * tableProblems can report it instead of the table silently disappearing.
+ * table too. The delimiter row must contain a pipe: that keeps a setext
+ * heading ("Title" over "---") from being read as a one-column table, and a
+ * pipe inside inline code on the line above a horizontal rule from being read
+ * as a header. A delimiter row whose cell count differs from the header is
+ * still returned so that tableProblems can report it instead of the table
+ * silently disappearing.
  */
 export function markdownTables(markdown) {
   const lines = String(markdown).split(/\r?\n/);
@@ -394,7 +396,7 @@ export function markdownTables(markdown) {
     const header = splitRow(headerLine);
     const separator = splitRow(separatorLine);
     if (!separator.every((cell) => SEPARATOR_CELL.test(cell))) continue;
-    if (!headerLine.includes("|") && !separatorLine.includes("|")) continue;
+    if (!separatorLine.includes("|")) continue;
     const rows = [];
     let row = index + 2;
     for (; row < lines.length && prose.has(row + 1) && lines[row].includes("|"); row += 1) {
