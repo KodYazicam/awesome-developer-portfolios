@@ -134,6 +134,29 @@ test("github must be a repository URL", () => {
   assert.match(errors.join("\n"), /"github" must be a https:\/\/github\.com\/owner\/repo URL/);
 });
 
+test("validateItems requires a github repository for stars", () => {
+  const errors = validateItems([{ ...VALID, github: undefined, openSource: false, stars: "1k+" }]);
+  assert.match(errors.join("\n"), /"stars" requires a "github" repository/);
+});
+
+test("validateItems requires openSource when the URL is a GitHub repository", () => {
+  const item = { url: "https://github.com/ada/a", name: "repo", developer: "Ada", openSource: false };
+  assert.match(validateItems([item]).join("\n"), /"openSource" must be true when "url" is a GitHub repository/);
+  assert.deepEqual(validateItems([{ ...item, github: "https://github.com/ada/a", openSource: true }]), []);
+});
+
+test("validateItems reports one github repository attributed to two developers", () => {
+  const errors = validateItems([VALID, { ...VALID, url: "https://b.dev/", name: "b.dev", developer: "Bob" }]);
+  assert.match(
+    errors.join("\n"),
+    /item #2: github "https:\/\/github\.com\/ada\/a" is shared with item #1 but the developer differs \("Ada" vs "Bob"\)/,
+  );
+});
+
+test("validateItems allows a live site and its repository to share a github and developer", () => {
+  assert.deepEqual(validateItems([VALID, { ...VALID, url: "https://github.com/ada/a", name: "repo" }]), []);
+});
+
 test("markdownTables keeps escaped pipes inside a cell", () => {
   const table = "| Portfolio | Developer |\n| --- | --- |\n| [a](https://a.dev/) | A\\|B |\n";
   const tables = markdownTables(table);
