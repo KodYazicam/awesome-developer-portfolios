@@ -592,22 +592,31 @@ export function repeatedTableUrls(readme) {
   return errors;
 }
 
-/** Turn a table cell into plain text: links keep their label, icons are dropped. */
+/**
+ * Turn a table cell into plain text: links keep their label, icons are
+ * dropped, and Markdown escapes (\|, \\, \*, ...) are undone. Escaped markers
+ * are kept when formatting is stripped, so \*literal\* survives as *literal*.
+ */
 export function plainCell(value) {
   return String(value ?? "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[*_`~]/g, "")
+    .replace(/(?<!\\)[*_`~]/g, "")
+    .replace(/\\([\\`*_{}[\]()#+\-.!|~<>])/g, "$1")
     .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-/** Lowercase a label and drop the ".js" suffix so "Vue" matches "Vue.js". */
+/**
+ * Lowercase a label, drop the ".js" suffix so "Vue" matches "Vue.js", and
+ * ignore spaces around separators so "A | B" matches "A|B".
+ */
 function normalizeLabel(value) {
   return plainCell(value)
     .toLowerCase()
     .replace(/\.js\b/g, "")
+    .replace(/\s*([,&/|])\s*/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 }

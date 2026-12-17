@@ -323,6 +323,21 @@ test("plainCell keeps link labels and drops icons", () => {
   assert.equal(plainCell("  Anthony   Fu  "), "Anthony Fu");
 });
 
+test("plainCell unescapes Markdown escapes without losing escaped markers", () => {
+  assert.equal(plainCell("A \\| B"), "A | B");
+  assert.equal(plainCell("C \\\\ D"), "C \\ D");
+  assert.equal(plainCell("*bold* and \\*literal\\*"), "bold and *literal*");
+});
+
+test("compareRowDetails matches an escaped pipe in a README cell", () => {
+  const readme =
+    "| Portfolio | Developer | Stack | Features | Open Source |\n| --- | --- | --- | --- | :---: |\n| [a.dev](https://a.dev/) | Ada | React | A \\| B | ❌ |\n";
+  const items = [
+    { url: "https://a.dev/", name: "a.dev", developer: "Ada", stack: "React", features: "A|B", openSource: false },
+  ];
+  assert.deepEqual(compareRowDetails(items, readme), []);
+});
+
 test("openSource must be a boolean and github must be a string", () => {
   assert.match(validateItems([{ ...VALID, openSource: "yes" }]).join("\n"), /"openSource" must be true or false/);
   assert.match(validateItems([{ ...VALID, github: 42 }]).join("\n"), /"github" must be a https:\/\/github\.com\/owner\/repo URL/);
