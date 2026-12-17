@@ -55,6 +55,12 @@ export function serializeItems(items) {
 /** Sort the entries and normalize quoting while keeping the header comment. */
 export function formatYaml(text) {
   const { header, body } = splitHeader(text);
+  const comment = body.split(/\r?\n/).find((line) => line.trimStart().startsWith("#"));
+  if (comment !== undefined) {
+    throw new Error(
+      `comments between entries are not kept (found "${comment.trim()}"); move it to the top of the file`,
+    );
+  }
   const formatted = serializeItems(sortByName(parseYamlList(body)));
   if (!header) return formatted;
   return formatted ? `${header}\n${formatted}` : `${header}\n`;
