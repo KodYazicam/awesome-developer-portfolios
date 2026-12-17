@@ -237,11 +237,18 @@ function decodeAnchor(anchor) {
   }
 }
 
-/** In-page links (#anchor) outside fenced code, with their 1-based line. */
+/**
+ * In-page links (#anchor) outside fenced code and inline code, with their
+ * 1-based line. Both Markdown links and HTML href attributes are read.
+ */
 function anchorLinks(markdown) {
   const links = [];
   for (const { line, text } of proseLines(markdown)) {
-    for (const match of text.matchAll(/\]\(#([^)]+)\)/g)) {
+    const source = text.replace(/`[^`]*`/g, "");
+    for (const match of source.matchAll(/\]\(#([^)]+)\)/g)) {
+      links.push({ target: decodeAnchor(match[1]), line });
+    }
+    for (const match of source.matchAll(/\bhref\s*=\s*["']#([^"']+)["']/gi)) {
       links.push({ target: decodeAnchor(match[1]), line });
     }
   }
@@ -430,8 +437,8 @@ export function relativeLinks(markdown) {
     for (const match of text.matchAll(/(?<!\\)!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
       links.push({ target: match[1].replace(/^<(.*)>$/, "$1"), line });
     }
-    for (const match of text.matchAll(/\b(?:href|src)\s*=\s*"([^"]+)"/g)) {
-      links.push({ target: match[1], line });
+    for (const match of text.matchAll(/\b(?:href|src)\s*=\s*(?:"([^"]+)"|'([^']+)')/g)) {
+      links.push({ target: match[1] ?? match[2], line });
     }
   }
   return links.filter((link) => {
@@ -441,18 +448,35 @@ export function relativeLinks(markdown) {
 }
 
 /**
- * Relative links that do not resolve to a path under `root`. Anchors and
- * queries are dropped before the check; `exists` is injectable for the tests.
+ * Relative links that do not resolve to a path under `root`, plus anchors that
+ * do not match a heading in the linked Markdown file. Anchors and queries are
+ * dropped before the file check; `exists` and `readFile` are injectable for
+ * the tests.
  */
-export function missingRelativeLinks(markdown, { root = ".", exists = existsSync } = {}) {
+export function missingRelativeLinks(
+  markdown,
+  { root = ".", exists = existsSync, readFile = (path) => readFileSync(path, "utf8") } = {},
+) {
   const errors = [];
-  const seen = new Set();
+  const resolved = new Map();
+  const seenAnchors = new Set();
   for (const link of relativeLinks(markdown)) {
-    const target = decodeAnchor(link.target).split("#")[0].split("?")[0];
-    if (!target || seen.has(target)) continue;
-    seen.add(target);
-    if (!exists(join(root, target))) {
-      errors.push(`line ${link.line}: relative link "${link.target}" does not resolve to a file`);
+    const [path, ...rest] = decodeAnchor(link.target).split("#");
+    const fragment = rest.join("#");
+    const target = path.split("?")[0];
+    if (!target) continue;
+    if (!resolved.has(target)) {
+      const present = exists(join(root, target));
+      resolved.set(target, present);
+      if (!present) errors.push(`line ${link.line}: relative link "${link.target}" does not resolve to a file`);
+    }
+    if (!resolved.get(target) || !fragment || !/\.md$/i.test(target)) continue;
+    const key = `${target}#${fragment}`;
+    if (seenAnchors.has(key)) continue;
+    seenAnchors.add(key);
+    const slugs = new Set(headings(readFile(join(root, target))).map((heading) => heading.slug));
+    if (!slugs.has(fragment)) {
+      errors.push(`line ${link.line}: anchor "#${fragment}" does not match any heading in ${target}`);
     }
   }
   return errors;
