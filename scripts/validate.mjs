@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -420,10 +420,97 @@ export function markdownTables(markdown) {
     for (; row < lines.length && lines[row].trim().startsWith("|"); row += 1) {
       rows.push(splitRow(lines[row]));
     }
-    tables.push({ line: index + 1, header: splitRow(line), rows });
+    tables.push({ line: index + 1, header: splitRow(line), separator: splitRow(separator), rows });
     index = row - 1;
   }
   return tables;
+}
+
+/**
+ * Structural problems in every Markdown table: a separator or row whose cell
+ * count differs from the header, an empty or repeated header cell, and a
+ * repeated first cell. Rows are split on unescaped pipes, so an escaped "|"
+ * inside a cell is not counted as a separator.
+ */
+export function tableProblems(markdown) {
+  const errors = [];
+  for (const table of markdownTables(markdown)) {
+    const at = `line ${table.line}: table`;
+    const columns = new Map();
+    table.header.forEach((cell, index) => {
+      if (!cell) {
+        errors.push(`${at} has an empty header cell in column ${index + 1}`);
+        return;
+      }
+      const key = cell.toLowerCase();
+      if (columns.has(key)) {
+        errors.push(`${at} repeats the column "${cell}" (columns ${columns.get(key) + 1} and ${index + 1})`);
+      } else {
+        columns.set(key, index);
+      }
+    });
+    if (table.separator.length !== table.header.length) {
+      errors.push(
+        `line ${table.line + 1}: table separator has ${table.separator.length} cells but the header has ${table.header.length}`,
+      );
+    }
+    const firsts = new Map();
+    table.rows.forEach((row, index) => {
+      const line = table.line + 2 + index;
+      if (row.length !== table.header.length) {
+        errors.push(`line ${line}: table row has ${row.length} cells but the header has ${table.header.length}`);
+      }
+      if (!row[0]) {
+        errors.push(`line ${line}: table row has an empty first cell`);
+      } else if (firsts.has(row[0])) {
+        errors.push(`line ${line}: table repeats the first cell "${plainCell(row[0])}" (first at line ${firsts.get(row[0])})`);
+      } else {
+        firsts.set(row[0], line);
+      }
+    });
+  }
+  return errors;
+}
+
+/**
+ * Link destinations in a document that point inside the repository: Markdown
+ * links and images plus HTML href/src attributes, minus absolute URLs,
+ * protocol-relative URLs, anchors and non-file schemes such as mailto:.
+ */
+export function relativeLinks(markdown) {
+  const links = [];
+  proseLines(markdown).forEach((line, index) => {
+    // Inline code holds examples, not links; a backslash escapes the bracket.
+    const text = line.replace(/`[^`]*`/g, "");
+    for (const match of text.matchAll(/(?<!\\)!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      links.push({ target: match[1].replace(/^<(.*)>$/, "$1"), line: index + 1 });
+    }
+    for (const match of text.matchAll(/\b(?:href|src)\s*=\s*"([^"]+)"/g)) {
+      links.push({ target: match[1], line: index + 1 });
+    }
+  });
+  return links.filter((link) => {
+    const target = link.target.trim();
+    return target && !/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target);
+  });
+}
+
+/**
+ * Relative links that do not resolve to a path under `root`. Anchors and
+ * queries are dropped before the check; `exists` is injectable for the tests.
+ */
+export function missingRelativeLinks(markdown, { root = ".", exists = existsSync } = {}) {
+  const errors = [];
+  const seen = new Set();
+  for (const link of relativeLinks(markdown)) {
+    const target = decodeAnchor(link.target).split("#")[0].split("?")[0];
+    if (!target || seen.has(target)) continue;
+    seen.add(target);
+    if (!exists(join(root, target))) {
+      errors.push(`line ${link.line}: relative link "${link.target}" does not resolve to a file`);
+    }
+  }
+  return errors;
 }
 
 /** Section headings (h2/h3) in effect on each line, ignoring fenced code. */
@@ -671,6 +758,7 @@ export function validate(readme, yamlText) {
     ...compareWithReadme(items, text),
     ...compareRowDetails(items, text),
     ...compareTechSections(items, text),
+    ...tableProblems(text),
     ...tocProblems(text, { requireToc: true }),
   ];
   const starts = text.split(START_MARKER).length - 1;
@@ -705,12 +793,14 @@ const DOCS = ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"];
  */
 export function runValidate({ root = DEFAULT_ROOT } = {}) {
   try {
-    const errors = validate(
-      readFileSync(join(root, "README.md"), "utf8"),
-      readFileSync(join(root, "data/portfolios.yml"), "utf8"),
-    );
+    const readme = readFileSync(join(root, "README.md"), "utf8");
+    const errors = validate(readme, readFileSync(join(root, "data/portfolios.yml"), "utf8"));
+    errors.push(...missingRelativeLinks(readme, { root }).map((error) => `README.md: ${error}`));
     for (const doc of DOCS) {
-      errors.push(...tocProblems(readFileSync(join(root, doc), "utf8")).map((error) => `${doc}: ${error}`));
+      const text = readFileSync(join(root, doc), "utf8");
+      errors.push(...tocProblems(text).map((error) => `${doc}: ${error}`));
+      errors.push(...tableProblems(text).map((error) => `${doc}: ${error}`));
+      errors.push(...missingRelativeLinks(text, { root }).map((error) => `${doc}: ${error}`));
     }
     if (errors.length) {
       return {

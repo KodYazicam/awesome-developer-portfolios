@@ -8,10 +8,13 @@ import {
   compareTechSections,
   compareWithReadme,
   markdownTables,
+  missingRelativeLinks,
   normalizeUrl,
   plainCell,
   readmeSiteUrls,
+  relativeLinks,
   runValidate,
+  tableProblems,
   tocProblems,
   validate,
   validateItems,
@@ -130,6 +133,64 @@ test("markdownTables keeps escaped pipes inside a cell", () => {
 test("markdownTables ignores tables inside fenced code", () => {
   assert.deepEqual(markdownTables("```\n| a | b |\n| --- | --- |\n```\n"), []);
 });
+
+const TABLE_DOC = `| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+`;
+
+test("tableProblems accepts a well-formed table", () => {
+  assert.deepEqual(tableProblems(TABLE_DOC), []);
+});
+
+test("tableProblems reports a row with the wrong number of cells", () => {
+  const text = TABLE_DOC.replace("| [a.dev](https://a.dev/) | Ada |", "| [a.dev](https://a.dev/) | Ada | extra |");
+  assert.match(tableProblems(text).join("\n"), /line 3: table row has 3 cells but the header has 2/);
+});
+
+test("tableProblems counts escaped pipes as part of a cell", () => {
+  assert.deepEqual(tableProblems("| Portfolio | Developer |\n| --- | --- |\n| [a](https://a.dev/) | A\\|B |\n"), []);
+});
+
+test("tableProblems reports empty and repeated header cells", () => {
+  const errors = tableProblems("| Portfolio | Portfolio |  |\n| --- | --- | --- |\n").join("\n");
+  assert.match(errors, /repeats the column "Portfolio" \(columns 1 and 2\)/);
+  assert.match(errors, /empty header cell in column 3/);
+});
+
+test("tableProblems reports a mismatched separator and a repeated first cell", () => {
+  const text = "| Site | Developer |\n| --- |\n| [a](https://a.dev/) | Ada |\n| [a](https://a.dev/) | Ada |\n";
+  const errors = tableProblems(text).join("\n");
+  assert.match(errors, /table separator has 1 cells but the header has 2/);
+  assert.match(errors, /repeats the first cell "a"/);
+});
+
+test("relativeLinks collects Markdown and HTML targets and skips external ones", () => {
+  const doc = [
+    "[a](./SECURITY.md) and ![img](assets/x.png)",
+    '<a href="CONTRIBUTING.md#top">b</a> <img src="https://x.dev/y.png">',
+    "[c](https://example.com/) [d](#anchor) [e](mailto:a@b.dev) [f](//x.dev/y)",
+  ].join("\n");
+  assert.deepEqual(relativeLinks(doc), [
+    { target: "./SECURITY.md", line: 1 },
+    { target: "assets/x.png", line: 1 },
+    { target: "CONTRIBUTING.md#top", line: 2 },
+  ]);
+});
+
+test("relativeLinks ignores inline code and escaped brackets", () => {
+  const doc = "[a](real.md) `[b](fake.md)` \\[c](fake.md)\n";
+  assert.deepEqual(relativeLinks(doc), [{ target: "real.md", line: 1 }]);
+});
+
+test("missingRelativeLinks reports targets that do not exist", () => {
+  const doc = "[a](./SECURITY.md) [b](missing.md) [c](missing.md#section) [d](https://x.dev/)\n";
+  const exists = (path) => path.endsWith("SECURITY.md");
+  const errors = missingRelativeLinks(doc, { root: "/repo", exists });
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /line 1: relative link "missing\.md" does not resolve to a file/);
+});
+
 
 test("plainCell keeps link labels and drops icons", () => {
   assert.equal(plainCell("[a.dev](https://a.dev/) 💎📝"), "a.dev");
@@ -491,6 +552,25 @@ test("runValidate passes on the real repository", () => {
     ok: true,
     message: "data/portfolios.yml and README.md are valid and in sync",
   });
+});
+
+test("runValidate reports doc, table and relative-link errors with their file", () => {
+  const root = mkdtempSync(join(tmpdir(), "adp-validate-"));
+  mkdirSync(join(root, "data"));
+  writeFileSync(join(root, "README.md"), `${README}\n[broken](./missing.md)\n`);
+  writeFileSync(join(root, "data/portfolios.yml"), YAML);
+  writeFileSync(
+    join(root, "CONTRIBUTING.md"),
+    "# Doc\n\n## Table of Contents\n\n- [Missing](#missing)\n\n## Alpha\n\n| a | b |\n| --- | --- |\n| 1 |\n",
+  );
+  writeFileSync(join(root, "SECURITY.md"), "[x](./nope.md)\n");
+  writeFileSync(join(root, "CODE_OF_CONDUCT.md"), "");
+  const result = runValidate({ root });
+  assert.equal(result.ok, false);
+  assert.match(result.message, /README\.md: line \d+: relative link "\.\/missing\.md" does not resolve to a file/);
+  assert.match(result.message, /CONTRIBUTING\.md: line \d+: link #missing does not match any heading/);
+  assert.match(result.message, /CONTRIBUTING\.md: line \d+: table row has 1 cells but the header has 2/);
+  assert.match(result.message, /SECURITY\.md: line 1: relative link "\.\/nope\.md" does not resolve to a file/);
 });
 
 test("runValidate reports data errors and missing files", () => {
