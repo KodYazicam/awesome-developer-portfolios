@@ -155,14 +155,17 @@ test("checkUrl accepts 429 as a rate limit", async () => {
 });
 
 test("checkUrl reports network and timeout errors", async () => {
+  const methods = [];
   const network = await checkUrl("https://a.dev/", {
-    fetchImpl: async () => {
+    fetchImpl: async (url, options) => {
+      methods.push(options.method);
       throw new Error("ENOTFOUND");
     },
     retryWaitMs: 0,
   });
   assert.equal(network.ok, false);
   assert.match(network.error, /ENOTFOUND/);
+  assert.deepEqual(methods, ["HEAD", "HEAD", "HEAD"]);
   const timeout = await checkUrl("https://a.dev/", {
     fetchImpl: async () => {
       throw Object.assign(new Error("aborted"), { name: "TimeoutError" });

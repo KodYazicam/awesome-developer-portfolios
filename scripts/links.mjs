@@ -138,6 +138,9 @@ export async function checkUrl(
           status: null,
           error: error?.name === "TimeoutError" ? `timeout after ${timeoutMs}ms` : String(error?.message ?? error),
         };
+        // A network error is not method-specific: GET would just spend a
+        // second timeout. Let the retry loop decide what to do next.
+        break;
       }
     }
   }
