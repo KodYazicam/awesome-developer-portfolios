@@ -436,6 +436,14 @@
   features: "Particle portrait"
   github: "https://github.com/vishnevskyoleg/portfolio-site"
   openSource: true
+- url: "https://lynnandtonic.com/"
+  name: "lynnandtonic.com"
+  developer: "Lynn Fisher"
+  stack: "HTML, CSS, JavaScript"
+  style: "Creative"
+  features: "Illustrations, Blog"
+  github: "https://github.com/lynnandtonic/lynnandtonic.com"
+  openSource: true
 - url: "https://www.magicpattern.design/tools"
   name: "magicpattern.design"
   developer: "Jim Raptis"
@@ -712,12 +720,26 @@
   style: "Minimal"
   price: "From $29"
   openSource: false
+- url: "https://www.stefanjudis.com/"
+  name: "stefanjudis.com"
+  developer: "Stefan Judis"
+  stack: "Eleventy"
+  style: "Minimal"
+  features: "Blog"
+  openSource: false
 - url: "https://sulayman-bowles.dev/"
   name: "sulayman-bowles.dev"
   developer: "Sulayman Bowles"
   stack: "React, TypeScript, Vite, Three.js"
   style: "Interactive"
   features: "Interactive helmet, essays"
+  openSource: false
+- url: "https://swyx.io/"
+  name: "swyx.io"
+  developer: "Shawn Wang"
+  stack: "SvelteKit"
+  style: "Minimal"
+  features: "Blog"
   openSource: false
 - url: "https://www.taniarascia.com/"
   name: "taniarascia.com"
