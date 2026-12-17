@@ -178,6 +178,11 @@ test("relativeLinks collects Markdown and HTML targets and skips external ones",
   ]);
 });
 
+test("relativeLinks ignores inline code and escaped brackets", () => {
+  const doc = "[a](real.md) `[b](fake.md)` \\[c](fake.md)\n";
+  assert.deepEqual(relativeLinks(doc), [{ target: "real.md", line: 1 }]);
+});
+
 test("missingRelativeLinks reports targets that do not exist", () => {
   const doc = "[a](./SECURITY.md) [b](missing.md) [c](missing.md#section) [d](https://x.dev/)\n";
   const exists = (path) => path.endsWith("SECURITY.md");

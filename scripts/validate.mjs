@@ -480,10 +480,12 @@ export function tableProblems(markdown) {
 export function relativeLinks(markdown) {
   const links = [];
   proseLines(markdown).forEach((line, index) => {
-    for (const match of line.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+    // Inline code holds examples, not links; a backslash escapes the bracket.
+    const text = line.replace(/`[^`]*`/g, "");
+    for (const match of text.matchAll(/(?<!\\)!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
       links.push({ target: match[1].replace(/^<(.*)>$/, "$1"), line: index + 1 });
     }
-    for (const match of line.matchAll(/\b(?:href|src)\s*=\s*"([^"]+)"/g)) {
+    for (const match of text.matchAll(/\b(?:href|src)\s*=\s*"([^"]+)"/g)) {
       links.push({ target: match[1], line: index + 1 });
     }
   });
