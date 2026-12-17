@@ -341,6 +341,16 @@ test("compareRowDetails checks CMS, animation library and language columns again
   assert.match(errors, /languages "EN, ES" missing from data features "Blog"/);
 });
 
+test("compareRowDetails reports a README style or stack the data does not have", () => {
+  const readme = `| Portfolio | Developer | Stack | Style |
+| --- | --- | --- | --- |
+| [a.dev](https://a.dev/) | Ada | React | Minimal |
+`;
+  const errors = compareRowDetails([{ ...VALID, stack: undefined, style: undefined }], readme).join("\n");
+  assert.match(errors, /README shows stack "React" but data has no stack/);
+  assert.match(errors, /README shows style "Minimal" but data has no style/);
+});
+
 test("compareRowDetails checks a template Author column against data developer", () => {
   const readme = `| Template | Stack | Author |
 | --- | --- | --- |
