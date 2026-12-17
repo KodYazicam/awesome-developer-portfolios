@@ -4,17 +4,23 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  END_MARKER,
   JSON_PATH,
+  START_MARKER,
   STATS_END_MARKER,
   STATS_START_MARKER,
+  TOC_END_MARKER,
+  TOC_START_MARKER,
   buildTable,
   coerceValue,
   escapeCell,
   generate,
+  markerRanges,
   parseYamlList,
   renderBlock,
   renderJson,
   renderStats,
+  renderToc,
   runGenerate,
   sortByName,
   uniqueByUrl,
@@ -28,6 +34,9 @@ const WITH_MARKERS = `intro
 
 <!-- STATS:START -->
 <!-- STATS:END -->
+
+<!-- TOC:START -->
+<!-- TOC:END -->
 `;
 
 const SAMPLE = `# comment
@@ -207,6 +216,64 @@ test("generate requires the STATS marker block", () => {
   assert.throws(() => generate("intro\n", SAMPLE), /README.md is missing the STATS marker block/);
 });
 
+test("generate requires the TOC marker block", () => {
+  const readme = `${STATS_START_MARKER}\n${STATS_END_MARKER}\n\n${START_MARKER}\n${END_MARKER}\n`;
+  assert.throws(() => generate(readme, SAMPLE), /README.md is missing the TOC marker block/);
+});
+
+test("markerRanges finds every marker pair with 1-based inclusive lines", () => {
+  const text = "a\n<!-- X -->\nb\n<!-- Y -->\nc\n<!-- X -->\nd\n<!-- Y -->\n";
+  assert.deepEqual(markerRanges(text, [["<!-- X -->", "<!-- Y -->"]]), [
+    [2, 4],
+    [6, 8],
+  ]);
+});
+
+test("renderToc nests h2 and h3 headings with their GitHub anchors", () => {
+  const toc = renderToc(`# Title
+
+## 🛠️ By Tech Stack
+
+### ⚛️ React
+
+## Legend
+`);
+  assert.equal(
+    toc,
+    [
+      TOC_START_MARKER,
+      "- [🛠️ By Tech Stack](#️-by-tech-stack)",
+      "  - [⚛️ React](#️-react)",
+      "- [Legend](#legend)",
+      TOC_END_MARKER,
+    ].join("\n"),
+  );
+});
+
+test("renderToc skips the ToC heading, fenced code and generated blocks", () => {
+  const readme = `## Table of Contents
+
+<!-- TOC:START -->
+- [old](#old)
+<!-- TOC:END -->
+
+<!-- UNIQUE:START -->
+## Unique sites (1)
+<!-- UNIQUE:END -->
+
+\`\`\`
+## Not a heading
+\`\`\`
+
+## Real
+`;
+  assert.equal(renderToc(readme), `${TOC_START_MARKER}\n- [Real](#real)\n${TOC_END_MARKER}`);
+});
+
+test("renderToc escapes brackets in a heading", () => {
+  assert.match(renderToc("## Portfolios [2026]\n"), /\[Portfolios \\\[2026\\\]\]/);
+});
+
 test("runGenerate writes the README and --check reports staleness", () => {
   const root = mkdtempSync(join(tmpdir(), "adp-generate-"));
   mkdirSync(join(root, "data"));
@@ -223,6 +290,15 @@ test("runGenerate writes the README and --check reports staleness", () => {
   const stale = runGenerate({ root, check: true });
   assert.equal(stale.ok, false);
   assert.match(stale.message, /data\/portfolios\.json is out of date/);
+  runGenerate({ root });
+  const readmePath = join(root, "README.md");
+  writeFileSync(
+    readmePath,
+    readFileSync(readmePath, "utf8").replace(TOC_START_MARKER, `${TOC_START_MARKER}\n- [stale](#stale)`),
+  );
+  const staleToc = runGenerate({ root, check: true });
+  assert.equal(staleToc.ok, false);
+  assert.match(staleToc.message, /README\.md is out of date/);
 });
 
 test("runGenerate reports an unreadable JSON export instead of ignoring it", () => {

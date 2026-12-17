@@ -2,14 +2,19 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { headings, isTocHeading, proseLines } from "./markdown.mjs";
 import {
   END_MARKER,
   START_MARKER,
   STATS_END_MARKER,
   STATS_START_MARKER,
+  TOC_END_MARKER,
+  TOC_START_MARKER,
+  markerRanges,
   parseYamlList,
   renderBlock,
   renderStats,
+  renderToc,
   sortByName,
   uniqueByUrl,
 } from "./generate.mjs";
@@ -216,57 +221,6 @@ export function normalizeUrl(url) {
   }
 }
 
-/**
- * GitHub heading slug: lowercase, punctuation and symbols dropped, spaces
- * replaced with hyphens. Combining marks are kept, which is why an emoji with
- * a variation selector (for example "⚛️") leaves one behind.
- */
-export function githubSlug(text) {
-  return String(text)
-    .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\p{M}\p{Pc}\- ]/gu, "")
-    .replace(/ /g, "-");
-}
-
-/** Lines of a Markdown document that are not inside a fenced code block. */
-function proseLines(markdown) {
-  const lines = [];
-  let inFence = false;
-  for (const line of String(markdown).split(/\r?\n/)) {
-    if (line.trimStart().startsWith("```")) {
-      inFence = !inFence;
-      continue;
-    }
-    if (!inFence) lines.push(line);
-  }
-  return lines;
-}
-
-/** Heading text with links, inline code, HTML and a closing # sequence removed. */
-function headingText(raw) {
-  return String(raw)
-    .replace(/<[^>]+>/g, "")
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/`([^`]*)`/g, "$1")
-    .replace(/\s+#+\s*$/, "")
-    .trim();
-}
-
-/** Headings outside fenced code, with their 1-based line, level, text and slug. */
-function headings(markdown) {
-  const result = [];
-  proseLines(markdown).forEach((line, index) => {
-    const match = line.match(/^(#{1,6})\s+(.*)$/);
-    if (match) {
-      const text = headingText(match[2]);
-      result.push({ line: index + 1, level: match[1].length, text, slug: githubSlug(text) });
-    }
-  });
-  return result;
-}
-
 /** Anchors of all headings in document order. */
 export function headingSlugs(markdown) {
   return headings(markdown).map((heading) => heading.slug);
@@ -297,20 +251,9 @@ export function anchorTargets(markdown) {
   return anchorLinks(markdown).map((link) => link.target);
 }
 
-/** Line ranges (1-based, inclusive) of the generated marker blocks. */
+/** Line ranges (1-based, inclusive) of the generated unique-sites block. */
 function generatedRanges(markdown) {
-  const ranges = [];
-  let start = null;
-  String(markdown)
-    .split(/\r?\n/)
-    .forEach((line, index) => {
-      if (line.includes(START_MARKER)) start = index + 1;
-      else if (line.includes(END_MARKER) && start !== null) {
-        ranges.push([start, index + 1]);
-        start = null;
-      }
-    });
-  return ranges;
+  return markerRanges(markdown, [[START_MARKER, END_MARKER]]);
 }
 
 /**
@@ -338,7 +281,7 @@ export function tocProblems(markdown, { requireToc = false } = {}) {
       errors.push(`line ${link.line}: link #${link.target} does not match any heading`);
     }
   }
-  const toc = all.find((heading) => heading.slug.replace(/^-+/, "") === "table-of-contents");
+  const toc = all.find(isTocHeading);
   if (!toc) {
     if (requireToc) errors.push('missing a "Table of Contents" heading');
     return errors;
@@ -811,6 +754,14 @@ export function validate(readme, yamlText) {
   }
   if (!text.includes(renderStats(items))) {
     errors.push('README.md stats block is stale; run "npm run generate"');
+  }
+  const tocStarts = text.split(TOC_START_MARKER).length - 1;
+  const tocEnds = text.split(TOC_END_MARKER).length - 1;
+  if (tocStarts !== 1 || tocEnds !== 1) {
+    errors.push(`README.md must contain exactly one TOC marker block (found ${tocStarts} start, ${tocEnds} end)`);
+  }
+  if (!text.includes(renderToc(text))) {
+    errors.push('README.md table of contents is stale; run "npm run generate"');
   }
   return errors;
 }

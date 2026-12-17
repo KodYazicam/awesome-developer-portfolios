@@ -2,11 +2,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { headings, isTocHeading } from "./markdown.mjs";
 
 export const START_MARKER = "<!-- UNIQUE:START -->";
 export const END_MARKER = "<!-- UNIQUE:END -->";
 export const STATS_START_MARKER = "<!-- STATS:START -->";
 export const STATS_END_MARKER = "<!-- STATS:END -->";
+export const TOC_START_MARKER = "<!-- TOC:START -->";
+export const TOC_END_MARKER = "<!-- TOC:END -->";
 
 /** Machine-readable export of the index, written next to the YAML source. */
 export const JSON_PATH = "data/portfolios.json";
@@ -183,6 +186,48 @@ export function updateReadme(readme, block) {
   return updateBlock(readme, START_MARKER, END_MARKER, block, { label: "UNIQUE" });
 }
 
+const TOC_LEVELS = new Set([2, 3]);
+
+/** Line ranges (1-based, inclusive) covered by each start/end marker pair. */
+export function markerRanges(markdown, pairs) {
+  const ranges = [];
+  for (const [startMarker, endMarker] of pairs) {
+    let start = null;
+    String(markdown)
+      .split(/\r?\n/)
+      .forEach((line, index) => {
+        if (line.includes(startMarker)) start = index + 1;
+        else if (line.includes(endMarker) && start !== null) {
+          ranges.push([start, index + 1]);
+          start = null;
+        }
+      });
+  }
+  return ranges;
+}
+
+/**
+ * The table of contents, generated from the h2/h3 headings: one nested list
+ * entry per heading with its GitHub anchor. The ToC itself and the generated
+ * marker blocks are skipped, and Markdown brackets in a heading are escaped.
+ */
+export function renderToc(markdown) {
+  const ranges = markerRanges(markdown, [
+    [TOC_START_MARKER, TOC_END_MARKER],
+    [START_MARKER, END_MARKER],
+    [STATS_START_MARKER, STATS_END_MARKER],
+  ]);
+  const lines = [TOC_START_MARKER];
+  for (const heading of headings(markdown)) {
+    if (!TOC_LEVELS.has(heading.level) || isTocHeading(heading)) continue;
+    if (ranges.some(([start, end]) => heading.line >= start && heading.line <= end)) continue;
+    const label = heading.text.replace(/([\[\]])/g, "\\$1");
+    lines.push(`${heading.level === 3 ? "  " : ""}- [${label}](#${heading.slug})`);
+  }
+  lines.push(TOC_END_MARKER);
+  return lines.join("\n");
+}
+
 /** Count technologies, splitting combined values and folding "Vue.js" into "vue". */
 export function distinctStacks(items) {
   const stacks = new Set();
@@ -263,11 +308,15 @@ export function renderStats(items) {
 export function generate(readme, yamlText) {
   const items = sortByName(uniqueByUrl(parseYamlList(yamlText)));
   const withUnique = updateReadme(readme, renderBlock(items));
+  const withStats = updateBlock(withUnique, STATS_START_MARKER, STATS_END_MARKER, renderStats(items), {
+    append: false,
+    label: "STATS",
+  });
   return {
     items,
-    readme: updateBlock(withUnique, STATS_START_MARKER, STATS_END_MARKER, renderStats(items), {
+    readme: updateBlock(withStats, TOC_START_MARKER, TOC_END_MARKER, renderToc(withStats), {
       append: false,
-      label: "STATS",
+      label: "TOC",
     }),
     json: renderJson(items),
   };
