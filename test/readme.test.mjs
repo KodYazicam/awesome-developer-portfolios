@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { anchorTargets, githubSlug, headingSlugs, tableProblems, tocProblems } from "../scripts/validate.mjs";
+import { headings, githubSlug, isTocHeading } from "../scripts/markdown.mjs";
+import { anchorTargets, headingSlugs, tableProblems, tocProblems } from "../scripts/validate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const README = readFileSync(join(root, "README.md"), "utf8");

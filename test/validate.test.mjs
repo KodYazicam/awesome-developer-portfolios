@@ -47,6 +47,11 @@ const README = `# List
 | --- | --- | --- |
 | Vercel | Hosting | [Visit](https://vercel.com/) |
 
+## Table of Contents
+
+<!-- TOC:START -->
+<!-- TOC:END -->
+
 <!-- UNIQUE:START -->
 old
 <!-- UNIQUE:END -->
@@ -443,6 +448,16 @@ test("validate reports a missing STATS marker block", () => {
 test("validate reports a stale stats block", () => {
   const errors = validate(README, YAML);
   assert.match(errors.join("\n"), /README\.md stats block is stale; run "npm run generate"/);
+});
+
+test("validate reports a stale table of contents", () => {
+  const errors = validate(README, YAML);
+  assert.match(errors.join("\n"), /README\.md table of contents is stale; run "npm run generate"/);
+});
+
+test("validate reports a missing TOC marker block", () => {
+  const errors = validate("# no block\n", YAML);
+  assert.match(errors.join("\n"), /must contain exactly one TOC marker block \(found 0 start, 0 end\)/);
 });
 
 test("compareRowDetails ignores tables that are not Portfolio/Template tables", () => {
