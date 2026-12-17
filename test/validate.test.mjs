@@ -113,9 +113,12 @@ test("bad URLs are rejected", () => {
   }
 });
 
-test("multi-line and Markdown values are rejected", () => {
+test("multi-line and bracketed values are rejected", () => {
   assert.match(validateItems([{ ...VALID, style: "a\nb" }]).join("\n"), /must be a single line/);
-  assert.match(validateItems([{ ...VALID, style: "[x](https://x.dev/)" }]).join("\n"), /must not contain a Markdown link/);
+  for (const style of ["[x](https://x.dev/)", "a]b", "a[b"]) {
+    assert.match(validateItems([{ ...VALID, style }]).join("\n"), /"style" must not contain "\[" or "\]"/);
+  }
+  assert.deepEqual(validateItems([{ ...VALID, features: "Blog & RSS" }]), []);
 });
 
 test("github implies openSource and openSource implies github", () => {

@@ -137,8 +137,10 @@ export function validateItems(items) {
         errors.push(`${at}: "${key}" must be a non-empty string`);
       } else if (/[\r\n]/.test(item[key])) {
         errors.push(`${at}: "${key}" must be a single line`);
-      } else if (item[key].includes("](")) {
-        errors.push(`${at}: "${key}" must not contain a Markdown link`);
+      } else if (/[[\]]/.test(item[key])) {
+        // A lone bracket also breaks the [label](url) cell: "]" closes it and
+        // "[" opens a second one, so rejecting only the exact "](" sequence is not enough.
+        errors.push(`${at}: "${key}" must not contain "[" or "]" - it breaks the generated Markdown link`);
       } else if (item[key] !== item[key].trim()) {
         errors.push(`${at}: "${key}" must not have leading or trailing whitespace`);
       }
