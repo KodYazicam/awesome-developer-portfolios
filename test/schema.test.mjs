@@ -73,6 +73,17 @@ test("validateInstance reports missing required properties and unknown keys", ()
   ]);
 });
 
+test("validateInstance enforces an additionalProperties schema on extra properties", () => {
+  const schema = {
+    type: "object",
+    properties: { known: { type: "string" } },
+    additionalProperties: { type: "string", minLength: 1 },
+  };
+  assert.deepEqual(validateInstance({ known: "a", extra: "ok" }, schema), []);
+  assert.deepEqual(validateInstance({ known: "a", extra: 1 }, schema), ["$.extra: expected string, got integer"]);
+  assert.deepEqual(validateInstance({ extra: "" }, schema), ['$.extra: "" is shorter than 1 character(s)']);
+});
+
 test("validateInstance reports enum, pattern, minLength and minimum violations", () => {
   const errors = validateInstance(
     { count: -1, portfolios: [{ url: "ftp://a.dev/", name: "", style: "Bento", openSource: true }] },
@@ -132,6 +143,11 @@ test("unsupportedKeywords finds keywords the validator does not implement", () =
   ]);
 });
 
+test("unsupportedKeywords reports tuple-form items", () => {
+  assert.deepEqual(unsupportedKeywords({ type: "array", items: [{ type: "string" }] }), ["$.items (tuple form)"]);
+  assert.deepEqual(unsupportedKeywords({ type: "array", items: { type: "string" } }), []);
+});
+
 test("runSchema refuses a schema keyword it would silently ignore", () => {
   const schema = {
     ...SCHEMA,
@@ -142,6 +158,19 @@ test("runSchema refuses a schema keyword it would silently ignore", () => {
   assert.match(
     result.message,
     /uses keyword\(s\) the validator does not enforce: \$\.properties\.count\.exclusiveMinimum/,
+  );
+});
+
+test("runSchema refuses tuple-form items", () => {
+  const schema = {
+    type: "object",
+    properties: { portfolios: { type: "array", items: [{ type: "object" }] } },
+  };
+  const result = runSchema({ root: fixture({ count: 0, portfolios: [] }, schema) });
+  assert.equal(result.ok, false);
+  assert.match(
+    result.message,
+    /uses keyword\(s\) the validator does not enforce: \$\.properties\.portfolios\.items \(tuple form\)/,
   );
 });
 
