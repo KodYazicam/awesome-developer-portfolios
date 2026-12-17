@@ -174,7 +174,7 @@ Run `npm run format` after editing to keep entries sorted and quoted consistentl
 
 `data/portfolios.json` has the shape `{ "count": N, "portfolios": [...] }` and `data/portfolios.schema.json` is its JSON Schema contract, for tools that consume the list without parsing the YAML subset. `npm run schema` checks the export against that contract (including `count` matching the array length) and is part of `npm run check`.
 
-`npm run validate` also checks the hand-written tables of contents: every in-page anchor must resolve, entries must be unique and in document order, and every main section must be listed. Add a section to the table of contents when you add a heading. It also rejects malformed Markdown tables (a row with a different number of cells than the header, an empty or repeated header cell, or a repeated first cell) and relative links that no longer resolve to a file in the repository.
+`npm run validate` also checks the hand-written tables of contents: every in-page anchor must resolve, entries must be unique and in document order, and every main section must be listed. Add a section to the table of contents when you add a heading. It also rejects malformed Markdown tables (a row with a different number of cells than the header, an empty or repeated header cell, or a repeated first cell) and relative links that no longer resolve to a file in the repository. A style used in `data/portfolios.yml` must have a matching section under "By Design Style" in README.md, and every such section must name one of the canonical styles above.
 
 ### 🎯 Quality Standards
 
