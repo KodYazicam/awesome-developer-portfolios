@@ -5,11 +5,12 @@
 
 <!-- MAIN BADGES -->
 <p>
-  <a href="https://github.com/KodYazicam/awesome-developer-portfolios/stargazers"><img src="https://img.shields.io/github/stars/KodYazicam/awesome-developer-portfolios?style=flat-square&logo=github&color=yellow" alt="Stars"/></a>
+  <a href="https://github.com/KodYazicam/awesome-developer-portfolios"><img src="https://img.shields.io/github/stars/KodYazicam/awesome-developer-portfolios?style=flat-square&logo=github&color=yellow" alt="Stars"/></a>
   <a href="https://github.com/KodYazicam/awesome-developer-portfolios/network/members"><img src="https://img.shields.io/github/forks/KodYazicam/awesome-developer-portfolios?style=flat-square&logo=github&color=blue" alt="Forks"/></a>
   <a href="https://github.com/KodYazicam/awesome-developer-portfolios/issues"><img src="https://img.shields.io/github/issues/KodYazicam/awesome-developer-portfolios?style=flat-square&logo=github&color=red" alt="Issues"/></a>
   <a href="https://github.com/KodYazicam/awesome-developer-portfolios/pulls"><img src="https://img.shields.io/github/issues-pr/KodYazicam/awesome-developer-portfolios?style=flat-square&logo=github&color=green" alt="Pull Requests"/></a>
   <a href="https://github.com/KodYazicam/awesome-developer-portfolios/blob/main/LICENSE"><img src="https://img.shields.io/github/license/KodYazicam/awesome-developer-portfolios?style=flat-square&color=orange" alt="License"/></a>
+  <a href="https://github.com/KodYazicam/awesome-developer-portfolios/actions/workflows/validate.yml"><img src="https://github.com/KodYazicam/awesome-developer-portfolios/actions/workflows/validate.yml/badge.svg" alt="Validate list"/></a>
 </p>
 
 <p>
@@ -89,6 +90,7 @@
   - [Three.js / WebGL](#-threejs--webgl)
   - [Angular](#-angular)
   - [Nuxt.js](#-nuxtjs)
+  - [Vite](#-vite)
 - [🎨 By Design Style](#-by-design-style)
   - [Minimal & Clean](#-minimal--clean)
   - [Creative & Artistic](#-creative--artistic)
@@ -98,6 +100,8 @@
   - [Terminal Style](#-terminal-style)
   - [Bento Grid](#-bento-grid)
   - [Retro & Vintage](#️-retro--vintage)
+  - [Interactive](#-interactive)
+  - [Docs](#-docs)
 - [✨ By Features](#-by-features)
   - [With Blog](#-with-blog)
   - [With Animations](#-with-animations)
@@ -336,6 +340,18 @@
 
 ---
 
+### ⚡ Vite
+
+| Portfolio | Developer | Style | Open Source |
+|-----------|-----------|-------|:-----------:|
+| [antfu.me](https://antfu.me/) 💎 | Anthony Fu | Minimal | [🔓](https://github.com/antfu/antfu.me) |
+| [parish.cv](https://parish.cv/) ✨ | Parish Khan | Creative | ❌ |
+| [sulayman-bowles.dev](https://sulayman-bowles.dev/) | Sulayman Bowles | Interactive | ❌ |
+
+**[⬆ Back to Top](#-table-of-contents)**
+
+---
+
 ## 🎨 By Design Style
 
 ---
@@ -456,6 +472,28 @@
 | [simone.computer](https://simone.computer/) | Simone | HTML | Windows 98 | ❌ |
 | [98.js.org](https://98.js.org/) | 98.css | HTML | Windows 98 | [🔓](https://github.com/jdan/98.css) |
 | [dustinbrett.com](https://dustinbrett.com/) | Dustin Brett | React | Desktop OS | [🔓](https://github.com/DustinBrett/daedalOS) |
+
+**[⬆ Back to Top](#-table-of-contents)**
+
+---
+
+### 🖱 Interactive
+
+| Portfolio | Developer | Stack | Features | Open Source |
+|-----------|-----------|-------|----------|:-----------:|
+| [maximeheckel.com](https://maximeheckel.com/) | Maxime Heckel | Next.js, R3F | 3D Elements | [🔓](https://github.com/MaximeHeckel/blog.maximeheckel.com) |
+| [satnaing.dev](https://satnaing.dev/) | Sat Naing | Astro | Easter Eggs | [🔓](https://github.com/satnaing/satnaing.dev) |
+| [sulayman-bowles.dev](https://sulayman-bowles.dev/) | Sulayman Bowles | React, TypeScript, Vite, Three.js | Interactive helmet, essays | ❌ |
+
+**[⬆ Back to Top](#-table-of-contents)**
+
+---
+
+### 📖 Docs
+
+| Portfolio | Developer | Stack | Open Source |
+|-----------|-----------|-------|:-----------:|
+| [angular.dev](https://angular.dev/) | Angular Team | Angular | [🔓](https://github.com/angular/angular) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 

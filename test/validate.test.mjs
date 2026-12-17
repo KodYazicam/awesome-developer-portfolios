@@ -4,7 +4,9 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  anchorTargets,
   compareRowDetails,
+  compareStyleSections,
   compareTechSections,
   compareWithReadme,
   markdownTables,
@@ -14,6 +16,7 @@ import {
   readmeSiteUrls,
   relativeLinks,
   runValidate,
+  sectionHeadings,
   tableProblems,
   tocProblems,
   validate,
@@ -163,6 +166,18 @@ test("tableProblems reports a mismatched separator and a repeated first cell", (
   const errors = tableProblems(text).join("\n");
   assert.match(errors, /table separator has 1 cells but the header has 2/);
   assert.match(errors, /repeats the first cell "a"/);
+});
+
+test("tableProblems reports a row with an empty first cell", () => {
+  assert.match(tableProblems("| Site | Developer |\n| --- | --- |\n|  | Ada |\n").join("\n"), /table row has an empty first cell/);
+});
+
+test("sectionHeadings ignores headings inside fenced code", () => {
+  const doc = "```\n## Not a heading\n```\n## Real";
+  assert.deepEqual(
+    sectionHeadings(doc).map((section) => section.h2),
+    ["", "", "", "Real"],
+  );
 });
 
 test("relativeLinks collects Markdown and HTML targets and skips external ones", () => {
@@ -380,6 +395,41 @@ test("compareTechSections matches slash-separated sections and skips unknown row
   assert.deepEqual(compareTechSections([{ ...VALID, stack: "Svelte" }], readme), []);
 });
 
+const STYLE_README = `## 🎨 By Design Style
+
+### 🧘 Minimal & Clean
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+
+### 📟 Terminal Style
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+`;
+
+test("compareStyleSections accepts a section for every style the data uses", () => {
+  assert.deepEqual(compareStyleSections([VALID, { ...VALID, style: "Terminal" }], STYLE_README), []);
+});
+
+test("compareStyleSections reports a style without a design-style section", () => {
+  const errors = compareStyleSections([{ ...VALID, style: "Docs" }], STYLE_README).join("\n");
+  assert.match(errors, /README has no design-style section for "Docs", which the data uses/);
+});
+
+test("compareStyleSections ignores sections outside the design-style heading", () => {
+  const readme = STYLE_README.replace("## 🎨 By Design Style", "## ✨ By Features");
+  const errors = compareStyleSections([VALID], readme).join("\n");
+  assert.match(errors, /no design-style section for "Minimal"/);
+});
+
+test("compareStyleSections reports a section that names no canonical style", () => {
+  const errors = compareStyleSections([VALID], `${STYLE_README}\n### Cyberpunk\n`).join("\n");
+  assert.match(errors, /"Cyberpunk" does not match a canonical style/);
+});
+
 test("validate reports a missing UNIQUE marker block", () => {
   const errors = validate("# no block\n", YAML);
   assert.match(errors.join("\n"), /must contain exactly one UNIQUE marker block \(found 0 start, 0 end\)/);
@@ -466,6 +516,12 @@ test("validateItems rejects untrimmed text values", () => {
   assert.match(validateItems([{ ...VALID, developer: " Ada " }]).join("\n"), /"developer" must not have leading or trailing whitespace/);
 });
 
+test("validateItems rejects non-string and blank text values", () => {
+  const errors = validateItems([{ ...VALID, name: 42, features: "   " }]).join("\n");
+  assert.match(errors, /"name" must be a non-empty string/);
+  assert.match(errors, /"features" must be a non-empty string/);
+});
+
 test("validateItems rejects a github URL with a query or fragment", () => {
   const errors = validateItems([{ ...VALID, github: "https://github.com/ada/a?tab=readme" }]);
   assert.match(errors.join("\n"), /"github" must not have a query or fragment/);
@@ -545,6 +601,10 @@ test("tocProblems requires a table only when asked", () => {
 test("tocProblems ignores anchors inside fenced code", () => {
   const doc = `${TOC_DOC}\n\`\`\`\n[Broken](#nope)\n\`\`\`\n`;
   assert.deepEqual(tocProblems(doc), []);
+});
+
+test("anchorTargets tolerates malformed percent escapes", () => {
+  assert.deepEqual(anchorTargets("[a](#%E0%A4%A)"), ["%E0%A4%A"]);
 });
 
 test("runValidate passes on the real repository", () => {

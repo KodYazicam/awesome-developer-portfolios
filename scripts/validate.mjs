@@ -750,6 +750,37 @@ export function compareTechSections(items, readme) {
   return errors;
 }
 
+/**
+ * The "By Design Style" sections must cover every style used in the data:
+ * a new style in data/portfolios.yml needs a browsable README section, and
+ * every section there must name a canonical style.
+ */
+export function compareStyleSections(items, readme) {
+  const errors = [];
+  const labels = [];
+  for (const { h2, h3 } of sectionHeadings(readme)) {
+    if (plainCell(h2) !== "By Design Style" || !h3) continue;
+    const label = plainCell(h3);
+    if (label && !labels.includes(label)) labels.push(label);
+  }
+  const styleTokens = (label) => normalizeLabel(label).split(/[\s,&/]+/).filter(Boolean);
+  const sections = labels.map((label) => ({ label, tokens: styleTokens(label) }));
+  for (const section of sections) {
+    if (!CANONICAL_STYLES.some((style) => section.tokens.includes(style.toLowerCase()))) {
+      errors.push(
+        `README design-style section "${section.label}" does not match a canonical style (${CANONICAL_STYLES.join(", ")})`,
+      );
+    }
+  }
+  const used = new Set(items.map((item) => item.style).filter((style) => typeof style === "string" && style.trim()));
+  for (const style of [...used].sort()) {
+    if (!sections.some((section) => section.tokens.includes(style.toLowerCase()))) {
+      errors.push(`README has no design-style section for "${style}", which the data uses`);
+    }
+  }
+  return errors;
+}
+
 export function validate(readme, yamlText) {
   const items = parseYamlList(yamlText);
   const text = String(readme);
@@ -758,6 +789,7 @@ export function validate(readme, yamlText) {
     ...compareWithReadme(items, text),
     ...compareRowDetails(items, text),
     ...compareTechSections(items, text),
+    ...compareStyleSections(items, text),
     ...tableProblems(text),
     ...tocProblems(text, { requireToc: true }),
   ];
