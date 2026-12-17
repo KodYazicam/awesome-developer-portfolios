@@ -170,6 +170,8 @@ Every URL that appears in a portfolio or template table also needs one entry in
 
 Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate` and `npm run check` (formatting, generated table, validation and tests). `npm run generate` also rewrites `data/portfolios.json`, a machine-readable copy of the same entries - commit it together with the YAML, and never edit it by hand. The scripts need Node.js 22 or newer (see `package.json`).
 
+`npm run links` is an optional network check (it is not part of `npm run check`): it reads the same files as the weekly link workflow, reuses the exclusions in `lychee.toml`, and reports broken URLs. Pass `-- --json` for machine-readable output or `-- --timeout SECONDS --concurrency N` to tune it.
+
 `data/portfolios.json` has the shape `{ "count": N, "portfolios": [...] }` and `data/portfolios.schema.json` is its JSON Schema contract, for tools that consume the list without parsing the YAML subset.
 
 `npm run validate` also checks the hand-written tables of contents: every in-page anchor must resolve, entries must be unique and in document order, and every main section must be listed. Add a section to the table of contents when you add a heading. It also rejects malformed Markdown tables (a row with a different number of cells than the header, an empty or repeated header cell, or a repeated first cell) and relative links that no longer resolve to a file in the repository.
