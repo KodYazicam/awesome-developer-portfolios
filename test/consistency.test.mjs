@@ -33,6 +33,9 @@ function iconsIn(text) {
 function iconLegend(markdown) {
   const table = markdownTables(markdown).find((entry) => entry.header[0] === "Icon");
   assert.ok(table, "the document has an Icon table");
+  const icons = table.rows.map((row) => row[0]);
+  assert.ok(icons.length > 0, "the Icon table has rows");
+  assert.equal(new Set(icons).size, icons.length, "the Icon table lists each icon once");
   return new Map(table.rows.map((row) => [row[0], row[1]]));
 }
 
