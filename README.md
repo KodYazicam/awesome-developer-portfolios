@@ -50,8 +50,8 @@
 <br/><sub>Curated entries</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Open_Source-52-success?style=for-the-badge&logo=github" alt="52 open source"/>
-<br/><strong>52</strong>
+<img src="https://img.shields.io/badge/Open_Source-53-success?style=for-the-badge&logo=github" alt="53 open source"/>
+<br/><strong>53</strong>
 <br/><sub>With a public repository</sub>
 </td>
 <td align="center" width="25%">
@@ -253,7 +253,7 @@
 | [scottspence.com](https://scottspence.com/) | Scott Spence | Minimal | Blog | [🔓](https://github.com/spences10/scottspence.com) |
 | [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Creative | Blog | [🔓](https://github.com/matfantinel/fantinel.dev) |
 | [stanislav.garden](https://stanislav.garden/) | Stanislav Khromov | Minimal | Blog | ❌ |
-| [swyx.io](https://swyx.io/) | Shawn Wang | Minimal | Blog | ❌ |
+| [swyx.io](https://swyx.io/) | Shawn Wang | Minimal | Blog | [🔓](https://github.com/swyxio/swyxdotio) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -844,7 +844,7 @@ Same URL listed once. Categories above may repeat a site.
 | [Starter Templates](https://starter-templates.com/) | Starter Templates | Next.js | Minimal | ❌ |
 | [stefanjudis.com](https://www.stefanjudis.com/) | Stefan Judis | Eleventy | Minimal | ❌ |
 | [sulayman-bowles.dev](https://sulayman-bowles.dev/) | Sulayman Bowles | React, TypeScript, Vite, Three.js | Interactive | ❌ |
-| [swyx.io](https://swyx.io/) | Shawn Wang | SvelteKit | Minimal | ❌ |
+| [swyx.io](https://swyx.io/) | Shawn Wang | SvelteKit | Minimal | [🔓](https://github.com/swyxio/swyxdotio) |
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | Minimal | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [term.ooo](https://term.ooo/) | Marc Bouchenoire | React | Terminal | ❌ |
 | [Terminal Portfolio](https://github.com/satnaing/terminal-portfolio) | Sat Naing | React | Terminal | [🔓](https://github.com/satnaing/terminal-portfolio) |

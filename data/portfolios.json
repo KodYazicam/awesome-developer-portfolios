@@ -911,7 +911,8 @@
       "stack": "SvelteKit",
       "style": "Minimal",
       "features": "Blog",
-      "openSource": false
+      "github": "https://github.com/swyxio/swyxdotio",
+      "openSource": true
     },
     {
       "url": "https://www.taniarascia.com/",
