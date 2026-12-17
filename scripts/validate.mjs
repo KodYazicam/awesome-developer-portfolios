@@ -535,6 +535,32 @@ export function compareWithReadme(items, readme) {
   return errors;
 }
 
+/**
+ * A Portfolio/Template table must not list the same URL twice, even under a
+ * different label: the rows would describe one site with different icons or
+ * details. Repeats across tables are allowed on purpose - a site may sit in
+ * several categories.
+ */
+export function repeatedTableUrls(readme) {
+  const errors = [];
+  for (const table of markdownTables(String(readme))) {
+    if (!PORTFOLIO_TABLE_HEADS.has(table.header[0])) continue;
+    const seen = new Map();
+    table.rows.forEach((row, index) => {
+      const match = (row[0] ?? "").match(/\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/);
+      if (!match) return;
+      const url = normalizeUrl(match[1]);
+      const line = table.line + 2 + index;
+      if (seen.has(url)) {
+        errors.push(`line ${line}: table lists ${url} again (first at line ${seen.get(url)})`);
+      } else {
+        seen.set(url, line);
+      }
+    });
+  }
+  return errors;
+}
+
 /** Turn a table cell into plain text: links keep their label, icons are dropped. */
 export function plainCell(value) {
   return String(value ?? "")
@@ -761,6 +787,7 @@ export function validate(readme, yamlText) {
   const errors = [
     ...validateItems(items),
     ...compareWithReadme(items, text),
+    ...repeatedTableUrls(text),
     ...compareRowDetails(items, text),
     ...compareTechSections(items, text),
     ...compareStyleSections(items, text),

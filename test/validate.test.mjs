@@ -15,6 +15,7 @@ import {
   plainCell,
   readmeSiteUrls,
   relativeLinks,
+  repeatedTableUrls,
   runValidate,
   sectionHeadings,
   tableProblems,
@@ -590,6 +591,46 @@ test("compareWithReadme reports both directions", () => {
   assert.match(missingInData.join("\n"), /README links https:\/\/a.dev but data\/portfolios.yml has no entry/);
   const missingInReadme = compareWithReadme([VALID], "# empty\n");
   assert.match(missingInReadme.join("\n"), /data\/portfolios.yml has https:\/\/a.dev but README never links it/);
+});
+
+test("repeatedTableUrls reports the same URL twice in one table", () => {
+  const readme = `| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) 💎 | Ada |
+| [a.dev again](https://a.dev/) 🔥 | Ada |
+`;
+  assert.deepEqual(repeatedTableUrls(readme), ["line 4: table lists https://a.dev again (first at line 3)"]);
+});
+
+test("repeatedTableUrls compares normalized URLs", () => {
+  const readme = `| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+| [a.dev](https://www.a.dev) | Ada |
+`;
+  assert.match(repeatedTableUrls(readme).join("\n"), /table lists https:\/\/a.dev again/);
+});
+
+test("repeatedTableUrls allows the same URL in different tables", () => {
+  const readme = `| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+
+| Portfolio | Developer |
+| --- | --- |
+| [a.dev](https://a.dev/) | Ada |
+`;
+  assert.deepEqual(repeatedTableUrls(readme), []);
+});
+
+test("repeatedTableUrls ignores unlinked rows and non-portfolio tables", () => {
+  const tools = `| Tool | Link |
+| --- | --- |
+| Vercel | [Visit](https://vercel.com/) |
+| Vercel again | [Visit](https://vercel.com/) |
+`;
+  assert.deepEqual(repeatedTableUrls(tools), []);
+  assert.deepEqual(repeatedTableUrls("| Portfolio | Developer |\n| --- | --- |\n| no link | Ada |\n"), []);
 });
 
 test("validate reports a stale generated block", () => {
