@@ -1,6 +1,29 @@
-// Shared Markdown helpers for the scripts: heading extraction and GitHub
-// anchors. Kept in their own module so generate.mjs and validate.mjs can both
-// use them without importing each other.
+// Shared Markdown helpers for the scripts: fenced code, heading extraction and
+// GitHub anchors. Kept in their own module so generate.mjs and validate.mjs can
+// both use them without importing each other.
+
+/**
+ * Advance the fence scanner by one line. `open` is null outside a fence, or
+ * the opening fence as `{ character, length }`.
+ *
+ * A fence opens with at least three backticks or tildes and closes with the
+ * same character and at least the same length (CommonMark), so a ``` block
+ * nested in a ```` block does not end it. A closing fence may only carry
+ * whitespace after it. A backtick fence's info string cannot contain a
+ * backtick, which keeps a line like ``` `code` ``` from opening a fence.
+ */
+export function nextFence(line, open) {
+  const text = String(line).trimStart();
+  if (open) {
+    const close = text.match(/^(`{3,}|~{3,})\s*$/);
+    if (close && close[1][0] === open.character && close[1].length >= open.length) return null;
+    return open;
+  }
+  const match = text.match(/^(`{3,}|~{3,})(.*)$/);
+  if (!match) return null;
+  if (match[1][0] === "`" && match[2].includes("`")) return null;
+  return { character: match[1][0], length: match[1].length };
+}
 
 /**
  * Lines of a Markdown document that are not inside a fenced code block, as
@@ -10,15 +33,13 @@
  */
 export function proseLines(markdown) {
   const lines = [];
-  let inFence = false;
+  let fence = null;
   String(markdown)
     .split(/\r?\n/)
     .forEach((text, index) => {
-      if (text.trimStart().startsWith("```")) {
-        inFence = !inFence;
-        return;
-      }
-      if (!inFence) lines.push({ line: index + 1, text });
+      const wasFenced = fence !== null;
+      fence = nextFence(text, fence);
+      if (!wasFenced && fence === null) lines.push({ line: index + 1, text });
     });
   return lines;
 }

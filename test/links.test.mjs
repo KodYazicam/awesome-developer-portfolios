@@ -51,6 +51,11 @@ test("extractUrls dedupes and ignores code examples", () => {
   assert.deepEqual(extractUrls(text), ["https://a.dev/"]);
 });
 
+test("extractUrls ignores tilde fences and fences nested in a longer fence", () => {
+  const text = "~~~\nhttps://tilde.dev/\n~~~\n````\n```\nhttps://nested.dev/\n```\n````\nhttps://real.dev/\n";
+  assert.deepEqual(extractUrls(text), ["https://real.dev/"]);
+});
+
 test("parseLycheeExcludes reads the real configuration", () => {
   const patterns = parseLycheeExcludes(readFileSync(join(root, "lychee.toml"), "utf8"));
   assert.ok(patterns.length >= 6);

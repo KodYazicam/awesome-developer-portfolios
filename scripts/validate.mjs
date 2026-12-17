@@ -377,20 +377,16 @@ function splitRow(row) {
  */
 export function markdownTables(markdown) {
   const lines = String(markdown).split(/\r?\n/);
+  const prose = new Set(proseLines(markdown).map((entry) => entry.line));
   const tables = [];
-  let inFence = false;
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index].trim();
-    if (line.startsWith("```")) {
-      inFence = !inFence;
-      continue;
-    }
-    if (inFence || !line.startsWith("|")) continue;
+    if (!prose.has(index + 1) || !line.startsWith("|")) continue;
     const separator = (lines[index + 1] ?? "").trim();
     if (!/^\|[\s:|-]+\|$/.test(separator)) continue;
     const rows = [];
     let row = index + 2;
-    for (; row < lines.length && lines[row].trim().startsWith("|"); row += 1) {
+    for (; row < lines.length && prose.has(row + 1) && lines[row].trim().startsWith("|"); row += 1) {
       rows.push(splitRow(lines[row]));
     }
     tables.push({ line: index + 1, header: splitRow(line), separator: splitRow(separator), rows });
@@ -508,23 +504,23 @@ export function sectionHeadings(markdown) {
   const sections = [];
   let h2 = "";
   let h3 = "";
-  let inFence = false;
-  for (const line of String(markdown).split(/\r?\n/)) {
-    const text = line.trim();
-    if (text.startsWith("```")) {
-      inFence = !inFence;
-    } else if (!inFence) {
-      const second = text.match(/^##\s+(.*)$/);
-      const third = text.match(/^###\s+(.*)$/);
-      if (second) {
-        h2 = second[1];
-        h3 = "";
-      } else if (third) {
-        h3 = third[1];
+  const prose = new Set(proseLines(markdown).map((entry) => entry.line));
+  String(markdown)
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      if (prose.has(index + 1)) {
+        const text = line.trim();
+        const second = text.match(/^##\s+(.*)$/);
+        const third = text.match(/^###\s+(.*)$/);
+        if (second) {
+          h2 = second[1];
+          h3 = "";
+        } else if (third) {
+          h3 = third[1];
+        }
       }
-    }
-    sections.push({ h2, h3 });
-  }
+      sections.push({ h2, h3 });
+    });
   return sections;
 }
 
