@@ -174,6 +174,44 @@ test("markdownTables ignores tables inside tilde fences and nested fences", () =
   assert.deepEqual(markdownTables("````\n```\n| a | b |\n| --- | --- |\n```\n````\n"), []);
 });
 
+test("markdownTables reads GFM tables without outer pipes", () => {
+  const table = "Portfolio | Developer\n--- | ---\n[a](https://a.dev/) | Ada\n";
+  const tables = markdownTables(table);
+  assert.equal(tables.length, 1);
+  assert.deepEqual(tables[0].header, ["Portfolio", "Developer"]);
+  assert.deepEqual(tables[0].separator, ["---", "---"]);
+  assert.deepEqual(tables[0].rows, [["[a](https://a.dev/)", "Ada"]]);
+});
+
+test("markdownTables does not mistake a setext heading for a table", () => {
+  assert.deepEqual(markdownTables("Title\n---\n"), []);
+  assert.deepEqual(markdownTables("Title\n===\n"), []);
+});
+
+test("markdownTables does not read a line with an inline-code pipe above a rule as a header", () => {
+  assert.deepEqual(markdownTables("Run `npm test | tee log`\n---\n"), []);
+  assert.deepEqual(markdownTables("| a |\n---\n"), []);
+});
+
+test("markdownTables stops a table at the first line without a pipe", () => {
+  const table = "a | b\n--- | ---\n1 | 2\nplain text\n3 | 4\n";
+  assert.deepEqual(markdownTables(table)[0].rows, [["1", "2"]]);
+});
+
+test("tableProblems reports a malformed row in a table without outer pipes", () => {
+  const text = "Site | Developer\n--- | ---\n[a](https://a.dev/) | Ada | extra\n";
+  assert.match(tableProblems(text).join("\n"), /line 3: table row has 3 cells but the header has 2/);
+});
+
+test("compareRowDetails checks rows in tables without outer pipes", () => {
+  const readme =
+    "Portfolio | Developer | Stack | Open Source\n--- | --- | --- | :---:\n[a.dev](https://a.dev/) | Bob | Vue | ❌\n";
+  const items = [{ url: "https://a.dev/", name: "a.dev", developer: "Ada", stack: "React", openSource: false }];
+  const errors = compareRowDetails(items, readme).join("\n");
+  assert.match(errors, /developer "Bob" does not match data developer "Ada"/);
+  assert.match(errors, /stack "Vue" does not match data stack "React"/);
+});
+
 const TABLE_DOC = `| Portfolio | Developer |
 | --- | --- |
 | [a.dev](https://a.dev/) | Ada |

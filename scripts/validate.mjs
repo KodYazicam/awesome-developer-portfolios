@@ -371,25 +371,38 @@ function splitRow(row) {
   return cells;
 }
 
+const SEPARATOR_CELL = /^:?-+:?$/;
+
 /**
  * Every Markdown table outside fenced code blocks, with its header and rows.
  * Rows are split on unescaped pipes so escaped cells stay intact.
+ *
+ * GFM makes the outer pipes optional, so a header with no leading pipe is a
+ * table too. The delimiter row must contain a pipe: that keeps a setext
+ * heading ("Title" over "---") from being read as a one-column table, and a
+ * pipe inside inline code on the line above a horizontal rule from being read
+ * as a header. A delimiter row whose cell count differs from the header is
+ * still returned so that tableProblems can report it instead of the table
+ * silently disappearing.
  */
 export function markdownTables(markdown) {
   const lines = String(markdown).split(/\r?\n/);
   const prose = new Set(proseLines(markdown).map((entry) => entry.line));
   const tables = [];
   for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index].trim();
-    if (!prose.has(index + 1) || !line.startsWith("|")) continue;
-    const separator = (lines[index + 1] ?? "").trim();
-    if (!/^\|[\s:|-]+\|$/.test(separator)) continue;
+    if (!prose.has(index + 1) || !prose.has(index + 2)) continue;
+    const headerLine = lines[index];
+    const separatorLine = lines[index + 1];
+    const header = splitRow(headerLine);
+    const separator = splitRow(separatorLine);
+    if (!separator.every((cell) => SEPARATOR_CELL.test(cell))) continue;
+    if (!separatorLine.includes("|")) continue;
     const rows = [];
     let row = index + 2;
-    for (; row < lines.length && prose.has(row + 1) && lines[row].trim().startsWith("|"); row += 1) {
+    for (; row < lines.length && prose.has(row + 1) && lines[row].includes("|"); row += 1) {
       rows.push(splitRow(lines[row]));
     }
-    tables.push({ line: index + 1, header: splitRow(line), separator: splitRow(separator), rows });
+    tables.push({ line: index + 1, header, separator, rows });
     index = row - 1;
   }
   return tables;
