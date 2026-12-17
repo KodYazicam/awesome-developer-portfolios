@@ -1,5 +1,7 @@
 name: Link check
 
+# Actions are pinned to full commit SHAs (supply-chain hardening); Dependabot
+# keeps them updated, see .github/dependabot.yml.
 on:
   pull_request:
   workflow_dispatch:
@@ -24,19 +26,19 @@ jobs:
       # Fixed title shared by the open/close steps so they always find the same issue.
       TRACKING_TITLE: "[links] Weekly link check failed"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Check links
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: --config lychee.toml --verbose --no-progress --max-concurrency 4 README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md data/portfolios.yml
           output: lychee.md
           fail: ${{ github.event_name != 'pull_request' }}
       - name: Upload the link report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: lychee-report
           path: lychee.md
