@@ -215,9 +215,13 @@ test("runLinks succeeds when every link is reachable", async () => {
 });
 
 test("runLinks reports a missing file instead of throwing", async () => {
-  const result = await runLinks({ root: mkdtempSync(join(tmpdir(), "adp-links-")) });
+  const root = mkdtempSync(join(tmpdir(), "adp-links-"));
+  const result = await runLinks({ root });
   assert.equal(result.ok, false);
   assert.match(result.message, /link check failed: ENOENT/);
+  const json = await runLinks({ root, json: true });
+  assert.equal(json.ok, false);
+  assert.match(JSON.parse(json.message).error, /ENOENT/);
 });
 
 test("parseOptions reads the flags and rejects bad values", () => {

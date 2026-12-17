@@ -213,7 +213,12 @@ export async function runLinks({
       : formatReport(results);
     return { ok, message, results };
   } catch (error) {
-    return { ok: false, message: `link check failed: ${error.message}`, results: [] };
+    const message = `link check failed: ${error.message}`;
+    return {
+      ok: false,
+      message: json ? JSON.stringify({ checked: 0, ok: 0, results: [], error: message }, null, 2) : message,
+      results: [],
+    };
   }
 }
 
@@ -227,11 +232,9 @@ async function main() {
     return;
   }
   const result = await runLinks(options);
-  if (result.ok) console.log(result.message);
-  else {
-    console.error(result.message);
-    process.exitCode = 1;
-  }
+  if (result.ok || options.json) console.log(result.message);
+  else console.error(result.message);
+  if (!result.ok) process.exitCode = 1;
 }
 
 /** Parse and validate the CLI flags; throws with the usage line on a bad value. */
