@@ -558,17 +558,22 @@ export function compareRowDetails(items, readme) {
       const item = byUrl.get(normalizeUrl(first[2]));
       if (!item) continue;
       const at = `README row for "${first[2]}"`;
-      const check = (label, cellIndex, actual, key) => {
+      const check = (label, cellIndex, actual, key, { requireData = false } = {}) => {
         if (cellIndex === -1) return;
         const expected = plainCell(row[cellIndex]);
-        if (expected && actual && !labelsAgree(expected, actual)) {
+        if (!expected) return;
+        if (!actual) {
+          if (requireData) errors.push(`${at}: README shows ${label} "${expected}" but data has no ${key}`);
+          return;
+        }
+        if (!labelsAgree(expected, actual)) {
           errors.push(`${at}: ${label} "${expected}" does not match data ${key} "${actual}"`);
         }
       };
       check("name", 0, item.name, "name");
       check("developer", column("Developer"), item.developer, "developer");
-      check("style", column("Style"), item.style, "style");
-      check("stack", column("Stack"), item.stack, "stack");
+      check("style", column("Style"), item.style, "style", { requireData: true });
+      check("stack", column("Stack"), item.stack, "stack", { requireData: true });
 
       const styleColumn = column("Style");
       if (styleColumn !== -1) {
