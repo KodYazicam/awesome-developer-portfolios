@@ -592,22 +592,37 @@ export function repeatedTableUrls(readme) {
   return errors;
 }
 
-/** Turn a table cell into plain text: links keep their label, icons are dropped. */
+/**
+ * Turn a table cell into plain text: links keep their label, icons are
+ * dropped, and Markdown escapes (\|, \\, \*, ...) are undone. Escapes are
+ * protected before formatting is stripped, so \*literal\* survives as
+ * *literal* and an escaped backslash does not shield the marker after it.
+ */
 export function plainCell(value) {
-  return String(value ?? "")
+  const escaped = [];
+  const text = String(value ?? "").replace(/\\([\\`*_{}[\]()#+\-.!|~<>])/g, (_, character) => {
+    escaped.push(character);
+    return `\uE000${escaped.length - 1}\uE001`;
+  });
+  return text
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_`~]/g, "")
     .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, " ")
+    .replace(/\uE000(\d+)\uE001/g, (_, index) => escaped[Number(index)])
     .replace(/\s+/g, " ")
     .trim();
 }
 
-/** Lowercase a label and drop the ".js" suffix so "Vue" matches "Vue.js". */
+/**
+ * Lowercase a label, drop the ".js" suffix so "Vue" matches "Vue.js", and
+ * ignore spaces around separators so "A | B" matches "A|B".
+ */
 function normalizeLabel(value) {
   return plainCell(value)
     .toLowerCase()
     .replace(/\.js\b/g, "")
+    .replace(/\s*([,&/|])\s*/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 }
