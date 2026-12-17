@@ -203,6 +203,11 @@ test("relativeLinks ignores inline code and escaped brackets", () => {
   assert.deepEqual(relativeLinks(doc), [{ target: "real.md", line: 1 }]);
 });
 
+test("relativeLinks keeps the real line number after a fenced code block", () => {
+  const doc = "```\n[a](fake.md)\n```\n[a](real.md)\n";
+  assert.deepEqual(relativeLinks(doc), [{ target: "real.md", line: 4 }]);
+});
+
 test("missingRelativeLinks reports targets that do not exist", () => {
   const doc = "[a](./SECURITY.md) [b](missing.md) [c](missing.md#section) [d](https://x.dev/)\n";
   const exists = (path) => path.endsWith("SECURITY.md");
@@ -626,6 +631,11 @@ test("tocProblems requires a table only when asked", () => {
 test("tocProblems ignores anchors inside fenced code", () => {
   const doc = `${TOC_DOC}\n\`\`\`\n[Broken](#nope)\n\`\`\`\n`;
   assert.deepEqual(tocProblems(doc), []);
+});
+
+test("tocProblems reports the real line number after a fenced code block", () => {
+  const doc = `\`\`\`\ncode\n\`\`\`\n${TOC_DOC.replace("[Beta](#beta)", "[Beta](#missing)")}`;
+  assert.match(tocProblems(doc).join("\n"), /line 9: link #missing does not match any heading/);
 });
 
 test("anchorTargets tolerates malformed percent escapes", () => {

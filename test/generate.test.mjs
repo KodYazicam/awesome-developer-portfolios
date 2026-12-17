@@ -274,6 +274,26 @@ test("renderToc escapes brackets in a heading", () => {
   assert.match(renderToc("## Portfolios [2026]\n"), /\[Portfolios \\\[2026\\\]\]/);
 });
 
+test("renderToc skips the generated blocks when a fence shifts the line numbers", () => {
+  const readme = `## Table of Contents
+
+<!-- TOC:START -->
+- [old](#old)
+<!-- TOC:END -->
+
+\`\`\`
+## Not a heading
+\`\`\`
+
+<!-- UNIQUE:START -->
+## Unique sites (1)
+<!-- UNIQUE:END -->
+
+## Real
+`;
+  assert.equal(renderToc(readme), `${TOC_START_MARKER}\n- [Real](#real)\n${TOC_END_MARKER}`);
+});
+
 test("runGenerate writes the README and --check reports staleness", () => {
   const root = mkdtempSync(join(tmpdir(), "adp-generate-"));
   mkdirSync(join(root, "data"));

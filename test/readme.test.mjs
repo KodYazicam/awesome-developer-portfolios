@@ -21,6 +21,14 @@ test("README heading anchors are unique", () => {
   assert.equal(new Set(slugs).size, slugs.length, "two headings produce the same anchor");
 });
 
+test("headings keeps the real line number after a fenced code block", () => {
+  const doc = "```\n## Not a heading\n```\n\n## Real\n";
+  assert.deepEqual(
+    headings(doc).map((heading) => ({ line: heading.line, text: heading.text })),
+    [{ line: 5, text: "Real" }],
+  );
+});
+
 test("every Markdown doc has a consistent table of contents", () => {
   for (const doc of ["README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) {
     const problems = tocProblems(readFileSync(join(root, doc), "utf8"), { requireToc: doc === "README.md" });

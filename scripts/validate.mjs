@@ -238,11 +238,11 @@ function decodeAnchor(anchor) {
 /** In-page links (#anchor) outside fenced code, with their 1-based line. */
 function anchorLinks(markdown) {
   const links = [];
-  proseLines(markdown).forEach((line, index) => {
-    for (const match of line.matchAll(/\]\(#([^)]+)\)/g)) {
-      links.push({ target: decodeAnchor(match[1]), line: index + 1 });
+  for (const { line, text } of proseLines(markdown)) {
+    for (const match of text.matchAll(/\]\(#([^)]+)\)/g)) {
+      links.push({ target: decodeAnchor(match[1]), line });
     }
-  });
+  }
   return links;
 }
 
@@ -422,16 +422,16 @@ export function tableProblems(markdown) {
  */
 export function relativeLinks(markdown) {
   const links = [];
-  proseLines(markdown).forEach((line, index) => {
+  for (const { line, text: source } of proseLines(markdown)) {
     // Inline code holds examples, not links; a backslash escapes the bracket.
-    const text = line.replace(/`[^`]*`/g, "");
+    const text = source.replace(/`[^`]*`/g, "");
     for (const match of text.matchAll(/(?<!\\)!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
-      links.push({ target: match[1].replace(/^<(.*)>$/, "$1"), line: index + 1 });
+      links.push({ target: match[1].replace(/^<(.*)>$/, "$1"), line });
     }
     for (const match of text.matchAll(/\b(?:href|src)\s*=\s*"([^"]+)"/g)) {
-      links.push({ target: match[1], line: index + 1 });
+      links.push({ target: match[1], line });
     }
-  });
+  }
   return links.filter((link) => {
     const target = link.target.trim();
     return target && !/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target);
