@@ -6,6 +6,7 @@
       "name": "98.js.org",
       "developer": "98.css",
       "stack": "HTML",
+      "style": "Retro",
       "features": "Windows 98",
       "github": "https://github.com/jdan/98.css",
       "openSource": true
@@ -24,6 +25,7 @@
       "name": "adriengervaix.com",
       "developer": "Adrien Gervaix",
       "stack": "Three.js",
+      "style": "3D",
       "features": "Creative",
       "openSource": false
     },
@@ -50,6 +52,7 @@
       "name": "alihaiderdev.netlify.app",
       "developer": "Ali Haider",
       "stack": "Three.js",
+      "style": "3D",
       "features": "Particle hero, 3D project sliders, GSAP",
       "openSource": false
     },
@@ -97,6 +100,8 @@
       "name": "antfu.me",
       "developer": "Anthony Fu",
       "stack": "Vue.js",
+      "style": "Minimal",
+      "features": "Blog, Projects",
       "stars": "1k+",
       "github": "https://github.com/antfu/antfu.me",
       "openSource": true
@@ -116,6 +121,7 @@
       "name": "Astro Paper",
       "developer": "Sat Naing",
       "stack": "Astro",
+      "style": "Minimal",
       "features": "Blog, SEO",
       "stars": "5k+",
       "github": "https://github.com/satnaing/astro-paper",
@@ -155,6 +161,8 @@
       "name": "bchiang7/v4",
       "developer": "Brittany Chiang",
       "stack": "Gatsby",
+      "style": "Minimal",
+      "features": "Smooth scroll, Spotlight",
       "stars": "8k+",
       "github": "https://github.com/bchiang7/v4",
       "openSource": true
@@ -164,6 +172,7 @@
       "name": "bell.bz",
       "developer": "Andy Bell",
       "stack": "Astro",
+      "style": "Minimal",
       "openSource": false
     },
     {
@@ -218,6 +227,7 @@
       "name": "codrops.com",
       "developer": "Codrops",
       "stack": "Various",
+      "style": "Creative",
       "features": "Tutorials",
       "openSource": false
     },
@@ -226,6 +236,7 @@
       "name": "Cruip",
       "developer": "Cruip",
       "stack": "Various",
+      "style": "Minimal",
       "price": "From $69",
       "openSource": false
     },
@@ -261,6 +272,7 @@
       "name": "Dev Portfolio",
       "developer": "Ryan Fitzgerald",
       "stack": "HTML/CSS",
+      "style": "Minimal",
       "features": "Simple",
       "stars": "5k+",
       "github": "https://github.com/RyanFitzgerald/devportfolio",
@@ -271,6 +283,7 @@
       "name": "dustinbrett.com",
       "developer": "Dustin Brett",
       "stack": "React",
+      "style": "Retro",
       "features": "Desktop OS, Full OS",
       "github": "https://github.com/DustinBrett/daedalOS",
       "openSource": true
@@ -308,6 +321,7 @@
       "name": "evanyou.me",
       "developer": "Evan You",
       "stack": "Vue.js",
+      "style": "Minimal",
       "openSource": false
     },
     {
@@ -372,6 +386,8 @@
       "name": "jahir.dev",
       "developer": "Jahir Fiquitiva",
       "stack": "Next.js",
+      "style": "Creative",
+      "features": "Blog, Projects, EN, ES",
       "stars": "300+",
       "github": "https://github.com/jahirfiquitiva/jahir.dev",
       "openSource": true
@@ -410,6 +426,7 @@
       "name": "jhey.dev",
       "developer": "Jhey Tompkins",
       "stack": "Astro",
+      "style": "Creative",
       "features": "CSS Magic, CSS, GSAP",
       "openSource": false
     },
@@ -504,6 +521,7 @@
       "name": "lovelyfriendly.com",
       "developer": "Oleg Vishnevsky",
       "stack": "HTML, CSS, JavaScript, WebGL",
+      "style": "3D",
       "features": "Particle portrait",
       "github": "https://github.com/vishnevskyoleg/portfolio-site",
       "openSource": true
@@ -587,6 +605,8 @@
       "name": "next-mdx-blog",
       "developer": "Lee Robinson",
       "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog, Dashboard, MDX",
       "stars": "7k+",
       "github": "https://github.com/leerob/next-mdx-blog",
       "openSource": true
@@ -625,6 +645,8 @@
       "name": "overreacted.io",
       "developer": "Dan Abramov",
       "stack": "Gatsby",
+      "style": "Minimal",
+      "features": "Blog, MDX",
       "stars": "7k+",
       "github": "https://github.com/gaearon/overreacted.io",
       "openSource": true
@@ -679,6 +701,7 @@
       "name": "poolsuite.net",
       "developer": "Poolsuite",
       "stack": "HTML",
+      "style": "Retro",
       "features": "Mac OS Classic",
       "openSource": false
     },
@@ -687,6 +710,7 @@
       "name": "Portfolio Starter",
       "developer": "Theodorus Clarence",
       "stack": "Next.js",
+      "style": "Minimal",
       "features": "TypeScript",
       "stars": "3.4k+",
       "github": "https://github.com/theodorusclarence/ts-nextjs-tailwind-starter",
@@ -724,6 +748,7 @@
       "name": "robsterlini.co.uk",
       "developer": "Rob Sterlini",
       "stack": "Three.js",
+      "style": "3D",
       "features": "Particles",
       "openSource": false
     },
@@ -732,6 +757,7 @@
       "name": "rsms.me",
       "developer": "Rasmus Andersson",
       "stack": "HTML",
+      "style": "Minimal",
       "openSource": false
     },
     {
@@ -767,6 +793,8 @@
       "name": "satnaing.dev",
       "developer": "Sat Naing",
       "stack": "Astro",
+      "style": "Interactive",
+      "features": "Easter Eggs",
       "stars": "100+",
       "github": "https://github.com/satnaing/satnaing.dev",
       "openSource": true
@@ -776,6 +804,7 @@
       "name": "satnaing.dev",
       "developer": "Sat Naing",
       "stack": "Astro",
+      "style": "Interactive",
       "features": "Easter Eggs",
       "github": "https://github.com/satnaing/satnaing.dev",
       "openSource": true
@@ -805,6 +834,7 @@
       "name": "simone.computer",
       "developer": "Simone",
       "stack": "HTML",
+      "style": "Retro",
       "features": "Windows 98",
       "openSource": false
     },
@@ -813,6 +843,7 @@
       "name": "Simplefolio",
       "developer": "Jacobo Martinez",
       "stack": "HTML",
+      "style": "Minimal",
       "features": "Minimal",
       "stars": "14k+",
       "github": "https://github.com/cobiwave/simplefolio",
@@ -841,6 +872,7 @@
       "name": "Starter Templates",
       "developer": "Starter Templates",
       "stack": "Next.js",
+      "style": "Minimal",
       "price": "From $29",
       "openSource": false
     },
@@ -849,6 +881,7 @@
       "name": "sulayman-bowles.dev",
       "developer": "Sulayman Bowles",
       "stack": "React, TypeScript, Vite, Three.js",
+      "style": "Interactive",
       "features": "Interactive helmet, essays",
       "openSource": false
     },
@@ -867,6 +900,7 @@
       "name": "term.ooo",
       "developer": "Marc Bouchenoire",
       "stack": "React",
+      "style": "Terminal",
       "features": "Full Terminal, CLI Commands",
       "openSource": false
     },
@@ -875,6 +909,7 @@
       "name": "Terminal Portfolio",
       "developer": "Sat Naing",
       "stack": "React",
+      "style": "Terminal",
       "features": "Terminal",
       "stars": "800+",
       "github": "https://github.com/satnaing/terminal-portfolio",
@@ -885,6 +920,8 @@
       "name": "theodorusclarence.com",
       "developer": "Theodorus Clarence",
       "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog, Library, MDX",
       "stars": "800+",
       "github": "https://github.com/theodorusclarence/theodorusclarence.com",
       "openSource": true
@@ -904,6 +941,7 @@
       "name": "trentwalton.com",
       "developer": "Trent Walton",
       "stack": "HTML",
+      "style": "Minimal",
       "openSource": false
     },
     {
@@ -930,6 +968,8 @@
       "name": "zenorocha.com",
       "developer": "Zeno Rocha",
       "stack": "Next.js",
+      "style": "Minimal",
+      "features": "Blog",
       "stars": "400+",
       "github": "https://github.com/zenorocha/zenorocha.com",
       "openSource": true
