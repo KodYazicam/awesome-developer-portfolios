@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { JSON_KEYS, parseYamlList } from "../scripts/generate.mjs";
 import { KEY_ORDER } from "../scripts/format.mjs";
 import { LINK_FILES } from "../scripts/links.mjs";
-import { ALLOWED_KEYS, CANONICAL_STYLES, REQUIRED_KEYS } from "../scripts/validate.mjs";
+import { ALLOWED_KEYS, CANONICAL_STYLES, REQUIRED_KEYS, markdownTables } from "../scripts/validate.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -19,6 +19,25 @@ const dataHeader = read("data/portfolios.yml")
   .split(/\r?\n/)
   .filter((line) => line.trimStart().startsWith("#"))
   .join("\n");
+
+const graphemes = new Intl.Segmenter("en", { granularity: "grapheme" });
+
+/** Emoji of a text, one grapheme at a time so a variation selector stays attached. */
+function iconsIn(text) {
+  return [...graphemes.segment(String(text))]
+    .map(({ segment }) => segment)
+    .filter((segment) => /\p{Extended_Pictographic}/u.test(segment));
+}
+
+/** The icon -> meaning rows of the first table whose first column is "Icon". */
+function iconLegend(markdown) {
+  const table = markdownTables(markdown).find((entry) => entry.header[0] === "Icon");
+  assert.ok(table, "the document has an Icon table");
+  const icons = table.rows.map((row) => row[0]);
+  assert.ok(icons.length > 0, "the Icon table has rows");
+  assert.equal(new Set(icons).size, icons.length, "the Icon table lists each icon once");
+  return new Map(table.rows.map((row) => [row[0], row[1]]));
+}
 
 /** Backticked values after "One of" in the CONTRIBUTING style row. */
 function documentedStyles() {
@@ -58,6 +77,30 @@ test("every style in the data is canonical", () => {
   for (const item of items) {
     if (item.style !== undefined) assert.ok(CANONICAL_STYLES.includes(item.style), `${item.name}: ${item.style}`);
   }
+});
+
+test("the README legend and the CONTRIBUTING icon table agree", () => {
+  const readme = iconLegend(read("README.md"));
+  const contributingLegend = iconLegend(contributing);
+  assert.deepEqual(sorted(readme.keys()), sorted(contributingLegend.keys()));
+  for (const [icon, meaning] of readme) {
+    assert.equal(contributingLegend.get(icon), meaning, `${icon} means the same thing in both documents`);
+  }
+});
+
+test("every icon in the first column of a README table is in the legend", () => {
+  const readme = read("README.md");
+  const legend = new Set(iconLegend(readme).keys());
+  const used = new Set();
+  for (const table of markdownTables(readme)) {
+    for (const row of table.rows) {
+      // Drop the link label: only the badge icons around it are interesting.
+      const label = String(row[0] ?? "").replace(/\[[^\]]*\]\([^)]*\)/g, "");
+      for (const icon of iconsIn(label)) used.add(icon);
+    }
+  }
+  const undocumented = [...used].filter((icon) => !legend.has(icon));
+  assert.deepEqual(undocumented, [], `undocumented icons: ${undocumented.join(" ")}`);
 });
 
 test("the local link checker checks the same files as the workflow", () => {
