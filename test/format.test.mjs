@@ -60,6 +60,23 @@ test("formatYaml handles empty input", () => {
   assert.equal(formatYaml(`${HEADER}\n`), `${HEADER}\n`);
 });
 
+test("formatYaml refuses to drop a comment between entries", () => {
+  const withComment = `${HEADER}\n- url: "https://a.dev/"\n  name: "a.dev"\n# keep me\n  developer: "Ada"\n  openSource: false\n`;
+  assert.throws(() => formatYaml(withComment), /comments between entries are not kept \(found "# keep me"\)/);
+});
+
+test("runFormat reports a comment it would drop and leaves the file untouched", () => {
+  const root = mkdtempSync(join(tmpdir(), "adp-format-"));
+  mkdirSync(join(root, "data"));
+  const path = join(root, "data/portfolios.yml");
+  const withComment = `${HEADER}\n- url: "https://a.dev/"\n  name: "a.dev"\n  # keep me\n  developer: "Ada"\n  openSource: false\n`;
+  writeFileSync(path, withComment);
+  const result = runFormat({ root });
+  assert.equal(result.ok, false);
+  assert.match(result.message, /format failed: comments between entries are not kept/);
+  assert.equal(readFileSync(path, "utf8"), withComment);
+});
+
 test("runFormat formats a file and --check reports its state", () => {
   const root = mkdtempSync(join(tmpdir(), "adp-format-"));
   mkdirSync(join(root, "data"));

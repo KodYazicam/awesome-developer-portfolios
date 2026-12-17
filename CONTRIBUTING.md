@@ -168,7 +168,7 @@ Every URL that appears in a portfolio or template table also needs one entry in
 | `github` | ❌ | Public repository; required when `openSource` is `true` |
 | `openSource` | ✅ | `true` only when a public repository is linked |
 
-Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate` and `npm run check` (formatting, generated table, validation and tests). `npm run generate` also rewrites `data/portfolios.json`, a machine-readable copy of the same entries - commit it together with the YAML, and never edit it by hand. The scripts need Node.js 22 or newer (see `package.json`).
+Run `npm run format` after editing to keep entries sorted and quoted consistently, then `npm run generate` and `npm run check` (formatting, generated table, validation and tests). Comments belong above the first entry: the formatter refuses to run rather than drop a comment placed between entries. `npm run generate` also rewrites `data/portfolios.json`, a machine-readable copy of the same entries - commit it together with the YAML, and never edit it by hand. The scripts need Node.js 22 or newer (see `package.json`).
 
 `npm run links` is an optional network check (it is not part of `npm run check`): it reads the same files as the weekly link workflow, reuses the exclusions in `lychee.toml`, and reports broken URLs. Pass `-- --json` for machine-readable output or `-- --timeout SECONDS --concurrency N` to tune it.
 
