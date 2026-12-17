@@ -211,12 +211,32 @@ test("relativeLinks keeps the real line number after a fenced code block", () =>
   assert.deepEqual(relativeLinks(doc), [{ target: "real.md", line: 4 }]);
 });
 
+test("relativeLinks reads single-quoted HTML attributes", () => {
+  assert.deepEqual(relativeLinks("<a href='CONTRIBUTING.md#top'>b</a>"), [
+    { target: "CONTRIBUTING.md#top", line: 1 },
+  ]);
+});
+
 test("missingRelativeLinks reports targets that do not exist", () => {
   const doc = "[a](./SECURITY.md) [b](missing.md) [c](missing.md#section) [d](https://x.dev/)\n";
   const exists = (path) => path.endsWith("SECURITY.md");
   const errors = missingRelativeLinks(doc, { root: "/repo", exists });
   assert.equal(errors.length, 1);
   assert.match(errors[0], /line 1: relative link "missing\.md" does not resolve to a file/);
+});
+
+test("missingRelativeLinks checks anchors of Markdown file links", () => {
+  const doc = "[a](./SECURITY.md#reporting) [b](./SECURITY.md#missing) [c](./SECURITY.md#missing)\n";
+  const errors = missingRelativeLinks(doc, {
+    root: "/repo",
+    exists: () => true,
+    readFile: () => "# Security\n\n## Reporting\n",
+  });
+  assert.deepEqual(errors, ['line 1: anchor "#missing" does not match any heading in ./SECURITY.md']);
+});
+
+test("missingRelativeLinks ignores anchors on non-Markdown files", () => {
+  assert.deepEqual(missingRelativeLinks("[a](LICENSE#section)\n", { exists: () => true }), []);
 });
 
 
@@ -643,6 +663,16 @@ test("tocProblems reports the real line number after a fenced code block", () =>
 
 test("anchorTargets tolerates malformed percent escapes", () => {
   assert.deepEqual(anchorTargets("[a](#%E0%A4%A)"), ["%E0%A4%A"]);
+});
+
+test("anchorTargets reads Markdown and HTML anchors outside inline code", () => {
+  const doc = "[a](#md) <a href=\"#double\">b</a> <a href='#single'>c</a> `[d](#code)`\n";
+  assert.deepEqual(anchorTargets(doc), ["md", "double", "single"]);
+});
+
+test("tocProblems reports an HTML anchor that matches no heading", () => {
+  const doc = `${TOC_DOC}\n<a href="#missing">jump</a>\n`;
+  assert.match(tocProblems(doc).join("\n"), /link #missing does not match any heading/);
 });
 
 test("runValidate passes on the real repository", () => {

@@ -29,7 +29,7 @@
 <!-- QUICK NAVIGATION -->
 <p>
   <a href="#-featured-portfolios">⭐ Featured</a> •
-  <a href="#-by-tech-stack">🛠️ Tech Stack</a> •
+  <a href="#️-by-tech-stack">🛠️ Tech Stack</a> •
   <a href="#-by-design-style">🎨 Design Style</a> •
   <a href="#-by-features">✨ Features</a> •
   <a href="#-contributing">🤝 Contribute</a>
