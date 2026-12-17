@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { jsonType, runSchema, supportedKeywords, validateInstance } from "../scripts/schema.mjs";
+import { jsonType, runSchema, supportedKeywords, unsupportedKeywords, validateInstance } from "../scripts/schema.mjs";
 
 const SCHEMA = {
   type: "object",
@@ -114,6 +114,35 @@ test("runSchema passes on the real repository", () => {
   const result = runSchema();
   assert.equal(result.ok, true);
   assert.match(result.message, /matches data\/portfolios\.schema\.json \(\d+ entries\)/);
+});
+
+test("unsupportedKeywords finds keywords the validator does not implement", () => {
+  assert.deepEqual(unsupportedKeywords(SCHEMA), []);
+  const extended = {
+    type: "object",
+    properties: {
+      items: { type: "array", uniqueItems: true, items: { type: "string", maxLength: 5 } },
+      other: { type: "string", anyOf: [{ minLength: 1 }] },
+    },
+  };
+  assert.deepEqual(unsupportedKeywords(extended), [
+    "$.properties.items.uniqueItems",
+    "$.properties.items.items.maxLength",
+    "$.properties.other.anyOf",
+  ]);
+});
+
+test("runSchema refuses a schema keyword it would silently ignore", () => {
+  const schema = {
+    ...SCHEMA,
+    properties: { ...SCHEMA.properties, count: { ...SCHEMA.properties.count, exclusiveMinimum: 0 } },
+  };
+  const result = runSchema({ root: fixture(VALID, schema) });
+  assert.equal(result.ok, false);
+  assert.match(
+    result.message,
+    /uses keyword\(s\) the validator does not enforce: \$\.properties\.count\.exclusiveMinimum/,
+  );
 });
 
 test("runSchema reports a count that does not match the portfolios", () => {

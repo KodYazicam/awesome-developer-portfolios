@@ -98,6 +98,28 @@ export function supportedKeywords() {
   return [...KEYWORDS].filter((keyword) => !ANNOTATIONS.has(keyword));
 }
 
+/**
+ * Keywords in a schema that this validator does not implement, with their JSON
+ * path. A keyword that is silently ignored would make the check pass without
+ * enforcing what the contract documents, so runSchema refuses them.
+ */
+export function unsupportedKeywords(schema) {
+  const found = [];
+  const walk = (node, path) => {
+    if (!node || typeof node !== "object" || Array.isArray(node)) return;
+    for (const [key, value] of Object.entries(node)) {
+      if (!KEYWORDS.has(key)) found.push(`${path}.${key}`);
+      if (key === "properties" && value && typeof value === "object") {
+        for (const [name, sub] of Object.entries(value)) walk(sub, `${path}.properties.${name}`);
+      } else if ((key === "items" || key === "additionalProperties") && value && typeof value === "object") {
+        walk(value, `${path}.${key}`);
+      }
+    }
+  };
+  walk(schema, "$");
+  return found;
+}
+
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
@@ -110,6 +132,12 @@ export function runSchema({ root = DEFAULT_ROOT } = {}) {
     const schema = JSON.parse(readFileSync(join(root, SCHEMA_PATH), "utf8"));
     const instance = JSON.parse(readFileSync(join(root, INSTANCE_PATH), "utf8"));
     const errors = validateInstance(instance, schema);
+    const unsupported = unsupportedKeywords(schema);
+    if (unsupported.length) {
+      errors.unshift(
+        `${SCHEMA_PATH} uses keyword(s) the validator does not enforce: ${unsupported.join(", ")}; implement them in scripts/schema.mjs or remove them from the schema`,
+      );
+    }
     if (Array.isArray(instance?.portfolios) && instance.count !== instance.portfolios.length) {
       errors.push(`$.count: ${instance.count} does not match the ${instance.portfolios.length} entries in portfolios`);
     }
