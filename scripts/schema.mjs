@@ -4,8 +4,9 @@
 //
 // Only the JSON Schema subset used by that file is implemented on purpose:
 // type, enum, pattern, minLength, minimum, required, properties,
-// additionalProperties and items. Annotations ($schema, $id, title,
-// description) and "format" are documentation and are ignored.
+// additionalProperties (false or a schema) and items (a single schema, the
+// 2020-12 form). Annotations ($schema, $id, title, description) and "format"
+// are documentation and are ignored.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,6 +80,9 @@ function checkNode(value, schema, path, errors) {
     for (const [key, entry] of Object.entries(value)) {
       if (Object.hasOwn(properties, key)) checkNode(entry, properties[key], `${path}.${key}`, errors);
       else if (schema.additionalProperties === false) errors.push(`${path}: unexpected property "${key}"`);
+      else if (schema.additionalProperties && typeof schema.additionalProperties === "object") {
+        checkNode(entry, schema.additionalProperties, `${path}.${key}`, errors);
+      }
     }
   }
 }
@@ -109,6 +113,7 @@ export function unsupportedKeywords(schema) {
     if (!node || typeof node !== "object" || Array.isArray(node)) return;
     for (const [key, value] of Object.entries(node)) {
       if (!KEYWORDS.has(key)) found.push(`${path}.${key}`);
+      else if (key === "items" && Array.isArray(value)) found.push(`${path}.items (tuple form)`);
       if (key === "properties" && value && typeof value === "object") {
         for (const [name, sub] of Object.entries(value)) walk(sub, `${path}.properties.${name}`);
       } else if ((key === "items" || key === "additionalProperties") && value && typeof value === "object") {
