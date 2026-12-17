@@ -20,6 +20,7 @@ body:
         - scripts/generate.mjs
         - scripts/format.mjs
         - scripts/validate.mjs
+        - scripts/links.mjs
         - Tests
         - GitHub Actions workflow
         - Contribution docs / templates

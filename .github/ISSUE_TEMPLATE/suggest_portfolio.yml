@@ -38,6 +38,7 @@ body:
         - Astro
         - Gatsby
         - Vanilla JS / HTML & CSS
+        - Three.js / WebGL
         - Angular
         - Nuxt.js
         - Minimal & Clean
