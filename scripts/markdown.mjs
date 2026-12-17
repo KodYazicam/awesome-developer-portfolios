@@ -2,17 +2,24 @@
 // anchors. Kept in their own module so generate.mjs and validate.mjs can both
 // use them without importing each other.
 
-/** Lines of a Markdown document that are not inside a fenced code block. */
+/**
+ * Lines of a Markdown document that are not inside a fenced code block, as
+ * `{ line, text }` pairs where `line` is 1-based in the original document.
+ * Callers must use `line` rather than their position in the result: dropping
+ * the fenced lines would otherwise shift every number after the first fence.
+ */
 export function proseLines(markdown) {
   const lines = [];
   let inFence = false;
-  for (const line of String(markdown).split(/\r?\n/)) {
-    if (line.trimStart().startsWith("```")) {
-      inFence = !inFence;
-      continue;
-    }
-    if (!inFence) lines.push(line);
-  }
+  String(markdown)
+    .split(/\r?\n/)
+    .forEach((text, index) => {
+      if (text.trimStart().startsWith("```")) {
+        inFence = !inFence;
+        return;
+      }
+      if (!inFence) lines.push({ line: index + 1, text });
+    });
   return lines;
 }
 
@@ -43,13 +50,12 @@ export function githubSlug(text) {
 /** Headings outside fenced code, with their 1-based line, level, text and slug. */
 export function headings(markdown) {
   const result = [];
-  proseLines(markdown).forEach((line, index) => {
-    const match = line.match(/^(#{1,6})\s+(.*)$/);
-    if (match) {
-      const text = headingText(match[2]);
-      result.push({ line: index + 1, level: match[1].length, text, slug: githubSlug(text) });
-    }
-  });
+  for (const { line, text: raw } of proseLines(markdown)) {
+    const match = raw.match(/^(#{1,6})\s+(.*)$/);
+    if (!match) continue;
+    const text = headingText(match[2]);
+    result.push({ line, level: match[1].length, text, slug: githubSlug(text) });
+  }
   return result;
 }
 
