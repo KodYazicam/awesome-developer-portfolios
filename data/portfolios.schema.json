@@ -14,6 +14,7 @@
     },
     "portfolios": {
       "type": "array",
+      "description": "The indexed entries, one per unique URL, sorted by name.",
       "items": {
         "type": "object",
         "required": ["url", "name", "developer", "openSource"],

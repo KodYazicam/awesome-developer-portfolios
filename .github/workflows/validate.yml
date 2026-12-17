@@ -37,5 +37,7 @@ jobs:
         run: npm run validate
       - name: Fail if the generated table is stale
         run: npm run generate:check
+      - name: Check the JSON export against its schema
+        run: npm run schema
       - name: Fail if the data file is not formatted
         run: npm run format:check
