@@ -7,10 +7,11 @@
  * the opening fence as `{ character, length }`.
  *
  * A fence opens with at least three backticks or tildes and closes with the
- * same character and at least the same length (CommonMark), so a ``` block
- * nested in a ```` block does not end it. A closing fence may only carry
- * whitespace after it. A backtick fence's info string cannot contain a
- * backtick, which keeps a line like ``` `code` ``` from opening a fence.
+ * same character and at least the same length (CommonMark), so a three-backtick
+ * block nested in a four-backtick block does not end it. A closing fence may
+ * only carry whitespace after it. A backtick fence's info string cannot contain
+ * a backtick, which keeps an inline code span at the start of a line from
+ * opening a fence.
  */
 export function nextFence(line, open) {
   const text = String(line).trimStart();

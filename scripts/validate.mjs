@@ -505,6 +505,7 @@ export function sectionHeadings(markdown) {
   let h2 = "";
   let h3 = "";
   const prose = new Set(proseLines(markdown).map((entry) => entry.line));
+  // One entry per input line: callers look a table's section up by line number.
   String(markdown)
     .split(/\r?\n/)
     .forEach((line, index) => {
