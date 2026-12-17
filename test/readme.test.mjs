@@ -29,6 +29,30 @@ test("headings keeps the real line number after a fenced code block", () => {
   );
 });
 
+test("headings ignores tilde fences and fences nested in a longer fence", () => {
+  const doc = "~~~\n## Hidden\n~~~\n````\n```\n## Also hidden\n```\n````\n## Real\n";
+  assert.deepEqual(
+    headings(doc).map((heading) => heading.text),
+    ["Real"],
+  );
+});
+
+test("headings keeps a fence open until a bare closing fence", () => {
+  const doc = "```\n## Hidden\n``` still code\n## Also hidden\n```\n## Real\n";
+  assert.deepEqual(
+    headings(doc).map((heading) => heading.text),
+    ["Real"],
+  );
+});
+
+test("headings does not open a backtick fence whose info string has a backtick", () => {
+  const doc = "``` `not a fence`\n## Real\n";
+  assert.deepEqual(
+    headings(doc).map((heading) => heading.text),
+    ["Real"],
+  );
+});
+
 test("every Markdown doc has a consistent table of contents", () => {
   for (const doc of ["README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) {
     const problems = tocProblems(readFileSync(join(root, doc), "utf8"), { requireToc: doc === "README.md" });

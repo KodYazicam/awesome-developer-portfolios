@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { proseLines } from "./markdown.mjs";
 
 /** Files checked by the Link check workflow; keep in sync with .github/workflows/links.yml. */
 export const LINK_FILES = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "data/portfolios.yml"];
@@ -31,16 +32,9 @@ export function cleanUrl(raw) {
 
 /** Prose outside fenced code blocks, with inline code spans removed. */
 export function proseText(text) {
-  const lines = [];
-  let inFence = false;
-  for (const line of String(text).split(/\r?\n/)) {
-    if (line.trimStart().startsWith("```")) {
-      inFence = !inFence;
-      continue;
-    }
-    if (!inFence) lines.push(line.replace(/`[^`]*`/g, ""));
-  }
-  return lines.join("\n");
+  return proseLines(text)
+    .map(({ text: line }) => line.replace(/`[^`]*`/g, ""))
+    .join("\n");
 }
 
 /** Unique http(s) URLs in a document, in first-seen order. */

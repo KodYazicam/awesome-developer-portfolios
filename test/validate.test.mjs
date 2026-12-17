@@ -169,6 +169,11 @@ test("markdownTables ignores tables inside fenced code", () => {
   assert.deepEqual(markdownTables("```\n| a | b |\n| --- | --- |\n```\n"), []);
 });
 
+test("markdownTables ignores tables inside tilde fences and nested fences", () => {
+  assert.deepEqual(markdownTables("~~~\n| a | b |\n| --- | --- |\n~~~\n"), []);
+  assert.deepEqual(markdownTables("````\n```\n| a | b |\n| --- | --- |\n```\n````\n"), []);
+});
+
 const TABLE_DOC = `| Portfolio | Developer |
 | --- | --- |
 | [a.dev](https://a.dev/) | Ada |
@@ -209,6 +214,16 @@ test("sectionHeadings ignores headings inside fenced code", () => {
   assert.deepEqual(
     sectionHeadings(doc).map((section) => section.h2),
     ["", "", "", "Real"],
+  );
+});
+
+test("sectionHeadings ignores headings inside tilde fences and nested fences", () => {
+  const doc = "~~~\n## Hidden\n~~~\n````\n```\n## Also hidden\n```\n````\n## Real";
+  assert.deepEqual(
+    sectionHeadings(doc)
+      .map((section) => section.h2)
+      .filter(Boolean),
+    ["Real"],
   );
 });
 
