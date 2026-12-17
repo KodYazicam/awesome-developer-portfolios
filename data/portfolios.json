@@ -1,5 +1,5 @@
 {
-  "count": 103,
+  "count": 106,
   "portfolios": [
     {
       "url": "https://98.js.org/",
@@ -527,6 +527,16 @@
       "openSource": true
     },
     {
+      "url": "https://lynnandtonic.com/",
+      "name": "lynnandtonic.com",
+      "developer": "Lynn Fisher",
+      "stack": "HTML, CSS, JavaScript",
+      "style": "Creative",
+      "features": "Illustrations, Blog",
+      "github": "https://github.com/lynnandtonic/lynnandtonic.com",
+      "openSource": true
+    },
+    {
       "url": "https://www.magicpattern.design/tools",
       "name": "magicpattern.design",
       "developer": "Jim Raptis",
@@ -877,6 +887,15 @@
       "openSource": false
     },
     {
+      "url": "https://www.stefanjudis.com/",
+      "name": "stefanjudis.com",
+      "developer": "Stefan Judis",
+      "stack": "Eleventy",
+      "style": "Minimal",
+      "features": "Blog",
+      "openSource": false
+    },
+    {
       "url": "https://sulayman-bowles.dev/",
       "name": "sulayman-bowles.dev",
       "developer": "Sulayman Bowles",
@@ -884,6 +903,16 @@
       "style": "Interactive",
       "features": "Interactive helmet, essays",
       "openSource": false
+    },
+    {
+      "url": "https://swyx.io/",
+      "name": "swyx.io",
+      "developer": "Shawn Wang",
+      "stack": "SvelteKit",
+      "style": "Minimal",
+      "features": "Blog",
+      "github": "https://github.com/swyxio/swyxdotio",
+      "openSource": true
     },
     {
       "url": "https://www.taniarascia.com/",

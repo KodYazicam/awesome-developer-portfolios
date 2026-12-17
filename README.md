@@ -45,18 +45,18 @@
 <table>
 <tr>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Entries-103-blueviolet?style=for-the-badge&logo=folder" alt="103 entries"/>
-<br/><strong>103</strong>
+<img src="https://img.shields.io/badge/Entries-106-blueviolet?style=for-the-badge&logo=folder" alt="106 entries"/>
+<br/><strong>106</strong>
 <br/><sub>Curated entries</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Open_Source-51-success?style=for-the-badge&logo=github" alt="51 open source"/>
-<br/><strong>51</strong>
+<img src="https://img.shields.io/badge/Open_Source-53-success?style=for-the-badge&logo=github" alt="53 open source"/>
+<br/><strong>53</strong>
 <br/><sub>With a public repository</sub>
 </td>
 <td align="center" width="25%">
-<img src="https://img.shields.io/badge/Tech_Stacks-19-blue?style=for-the-badge&logo=code" alt="19 tech stacks"/>
-<br/><strong>19</strong>
+<img src="https://img.shields.io/badge/Tech_Stacks-21-blue?style=for-the-badge&logo=code" alt="21 tech stacks"/>
+<br/><strong>21</strong>
 <br/><sub>Different technologies</sub>
 </td>
 <td align="center" width="25%">
@@ -253,6 +253,7 @@
 | [scottspence.com](https://scottspence.com/) | Scott Spence | Minimal | Blog | [🔓](https://github.com/spences10/scottspence.com) |
 | [fantinel.dev](https://fantinel.dev/) | Matt Fantinel | Creative | Blog | [🔓](https://github.com/matfantinel/fantinel.dev) |
 | [stanislav.garden](https://stanislav.garden/) | Stanislav Khromov | Minimal | Blog | ❌ |
+| [swyx.io](https://swyx.io/) | Shawn Wang | Minimal | Blog | [🔓](https://github.com/swyxio/swyxdotio) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -377,6 +378,7 @@
 | [trentwalton.com](https://trentwalton.com/) | Trent Walton | HTML | ❌ |
 | [emilkowal.ski](https://emilkowal.ski/) 💎 | Emil Kowalski | Next.js | ❌ |
 | [shud.in](https://shud.in/) 💎 | Shu Ding | Next.js | [🔓](https://github.com/shuding/shud.in) |
+| [stefanjudis.com](https://www.stefanjudis.com/) | Stefan Judis | Eleventy | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -393,6 +395,7 @@
 | [olaolu.dev](https://olaolu.dev/) | Olaolu Olawuyi | HTML | Typography | [🔓](https://github.com/whizkydee/olaolu.dev) |
 | [brittanychiang.com](https://brittanychiang.com/) | Brittany Chiang | Gatsby | Spotlight | [🔓](https://github.com/bchiang7/v4) |
 | [una.im](https://una.im/) 💎 | Una Kravets | Astro | Blog, Speaking | ❌ |
+| [lynnandtonic.com](https://lynnandtonic.com/) 💎 | Lynn Fisher | HTML, CSS, JavaScript | Illustrations, Blog | [🔓](https://github.com/lynnandtonic/lynnandtonic.com) |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
@@ -740,7 +743,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 <!-- UNIQUE:START -->
-## Unique sites (103)
+## Unique sites (106)
 
 Same URL listed once. Categories above may repeat a site.
 
@@ -801,6 +804,7 @@ Same URL listed once. Categories above may repeat a site.
 | [Lexington Themes](https://lexingtonthemes.com/) | Michael Andreuzza | Astro | Creative | ❌ |
 | [linuxbeast.com](https://linuxbeast.com/) | Linux Beast | HTML, CSS, JavaScript | Terminal | ❌ |
 | [lovelyfriendly.com](https://lovelyfriendly.com/) | Oleg Vishnevsky | HTML, CSS, JavaScript, WebGL | 3D | [🔓](https://github.com/vishnevskyoleg/portfolio-site) |
+| [lynnandtonic.com](https://lynnandtonic.com/) | Lynn Fisher | HTML, CSS, JavaScript | Creative | [🔓](https://github.com/lynnandtonic/lynnandtonic.com) |
 | [magicpattern.design](https://www.magicpattern.design/tools) | Jim Raptis | Next.js | Creative | ❌ |
 | [manuelmoreale.com](https://manuelmoreale.com/) | Manuel Moreale | HTML, CSS, JavaScript | Minimal | ❌ |
 | [marinaaisa.com](https://marinaaisa.com/) | Marina Aisa | Vue.js, Nuxt.js | Creative | ❌ |
@@ -838,7 +842,9 @@ Same URL listed once. Categories above may repeat a site.
 | [sj.land](https://www.sj.land/) | Steven Tey | Next.js | Minimal | ❌ |
 | [stanislav.garden](https://stanislav.garden/) | Stanislav Khromov | Svelte | Minimal | ❌ |
 | [Starter Templates](https://starter-templates.com/) | Starter Templates | Next.js | Minimal | ❌ |
+| [stefanjudis.com](https://www.stefanjudis.com/) | Stefan Judis | Eleventy | Minimal | ❌ |
 | [sulayman-bowles.dev](https://sulayman-bowles.dev/) | Sulayman Bowles | React, TypeScript, Vite, Three.js | Interactive | ❌ |
+| [swyx.io](https://swyx.io/) | Shawn Wang | SvelteKit | Minimal | [🔓](https://github.com/swyxio/swyxdotio) |
 | [taniarascia.com](https://www.taniarascia.com/) | Tania Rascia | React | Minimal | [🔓](https://github.com/taniarascia/taniarascia.com) |
 | [term.ooo](https://term.ooo/) | Marc Bouchenoire | React | Terminal | ❌ |
 | [Terminal Portfolio](https://github.com/satnaing/terminal-portfolio) | Sat Naing | React | Terminal | [🔓](https://github.com/satnaing/terminal-portfolio) |
