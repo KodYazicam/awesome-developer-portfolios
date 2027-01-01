@@ -303,6 +303,7 @@
 | [olaolu.dev](https://olaolu.dev/) | Olaolu Olawuyi | Creative | Animations | [🔓](https://github.com/whizkydee/olaolu.dev) |
 | [adityarao.dev](https://www.adityarao.dev/) | Aditya Rao | Minimal | Clean | ❌ |
 | [egor.digital](https://egor.digital/) | Egor Galiy | Dark | WebGL portrait, Blog | ❌ |
+| [gaoqiangq.cn](https://www.gaoqiangq.cn) | Daniel Chen | Minimal | Blog, Projects, Multi-language | ❌ |
 
 **[⬆ Back to Top](#-table-of-contents)**
 
